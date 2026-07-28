@@ -16,7 +16,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node scripts/sync-readme.mjs
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
       - name: Commit changes
         run: |
           if [ -n "$(git status --porcelain)" ]; then

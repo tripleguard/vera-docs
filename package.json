@@ -1,0 +1,11 @@
+{
+  "name": "vera-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-readme.mjs"
+  },
+  "dependencies": {
+    "marked": "18.0.7"
+  }
+}
