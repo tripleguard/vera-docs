@@ -159,10 +159,23 @@ function extractSectionHeadings(value) {
 
 function addHeadingIds(html, headings) {
   let headingIndex = 0;
-  return html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, content) => {
+  const withSectionIds = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, content) => {
     const heading = headings[headingIndex];
     headingIndex += 1;
     return `<h2 id="${heading.id}">${content}</h2>`;
+  });
+
+  const usedIds = new Set(headings.map(({ id }) => id));
+  return withSectionIds.replace(/<h3>([\s\S]*?)<\/h3>/g, (_, content) => {
+    const baseId = slugify(content.replace(/<[^>]+>/g, '')) || 'раздел';
+    let id = baseId;
+    let suffix = 2;
+    while (usedIds.has(id)) {
+      id = `${baseId}-${suffix}`;
+      suffix += 1;
+    }
+    usedIds.add(id);
+    return `<h3 id="${id}">${content}</h3>`;
   });
 }
 

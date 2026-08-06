@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=11">
+  <link rel="stylesheet" href="./styles.css?v=12">
 </head>
 <body>
   <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
@@ -65,7 +65,7 @@
             <input type="search" placeholder="Поиск по документации" autocomplete="off" aria-label="Поиск по документации" aria-expanded="false">
             <kbd>/</kbd>
           </label>
-          <div class="docs-search-results" role="listbox" hidden></div>
+          <div class="docs-search-results" role="dialog" aria-label="Результаты поиска" hidden></div>
         </div>
 
         <details class="versions-dropdown" data-versions>
@@ -97,7 +97,7 @@
             <input type="search" placeholder="Поиск по документации" autocomplete="off" aria-label="Поиск по документации" aria-expanded="false">
             <kbd>/</kbd>
           </label>
-          <div class="docs-search-results" role="listbox" hidden></div>
+          <div class="docs-search-results" role="dialog" aria-label="Результаты поиска" hidden></div>
         </div>
 
         <details class="versions-dropdown" data-versions>
@@ -145,6 +145,6 @@
     </div>
   </footer>
 
-  <script src="./script.js?v=11"></script>
+  <script src="./script.js?v=12"></script>
 </body>
 </html>

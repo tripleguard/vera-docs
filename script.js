@@ -98,25 +98,96 @@ const normalizeSearchText = (value) => value
   .replace(/\s+/g, " ")
   .trim();
 
-const searchEntries = sections.map((section) => {
-  const heading = section.querySelector("h2");
-  const title = heading?.textContent?.trim() ?? "Раздел";
-  const text = section.innerText
-    ?.replaceAll("Копировать", "")
+const tokenizeSearchText = (value) => normalizeSearchText(value).match(/[\p{L}\p{N}+#.]+/gu) ?? [];
+
+const searchEntries = [...document.querySelectorAll(".doc-section h2, .doc-section h3")].map((heading) => {
+  const title = heading.textContent?.trim() ?? "Раздел";
+  const textParts = [title];
+  let node = heading.nextElementSibling;
+
+  while (node && !node.matches("h2, h3")) {
+    textParts.push(node.innerText ?? node.textContent ?? "");
+    node = node.nextElementSibling;
+  }
+
+  const text = textParts
+    .join(" ")
+    .replaceAll("Копировать", "")
     .replace(/\s+/g, " ")
-    .trim() ?? title;
+    .trim();
+  const normalizedTitle = normalizeSearchText(title);
+  const normalizedText = normalizeSearchText(text);
   return {
     title,
     text,
-    normalizedTitle: normalizeSearchText(title),
-    normalizedText: normalizeSearchText(text),
+    normalizedTitle,
+    normalizedText,
+    words: tokenizeSearchText(normalizedText),
     href: `#${heading?.id ?? "overview"}`,
   };
 });
 
-const makeExcerpt = (text, query) => {
+const isNearWord = (queryWord, word) => {
+  if (word.includes(queryWord)) return true;
+  if (word.length >= 4 && queryWord.includes(word) && queryWord.length - word.length <= 3) return true;
+  if (queryWord.length < 5 || Math.abs(queryWord.length - word.length) > 1) return false;
+
+  let leftIndex = 0;
+  let rightIndex = 0;
+  let edits = 0;
+  while (leftIndex < queryWord.length && rightIndex < word.length) {
+    if (queryWord[leftIndex] === word[rightIndex]) {
+      leftIndex += 1;
+      rightIndex += 1;
+      continue;
+    }
+
+    if (
+      queryWord[leftIndex] === word[rightIndex + 1]
+      && queryWord[leftIndex + 1] === word[rightIndex]
+    ) {
+      edits += 1;
+      leftIndex += 2;
+      rightIndex += 2;
+    } else if (queryWord.length > word.length) {
+      edits += 1;
+      leftIndex += 1;
+    } else if (word.length > queryWord.length) {
+      edits += 1;
+      rightIndex += 1;
+    } else {
+      edits += 1;
+      leftIndex += 1;
+      rightIndex += 1;
+    }
+
+    if (edits > 1) return false;
+  }
+
+  return edits + (queryWord.length - leftIndex) + (word.length - rightIndex) <= 1;
+};
+
+const matchesEntry = (entry, queryWords) => queryWords.every((queryWord) => (
+  entry.normalizedText.includes(queryWord)
+  || entry.words.some((word) => isNearWord(queryWord, word))
+));
+
+const scoreEntry = (entry, queryWords) => queryWords.reduce((score, queryWord) => {
+  if (entry.normalizedTitle === queryWord) return score + 12;
+  if (entry.normalizedTitle.startsWith(queryWord)) return score + 8;
+  if (entry.normalizedTitle.includes(queryWord)) return score + 5;
+  if (tokenizeSearchText(entry.normalizedTitle).some((word) => isNearWord(queryWord, word))) {
+    return score + 4;
+  }
+  return score + 1;
+}, 0);
+
+const makeExcerpt = (text, queryWords) => {
   const normalizedText = normalizeSearchText(text);
-  const index = normalizedText.indexOf(query);
+  const exactIndexes = queryWords
+    .map((word) => normalizedText.indexOf(word))
+    .filter((index) => index >= 0);
+  const index = exactIndexes.length ? Math.min(...exactIndexes) : 0;
   let start = Math.max(0, index < 0 ? 0 : index - 54);
   if (start > 0) {
     const wordBoundary = text.indexOf(" ", start);
@@ -124,6 +195,38 @@ const makeExcerpt = (text, query) => {
   }
   const excerpt = text.slice(start, start + 150).trim();
   return `${start > 0 ? "…" : ""}${excerpt}${start + 150 < text.length ? "…" : ""}`;
+};
+
+const appendHighlightedText = (element, text, queryWords) => {
+  const words = queryWords.filter((word) => word.length > 1);
+  if (!words.length) {
+    element.textContent = text;
+    return;
+  }
+
+  const escaped = words.map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const expression = new RegExp(`(${escaped.join("|")})`, "giu");
+  let lastIndex = 0;
+
+  for (const match of text.matchAll(expression)) {
+    const index = match.index ?? 0;
+    element.append(document.createTextNode(text.slice(lastIndex, index)));
+    const mark = document.createElement("mark");
+    mark.textContent = match[0];
+    element.append(mark);
+    lastIndex = index + match[0].length;
+  }
+
+  element.append(document.createTextNode(text.slice(lastIndex)));
+};
+
+const formatResultCount = (count) => {
+  const lastTwo = count % 100;
+  const last = count % 10;
+  if (lastTwo >= 11 && lastTwo <= 14) return `${count} результатов`;
+  if (last === 1) return `${count} результат`;
+  if (last >= 2 && last <= 4) return `${count} результата`;
+  return `${count} результатов`;
 };
 
 const setupSearch = (widget) => {
@@ -136,13 +239,14 @@ const setupSearch = (widget) => {
   const closeResults = ({ clear = false } = {}) => {
     results.hidden = true;
     results.replaceChildren();
+    widget.classList.remove("is-search-open");
     input.setAttribute("aria-expanded", "false");
     activeIndex = -1;
     if (clear) input.value = "";
   };
 
   const setActiveResult = (index) => {
-    const links = [...results.querySelectorAll("a")];
+    const links = [...results.querySelectorAll(".search-results-list a")];
     if (!links.length) return;
     activeIndex = (index + links.length) % links.length;
     links.forEach((link, linkIndex) => link.classList.toggle("is-active", linkIndex === activeIndex));
@@ -150,31 +254,59 @@ const setupSearch = (widget) => {
   };
 
   const renderResults = () => {
-    const query = normalizeSearchText(input.value);
+    const query = input.value.trim();
+    const queryWords = tokenizeSearchText(query);
     results.replaceChildren();
     activeIndex = -1;
 
-    if (!query) {
+    if (!queryWords.length) {
       closeResults();
       return;
     }
 
+    searchWidgets.forEach((otherWidget) => {
+      if (otherWidget === widget) return;
+      otherWidget.classList.remove("is-search-open");
+      const otherResults = otherWidget.querySelector(".docs-search-results");
+      if (otherResults) otherResults.hidden = true;
+    });
+
     const matches = searchEntries
-      .filter((entry) => entry.normalizedText.includes(query))
-      .sort((left, right) => {
-        const leftTitle = left.normalizedTitle.includes(query) ? 1 : 0;
-        const rightTitle = right.normalizedTitle.includes(query) ? 1 : 0;
-        return rightTitle - leftTitle;
-      })
-      .slice(0, 7);
+      .filter((entry) => matchesEntry(entry, queryWords))
+      .sort((left, right) => scoreEntry(right, queryWords) - scoreEntry(left, queryWords));
+
+    const resultsHeader = document.createElement("div");
+    resultsHeader.className = "search-results-header";
+    const headingWrap = document.createElement("div");
+    headingWrap.className = "search-results-heading";
+    const resultsTitle = document.createElement("strong");
+    resultsTitle.textContent = `Поиск: «${query}»`;
+    const resultMeta = document.createElement("span");
+    resultMeta.textContent = `${formatResultCount(matches.length)} · ↑↓ выбрать · Enter открыть`;
+    headingWrap.append(resultsTitle, resultMeta);
+
+    const closeButton = document.createElement("button");
+    closeButton.className = "search-close";
+    closeButton.type = "button";
+    closeButton.setAttribute("aria-label", "Закрыть поиск");
+    closeButton.textContent = "×";
+    closeButton.addEventListener("click", () => {
+      closeResults({ clear: true });
+      input.focus();
+    });
+    resultsHeader.append(headingWrap, closeButton);
+    results.append(resultsHeader);
 
     if (!matches.length) {
       const empty = document.createElement("p");
       empty.className = "search-empty";
-      empty.textContent = "Ничего не найдено";
+      empty.textContent = "Ничего не найдено. Попробуйте другой запрос.";
       results.appendChild(empty);
     } else {
-      matches.forEach((entry) => {
+      const list = document.createElement("div");
+      list.className = "search-results-list";
+      list.setAttribute("role", "listbox");
+      matches.slice(0, 12).forEach((entry) => {
         const link = document.createElement("a");
         link.href = entry.href;
         link.setAttribute("role", "option");
@@ -182,14 +314,16 @@ const setupSearch = (widget) => {
         const title = document.createElement("strong");
         title.textContent = entry.title;
         const excerpt = document.createElement("span");
-        excerpt.textContent = makeExcerpt(entry.text, query);
+        appendHighlightedText(excerpt, makeExcerpt(entry.text, queryWords), queryWords);
 
         link.append(title, excerpt);
         link.addEventListener("click", () => closeResults({ clear: true }));
-        results.appendChild(link);
+        list.appendChild(link);
       });
+      results.appendChild(list);
     }
 
+    widget.classList.add("is-search-open");
     results.hidden = false;
     input.setAttribute("aria-expanded", "true");
   };
@@ -207,7 +341,7 @@ const setupSearch = (widget) => {
       setActiveResult(activeIndex - 1);
     } else if (event.key === "Enter" && activeIndex >= 0) {
       event.preventDefault();
-      results.querySelectorAll("a")[activeIndex]?.click();
+      results.querySelectorAll(".search-results-list a")[activeIndex]?.click();
     } else if (event.key === "Escape") {
       closeResults({ clear: true });
       input.blur();
