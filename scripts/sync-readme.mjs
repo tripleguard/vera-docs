@@ -8,7 +8,7 @@ const markdown = (
   localReadmePath
     ? await readFile(localReadmePath, 'utf8')
     : await fetchRemoteReadme()
-).replace(/^\uFEFF/, '');
+).replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
 
 const title = requiredMatch(markdown, /^#\s+(.+)$/m, 'README title');
 const lead = requiredMatch(
@@ -24,13 +24,18 @@ const node = decodeURIComponent(
 );
 const tests = requiredMatch(markdown, /tests-(\d+)%20passing/i, 'tests count');
 const notice = extractOpeningNotice(markdown);
-const contentMarkdown = extractDocumentation(markdown);
+const extractedDocumentation = extractDocumentation(markdown);
+const { contentMarkdown, releases } = extractReleases(extractedDocumentation);
 const headings = extractSectionHeadings(contentMarkdown);
 const navigation = headings
   .map(({ title: heading, id }) => `<a href="#${id}">${escapeHtml(stripMarkdown(heading))}</a>`)
   .join('\n          ');
 
 marked.use({ gfm: true, breaks: false });
+
+if (!releases.length) {
+  throw new Error('Could not find version notes in README');
+}
 
 const renderedMarkdown = addHeadingIds(await marked.parse(contentMarkdown), headings)
   .replace(
@@ -39,9 +44,12 @@ const renderedMarkdown = addHeadingIds(await marked.parse(contentMarkdown), head
   );
 
 const content = wrapSections(renderedMarkdown);
+const versions = await renderReleases(releases);
 const template = await readFile('templates/docs.html', 'utf8');
 const html = template
   .replaceAll('{{NAVIGATION}}', navigation)
+  .replaceAll('{{LATEST_VERSION}}', escapeHtml(releases[0].version))
+  .replaceAll('{{VERSIONS}}', versions)
   .replace('{{TITLE}}', formatHeroTitle(title))
   .replace('{{LEAD}}', escapeHtml(lead))
   .replace('{{PYTHON}}', escapeHtml(python))
@@ -99,6 +107,47 @@ function extractDocumentation(value) {
     throw new Error('Could not find documentation start in README');
   }
   return value.slice(start).trim();
+}
+
+function extractReleases(value) {
+  const chunks = value.split(/(?=^##\s+)/gm).filter(Boolean);
+  const content = [];
+  const releases = [];
+
+  for (const chunk of chunks) {
+    const match = chunk.match(/^##\s+Новое в версии\s+(.+)$/m);
+    if (!match) {
+      content.push(chunk.trim());
+      continue;
+    }
+
+    releases.push({
+      version: match[1].trim(),
+      markdown: chunk.replace(/^##\s+Новое в версии\s+.+$/m, '').trim(),
+    });
+  }
+
+  return {
+    contentMarkdown: content.join('\n\n').trim(),
+    releases,
+  };
+}
+
+async function renderReleases(releases) {
+  const rendered = await Promise.all(releases.map(async (release, index) => {
+    const body = (await marked.parse(release.markdown))
+      .replace(
+        /<a href="(https?:\/\/[^\"]+)">/g,
+        '<a href="$1" target="_blank" rel="noreferrer">',
+      );
+
+    return `<details class="version-release"${index === 0 ? ' open' : ''}>
+              <summary>Vera ${escapeHtml(release.version)}</summary>
+              <div class="version-release-content">${body.trim()}</div>
+            </details>`;
+  }));
+
+  return rendered.join('\n            ');
 }
 
 function extractSectionHeadings(value) {

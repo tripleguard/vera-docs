@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=10">
+  <link rel="stylesheet" href="./styles.css?v=11">
 </head>
 <body>
   <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
@@ -18,7 +18,7 @@
     <div class="header-container">
       <a class="brand" href="https://agentvera.ru/">
         <span class="brand-mark">
-          <img src="./vera.svg" alt="" width="22" height="22">
+          <img src="https://agentvera.ru/vera.svg" alt="" width="22" height="22">
         </span>
         <span>Vera</span>
       </a>
@@ -59,16 +59,42 @@
           <small>README</small>
         </div>
 
-        <label class="docs-search">
-          <span class="sr-only">Поиск по документации</span>
-          <input type="search" placeholder="Поиск по документации" autocomplete="off">
-          <kbd>/</kbd>
-        </label>
+        <div class="docs-search-wrap" data-search>
+          <label class="docs-search">
+            <span class="sr-only">Поиск по документации</span>
+            <input type="search" placeholder="Поиск по документации" autocomplete="off" aria-label="Поиск по документации" aria-expanded="false">
+            <kbd>/</kbd>
+          </label>
+          <div class="docs-search-results" role="listbox" hidden></div>
+        </div>
+
+        <details class="versions-dropdown" data-versions>
+          <summary>
+            <span>Версии</span>
+            <strong>1.1.2</strong>
+          </summary>
+          <div class="versions-popover">
+            <details class="version-release" open>
+              <summary>Vera 1.1.2</summary>
+              <div class="version-release-content"><ul>
+<li><strong>Текстовый режим больше не зависит от микрофона и TTS.</strong> Если микрофон недоступен, отсутствует STT или не установлен Supertonic, Vera сообщает конкретную причину и продолжает принимать текстовые запросы.</li>
+<li><strong>Понятная диагностика запуска.</strong> Интерфейс получает отдельные состояния <code>llm</code>, <code>tts</code>, <code>stt</code> и <code>audio</code> с текстом ошибки вместо единственного общего флага готовности.</li>
+<li><strong>Переключение аудио без перезапуска.</strong> Микрофон и устройство вывода применяются и сохраняются сразу; если новое устройство не открылось, Vera автоматически возвращает предыдущее.</li>
+<li><strong>Чистый список устройств Windows.</strong> В настройках показываются физические WASAPI-устройства без повторов одного устройства через MME, DirectSound и WDM-KS.</li>
+<li><strong>Обновлённые настройки голоса.</strong> Списки аудиоустройств, режима озвучивания и голоса получили единое стилизованное меню. По умолчанию ответы озвучиваются только после голосовых запросов; также доступны озвучивание всех ответов и полностью текстовый режим.</li>
+<li><strong>Supertonic как отдельный компонент установщика.</strong> Голосовой пакет можно не устанавливать — чат останется полностью работоспособным. При установке компонент размещается в <code>%LOCALAPPDATA%\Vera\models\supertonic3</code>.</li>
+<li><strong>Усилена IPC-безопасность.</strong> Обработчик выдачи API-токена регистрируется до создания окон Electron, что устраняет гонку при первом запуске интерфейса.</li>
+<li><strong>Telegram временно отключён.</strong> Код и пользовательские данные сохранены, но распознавание обычных фраз больше не может случайно активировать Telegram-инструменты.</li>
+<li><strong>Управление плавающим виджетом.</strong> Виджет можно скрыть крестиком при наведении, вернуть через контекстное меню в трее или включить в общих настройках. Выбранное состояние сохраняется между запусками.</li>
+<li><strong>Уведомления таймеров.</strong> После завершения таймер продолжает воспроизводить циклический сигнал и дополнительно показывает одно системное уведомление через backend.</li>
+</ul></div>
+            </details>
+          </div>
+        </details>
 
         <nav class="sidebar-nav" aria-label="Разделы документации">
           <a href="#о-проекте">О проекте</a>
           <a href="#возможности">Возможности</a>
-          <a href="#новое-в-версии-112">Новое в версии 1.1.2</a>
           <a href="#архитектура-памяти">Архитектура памяти</a>
           <a href="#системные-требования">Системные требования</a>
           <a href="#установка-и-запуск">Установка и запуск</a>
@@ -97,12 +123,46 @@
     </aside>
 
     <article class="docs-content" id="docs-content">
+      <div class="mobile-doc-tools">
+        <div class="docs-search-wrap" data-search>
+          <label class="docs-search">
+            <span class="sr-only">Поиск по документации</span>
+            <input type="search" placeholder="Поиск по документации" autocomplete="off" aria-label="Поиск по документации" aria-expanded="false">
+            <kbd>/</kbd>
+          </label>
+          <div class="docs-search-results" role="listbox" hidden></div>
+        </div>
+
+        <details class="versions-dropdown" data-versions>
+          <summary>
+            <span>Версии</span>
+            <strong>1.1.2</strong>
+          </summary>
+          <div class="versions-popover">
+            <details class="version-release" open>
+              <summary>Vera 1.1.2</summary>
+              <div class="version-release-content"><ul>
+<li><strong>Текстовый режим больше не зависит от микрофона и TTS.</strong> Если микрофон недоступен, отсутствует STT или не установлен Supertonic, Vera сообщает конкретную причину и продолжает принимать текстовые запросы.</li>
+<li><strong>Понятная диагностика запуска.</strong> Интерфейс получает отдельные состояния <code>llm</code>, <code>tts</code>, <code>stt</code> и <code>audio</code> с текстом ошибки вместо единственного общего флага готовности.</li>
+<li><strong>Переключение аудио без перезапуска.</strong> Микрофон и устройство вывода применяются и сохраняются сразу; если новое устройство не открылось, Vera автоматически возвращает предыдущее.</li>
+<li><strong>Чистый список устройств Windows.</strong> В настройках показываются физические WASAPI-устройства без повторов одного устройства через MME, DirectSound и WDM-KS.</li>
+<li><strong>Обновлённые настройки голоса.</strong> Списки аудиоустройств, режима озвучивания и голоса получили единое стилизованное меню. По умолчанию ответы озвучиваются только после голосовых запросов; также доступны озвучивание всех ответов и полностью текстовый режим.</li>
+<li><strong>Supertonic как отдельный компонент установщика.</strong> Голосовой пакет можно не устанавливать — чат останется полностью работоспособным. При установке компонент размещается в <code>%LOCALAPPDATA%\Vera\models\supertonic3</code>.</li>
+<li><strong>Усилена IPC-безопасность.</strong> Обработчик выдачи API-токена регистрируется до создания окон Electron, что устраняет гонку при первом запуске интерфейса.</li>
+<li><strong>Telegram временно отключён.</strong> Код и пользовательские данные сохранены, но распознавание обычных фраз больше не может случайно активировать Telegram-инструменты.</li>
+<li><strong>Управление плавающим виджетом.</strong> Виджет можно скрыть крестиком при наведении, вернуть через контекстное меню в трее или включить в общих настройках. Выбранное состояние сохраняется между запусками.</li>
+<li><strong>Уведомления таймеров.</strong> После завершения таймер продолжает воспроизводить циклический сигнал и дополнительно показывает одно системное уведомление через backend.</li>
+</ul></div>
+            </details>
+          </div>
+        </details>
+      </div>
+
       <details class="mobile-toc">
         <summary>Разделы документации</summary>
         <nav aria-label="Мобильное оглавление">
           <a href="#о-проекте">О проекте</a>
           <a href="#возможности">Возможности</a>
-          <a href="#новое-в-версии-112">Новое в версии 1.1.2</a>
           <a href="#архитектура-памяти">Архитектура памяти</a>
           <a href="#системные-требования">Системные требования</a>
           <a href="#установка-и-запуск">Установка и запуск</a>
@@ -225,20 +285,6 @@
 <td>Текстовый режим при недоступном голосовом пакете, отдельные статусы LLM/TTS/STT/audio, автоперезапуск backend и защищенный IPC-мост Electron</td>
 </tr>
 </tbody></table></section>
-
-      <section class="doc-section"><h2 id="новое-в-версии-112">Новое в версии 1.1.2</h2>
-<ul>
-<li><strong>Текстовый режим больше не зависит от микрофона и TTS.</strong> Если микрофон недоступен, отсутствует STT или не установлен Supertonic, Vera сообщает конкретную причину и продолжает принимать текстовые запросы.</li>
-<li><strong>Понятная диагностика запуска.</strong> Интерфейс получает отдельные состояния <code>llm</code>, <code>tts</code>, <code>stt</code> и <code>audio</code> с текстом ошибки вместо единственного общего флага готовности.</li>
-<li><strong>Переключение аудио без перезапуска.</strong> Микрофон и устройство вывода применяются и сохраняются сразу; если новое устройство не открылось, Vera автоматически возвращает предыдущее.</li>
-<li><strong>Чистый список устройств Windows.</strong> В настройках показываются физические WASAPI-устройства без повторов одного устройства через MME, DirectSound и WDM-KS.</li>
-<li><strong>Обновлённые настройки голоса.</strong> Списки аудиоустройств, режима озвучивания и голоса получили единое стилизованное меню. По умолчанию ответы озвучиваются только после голосовых запросов; также доступны озвучивание всех ответов и полностью текстовый режим.</li>
-<li><strong>Supertonic как отдельный компонент установщика.</strong> Голосовой пакет можно не устанавливать — чат останется полностью работоспособным. При установке компонент размещается в <code>%LOCALAPPDATA%\Vera\models\supertonic3</code>.</li>
-<li><strong>Усилена IPC-безопасность.</strong> Обработчик выдачи API-токена регистрируется до создания окон Electron, что устраняет гонку при первом запуске интерфейса.</li>
-<li><strong>Telegram временно отключён.</strong> Код и пользовательские данные сохранены, но распознавание обычных фраз больше не может случайно активировать Telegram-инструменты.</li>
-<li><strong>Управление плавающим виджетом.</strong> Виджет можно скрыть крестиком при наведении, вернуть через контекстное меню в трее или включить в общих настройках. Выбранное состояние сохраняется между запусками.</li>
-<li><strong>Уведомления таймеров.</strong> После завершения таймер продолжает воспроизводить циклический сигнал и дополнительно показывает одно системное уведомление через backend.</li>
-</ul></section>
 
       <section class="doc-section"><h2 id="архитектура-памяти">Архитектура памяти</h2>
 <p>Память Веры — это <strong>гибридная система поиска</strong>, спроектированная для работы полностью локально (без векторных БД и эмбеддингов, чтобы оставаться в рамках небольших моделей).</p>
@@ -788,6 +834,6 @@ python tests/test_presentation_generator.py
     </div>
   </footer>
 
-  <script src="./script.js?v=10"></script>
+  <script src="./script.js?v=11"></script>
 </body>
 </html>
