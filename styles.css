@@ -335,18 +335,15 @@ pre {
   transform: translateX(-50%);
 }
 
-.docs-search-results::-webkit-scrollbar,
-.versions-popover::-webkit-scrollbar {
+.docs-search-results::-webkit-scrollbar {
   width: 6px;
 }
 
-.docs-search-results::-webkit-scrollbar-track,
-.versions-popover::-webkit-scrollbar-track {
+.docs-search-results::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.docs-search-results::-webkit-scrollbar-thumb,
-.versions-popover::-webkit-scrollbar-thumb {
+.docs-search-results::-webkit-scrollbar-thumb {
   border-radius: 999px;
   background: #39413d;
 }
@@ -449,28 +446,12 @@ pre {
   text-align: center;
 }
 
-.versions-dropdown {
-  position: relative;
-  z-index: 20;
-  margin-bottom: 12px;
-}
-
-.versions-dropdown > summary,
-.version-release > summary {
-  list-style: none;
-  cursor: pointer;
-}
-
-.versions-dropdown > summary::-webkit-details-marker,
-.version-release > summary::-webkit-details-marker {
-  display: none;
-}
-
-.versions-dropdown > summary {
+.versions-jump {
   display: flex;
   min-height: 40px;
   align-items: center;
-  justify-content: space-between;
+  gap: 9px;
+  margin-bottom: 12px;
   padding: 0 13px;
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -479,23 +460,12 @@ pre {
   font-size: 11px;
 }
 
-.versions-dropdown > summary::after {
-  content: "+";
-  margin-left: 8px;
-  color: #65706b;
-  font-family: "Fira Code", ui-monospace, monospace;
-}
-
-.versions-dropdown[open] > summary {
+.versions-jump:hover {
   border-color: rgb(143 225 210 / 0.25);
   color: #cbd2cc;
 }
 
-.versions-dropdown[open] > summary::after {
-  content: "−";
-}
-
-.versions-dropdown > summary strong {
+.versions-jump strong {
   margin-left: auto;
   color: #91bdb4;
   font-family: "Fira Code", ui-monospace, monospace;
@@ -503,73 +473,104 @@ pre {
   font-weight: 500;
 }
 
-.versions-popover {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  width: min(520px, calc(100vw - 40px));
-  max-height: min(620px, calc(100vh - 150px));
-  padding: 8px;
-  overflow-y: auto;
-  border: 1px solid rgb(255 255 255 / 0.12);
-  border-radius: 16px;
-  background: rgb(15 18 17 / 0.98);
-  box-shadow: 0 28px 80px rgb(0 0 0 / 0.48);
-  backdrop-filter: blur(18px);
-}
-
-.version-release {
-  border-bottom: 1px solid rgb(255 255 255 / 0.07);
-}
-
-.version-release:last-child {
-  border-bottom: 0;
-}
-
-.version-release > summary {
-  position: relative;
-  padding: 13px 34px 13px 12px;
-  color: #dce1dc;
-  font-size: 12px;
-  font-weight: 650;
-}
-
-.version-release > summary::after {
-  content: "+";
-  position: absolute;
-  top: 13px;
-  right: 12px;
+.versions-jump > span:last-child {
   color: #65706b;
   font-family: "Fira Code", ui-monospace, monospace;
 }
 
+.versions-section {
+  padding-top: 88px;
+  padding-bottom: 24px;
+  border-bottom: 0;
+}
+
+.versions-section .section-kicker {
+  margin-bottom: 18px;
+}
+
+.versions-section h2 {
+  margin-bottom: 44px;
+}
+
+.versions-list {
+  border-top: 1px solid var(--border);
+}
+
+.version-release {
+  border-bottom: 1px solid var(--border);
+}
+
+.version-release > summary {
+  position: relative;
+  display: flex;
+  min-height: 78px;
+  align-items: center;
+  padding: 0 52px 0 4px;
+  list-style: none;
+  color: #e7e9e4;
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  cursor: pointer;
+}
+
+.version-release > summary::-webkit-details-marker {
+  display: none;
+}
+
+.version-release > summary::after {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  width: 10px;
+  height: 10px;
+  content: "";
+  border-right: 1.5px solid #9aa49f;
+  border-bottom: 1.5px solid #9aa49f;
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.version-release > summary:hover {
+  color: var(--accent);
+}
+
+.version-release > summary:focus {
+  outline: none;
+}
+
+.version-release > summary:hover::after {
+  border-color: var(--accent);
+}
+
 .version-release[open] > summary::after {
-  content: "−";
+  transform: translateY(-25%) rotate(225deg);
 }
 
 .version-release-content {
-  padding: 0 12px 14px;
+  max-width: 940px;
+  padding: 0 48px 34px 4px;
 }
 
 .version-release-content p,
 .version-release-content li {
-  color: #8d9792;
-  font-size: 11px;
-  line-height: 1.7;
+  color: #929c97;
+  font-size: 13px;
+  line-height: 1.8;
 }
 
 .version-release-content ul,
 .version-release-content ol {
-  margin: 2px 0 0;
-  padding-left: 18px;
+  margin: 0;
+  padding-left: 20px;
 }
 
 .version-release-content li {
-  margin: 7px 0;
+  margin: 9px 0;
 }
 
 .version-release-content strong {
-  color: #d1d6d1;
+  color: #d9ddd7;
 }
 
 .version-release-content code {
@@ -945,17 +946,12 @@ pre {
   }
 
   .mobile-doc-tools .docs-search-wrap,
-  .mobile-doc-tools .versions-dropdown {
+  .mobile-doc-tools .versions-jump {
     margin-bottom: 0;
   }
 
   .mobile-doc-tools .docs-search-results {
     width: 100%;
-  }
-
-  .mobile-doc-tools .versions-popover {
-    right: 0;
-    left: auto;
   }
 
   .mobile-toc {
@@ -1020,16 +1016,6 @@ pre {
     width: calc(100vw - 24px);
     max-height: calc(100vh - 96px);
     border-radius: 15px;
-  }
-
-  .mobile-doc-tools .versions-popover {
-    position: relative;
-    top: auto;
-    right: auto;
-    width: 100%;
-    max-height: none;
-    margin-top: 8px;
-    box-shadow: none;
   }
 
   .mobile-toc nav {

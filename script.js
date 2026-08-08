@@ -3,7 +3,7 @@ const menuButton = document.querySelector(".mobile-menu-button");
 const mobileNav = document.querySelector("#mobile-nav");
 const progress = document.querySelector("#reading-progress");
 const sections = [...document.querySelectorAll(".doc-section")];
-const sidebarLinks = [...document.querySelectorAll(".sidebar-nav a")];
+const sidebarLinks = [...document.querySelectorAll(".sidebar-nav a, .versions-jump")];
 const searchWidgets = [...document.querySelectorAll("[data-search]")];
 
 const updateHeader = () => {
@@ -106,7 +106,7 @@ const searchEntries = [...document.querySelectorAll(".doc-section h2, .doc-secti
   let node = heading.nextElementSibling;
 
   while (node && !node.matches("h2, h3")) {
-    textParts.push(node.innerText ?? node.textContent ?? "");
+    textParts.push(node.textContent ?? node.innerText ?? "");
     node = node.nextElementSibling;
   }
 

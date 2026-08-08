@@ -134,15 +134,15 @@ function extractReleases(value) {
 }
 
 async function renderReleases(releases) {
-  const rendered = await Promise.all(releases.map(async (release, index) => {
+  const rendered = await Promise.all(releases.map(async (release) => {
     const body = (await marked.parse(release.markdown))
       .replace(
         /<a href="(https?:\/\/[^\"]+)">/g,
         '<a href="$1" target="_blank" rel="noreferrer">',
       );
 
-    return `<details class="version-release"${index === 0 ? ' open' : ''}>
-              <summary>Vera ${escapeHtml(release.version)}</summary>
+    return `<details class="version-release">
+              <summary>${escapeHtml(release.version)}</summary>
               <div class="version-release-content">${body.trim()}</div>
             </details>`;
   }));
