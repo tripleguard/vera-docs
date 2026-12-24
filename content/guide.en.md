@@ -91,7 +91,7 @@ Already use Vera? Fully exit it from the Windows system tray and back up your ex
 3. Apply the requested restart. When the bottom status reads **Chat ready**, type **“Tell me one interesting fact about the Moon.”** Text should appear in the same conversation, even without a microphone.
 4. No reply? Click **Show logs** in the status bar and read the first model error. A microphone or speech-output warning alone should not prevent a text reply. See [troubleshooting](#troubleshooting).
 
-![The new session has no GGUF configured and offers a Model settings button.](./assets/guide/en/first-start.webp "In this clean demo profile, no model is configured. The startup diagnostic may appear in Russian even after switching the interface to English.")
+![Vera reports “GGUF model not found” and offers a Model settings button.](./assets/guide/en/first-start.webp "No local model was found. Follow the GGUF setup steps below to set model.path, or open Model settings to connect a local server.")
 
 ![The ready Vera chat with the new-session welcome screen and message field.](./assets/guide/en/welcome.webp "A ready text chat. The status bar shows Chat ready; type a message to begin.")
 
