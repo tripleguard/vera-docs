@@ -10,10 +10,53 @@ For a first text conversation, you need only three things: [Vera](#install), [a 
 
 ## What you need {#requirements}
 
-- **Windows x64.** The current Rust desktop app displays its interface using Microsoft Edge WebView2. If the runtime is missing, install Microsoft’s [Evergreen WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
-- **A model that fits your PC.** The current source checkout does not include language-model weights. Use a compatible local GGUF file or a model already loaded in Ollama or LM Studio. Disk, RAM and video memory requirements vary with the model and context size. A microphone and an NVIDIA GPU are not required for text chat.
-- **Internet for setup.** Download the app, model and any optional components while online. Local chat and installed voice models do not need an internet connection to generate a reply. Website visits and online searches do.
-- **Only if building from source:** Git, Node.js 24 and npm, stable Rust with Cargo for Windows MSVC, Microsoft C++ Build Tools with **Desktop development with C++** and a Windows SDK. The Rust app itself has no Python backend. You don’t need these build tools for the published installer.
+Vera is designed for Windows x64. Your language model, rather than the app window itself, is the main consumer of memory. Below are the platform requirements and practical guidelines for choosing a model.
+
+| Component | Minimum / starting configuration | Recommended |
+| --- | --- | --- |
+| OS | Windows 10 1809 (build 17763) or newer, x64; system WebView2 | Up-to-date Windows 11 x64 |
+| Processor | An x64 CPU compatible with your llama.cpp build; aim for at least 4 physical cores | 6–8 physical cores or more, AVX2 support |
+| RAM | From 8 GiB for a small 2B Q4 model with a short context and voice disabled | From 16 GiB for 2–4B models and voice; see the table below for larger models |
+| GPU | Not needed in CPU mode | Discrete AMD, Intel or NVIDIA GPU with Vulkan; CUDA is a separate option for compatible NVIDIA GPUs |
+| Storage | Space for the app, runtime and model weights as estimated below | SSD, with free space for updates, temporary files and history |
+| Microphone and sound | Optional for text chat | Microphone and speakers/headphones for voice mode |
+| Internet | For downloading components and using online features | After installation, the local model, memory and voice can work offline |
+
+Core count and memory capacity are guidelines, not fixed hardware minimums enforced by Vera. AVX2 is recommended for performance and compatibility with common llama.cpp CPU builds; the required instruction set depends on the specific runtime. On an older processor, check compatibility with your chosen build. [llama.cpp prerequisites and builds](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md). If [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) is missing, install Microsoft Edge WebView2 Runtime.
+
+### Choosing hardware for your local LLM {#hardware-models}
+
+**Approximate planning estimates, not measured speeds or guaranteed compatibility.** For one text GGUF model with 4-bit quantization (such as Q4_K_M), a context of approximately 4096–8192 tokens and no other large models running at the same time:
+
+| Model size | Weights file, approx. | PC RAM: starting point, CPU mode | PC RAM: comfortable headroom | VRAM for offloading most or all layers to the GPU |
+| --- | --- | --- | --- | --- |
+| 2–4B Q4 | 1–3 GiB | 8 GiB (2B), 12 GiB (4B) | 16 GiB | 4–6 GiB |
+| 7–9B Q4 | 4–7 GiB | 16 GiB | 24–32 GiB | 8–12 GiB |
+| 12–14B Q4 | 7–11 GiB | 24 GiB | 32 GiB | 12–16 GiB |
+| 20–32B Q4 | 12–24 GiB | 32 GiB (20B), 48 GiB (32B) | 48–64 GiB | 24–32 GiB |
+
+B stands for billions of **total** parameters. Even if a mixture-of-experts (MoE) model activates only some of its parameters per token, plan for all of its weights. The values show total installed RAM/VRAM, not memory currently available at launch. Lower values in each range correspond to smaller models; particular architectures and weights can require more. Allow a further 2–4 GiB of system RAM as planning headroom for voice models, image analysis and other open applications, not as a measured footprint of these features.
+
+Estimated file sizes use roughly 4 bits per parameter plus metadata and higher-precision tensors (see [llama.cpp quantization](https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md)). For example, in the configuration checked during development, Qwen3.5-4B-Q4_K_M occupies 2.52 GiB on disk and the optional BF16 image projector occupies 0.63 GiB. These are file sizes, not RAM usage figures.
+
+When loading a model, you also need memory for Windows, Vera, the context's KV cache and runtime work buffers. Vera defaults to an 8192-token context; try 4096 if memory is tight. A larger context or higher-precision quantization (such as Q8 instead of Q4) increases requirements. Partial GPU offload leaves some weights in system RAM, and integrated graphics use shared system memory rather than adding dedicated RAM. Select CPU if you don't have a discrete GPU.
+
+Ollama and LM Studio connect through a local server on the same PC. If you choose either instead of managed llama.cpp, their weights and context still consume your computer's resources. Response speed and reliable tool use also depend on model architecture, drivers and quantization; memory capacity alone cannot guarantee either.
+
+### How much free disk space to leave {#storage-budget}
+
+The following are planned allowances **in addition to an already installed Windows and its paging file**, not exact distribution sizes:
+
+- **Built Rust app and CPU/Vulkan llama.cpp runtime:** allow at least 3 GiB excluding model weights, with room for downloading and replacing the runtime. Allow about 3 GiB more if installing CUDA because its libraries are downloaded separately.
+- **Language model:** add the actual GGUF file size (see the table above). Add together the sizes of all files you keep for multiple models, shards and projectors.
+- **Voice, optional:** about 0.52 GiB of package files (Russian and English Sherpa speech recognition, Supertonic 3 and native voice DLLs). Allow 1 GiB extra including headroom.
+- **Development from source:** after installing build tools, allow at least 20 GiB for source files, dependencies, the Cargo cache and build artifacts, in addition to weights and voice files. If Build Tools/Windows SDK are not installed yet, allow the space reported by their installer; this can add tens of GiB.
+
+For example, for a built CPU/Vulkan app with one 4B Q4 model (a 2.5–3 GiB file) and voice, leave at least 7 GiB free. History, documents and future models can use more disk space.
+
+**Only if building from source:** Git, Node.js 24 with npm, stable Rust with Cargo and the x64 MSVC toolchain, Microsoft C++ Build Tools with **Desktop development with C++**, the Windows SDK and WebView2 Runtime. Vera itself doesn't require Python. [Tauri Windows prerequisites](https://v2.tauri.app/start/prerequisites/#windows).
+
+If you're new to Vera, start with a 2–4B Q4 Instruct/Chat model in text mode. On a constrained PC, use a smaller context and economy mode. Move up to larger models for complex tasks when resources permit. [Vera model configuration guidelines](https://github.com/tripleguard/Vera/blob/main/docs/local-model-profiles.md).
 
 ## Install Vera {#install}
 
