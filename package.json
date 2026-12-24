@@ -3,9 +3,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "sync": "node scripts/sync-readme.mjs"
+    "build": "node scripts/build.mjs",
+    "sync": "npm run build",
+    "check": "node scripts/build.mjs --check",
+    "preview": "node scripts/preview.mjs",
+    "test": "npm run check && node scripts/test-browser.mjs",
+    "test:browser": "node scripts/test-browser.mjs"
   },
   "dependencies": {
     "marked": "18.0.7"
+  },
+  "devDependencies": {
+    "playwright-core": "1.58.2"
   }
 }

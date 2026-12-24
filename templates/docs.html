@@ -1,144 +1,70 @@
 <!doctype html>
-<html lang="ru">
+<html lang="{{LANG}}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Документация Vera</title>
-  <meta name="description" content="Актуальная документация локального голосового агента Vera, синхронизированная с README проекта.">
-  <link rel="canonical" href="https://docs.agentvera.ru/">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="{{DESCRIPTION}}">
+  <title>{{PAGE_TITLE}}</title>
+  <link rel="canonical" href="{{CANONICAL}}">
+  <link rel="alternate" hreflang="ru" href="https://docs.agentvera.ru/">
+  <link rel="alternate" hreflang="en" href="https://docs.agentvera.ru/en.html">
+  <link rel="alternate" hreflang="x-default" href="https://docs.agentvera.ru/">
   <link rel="icon" href="./vera.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=14">
+  <link rel="stylesheet" href="./styles.css?v={{ASSET_VERSION}}">
+  <script defer src="./script.js?v={{ASSET_VERSION}}"></script>
 </head>
 <body>
+  <a class="skip-link" href="#guide">{{SKIP}}</a>
   <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
-
   <header class="site-header" id="site-header">
     <div class="header-container">
-      <a class="brand" href="https://agentvera.ru/">
-        <span class="brand-mark">
-          <img src="./vera.svg" alt="" width="32" height="32">
-        </span>
-        <span>Vera</span>
-      </a>
-
-      <nav class="top-nav" aria-label="Основная навигация">
-        <a href="https://agentvera.ru/#features">Возможности</a>
-        <a href="https://agentvera.ru/#local">Приватность</a>
-        <a class="header-github" href="https://github.com/tripleguard/Vera" target="_blank" rel="noreferrer">
-          GitHub
-        </a>
-        <a class="header-download" href="https://agentvera.ru/#start">Скачать</a>
-      </nav>
-
-      <button class="mobile-menu-button" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-nav">
-        <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-        <svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="m6 6 12 12M18 6 6 18"/>
-        </svg>
-      </button>
+      <div class="brand-lockup">
+        <a class="brand" href="https://agentvera.ru/" aria-label="Vera"><span class="brand-mark"><img src="./vera.svg" alt="" width="32" height="32"></span>Vera</a>
+        <span class="brand-divider" aria-hidden="true">/</span><a class="docs-home" href="{{HOME}}">{{DOCS_SHORT}}</a>
+      </div>
+      <div class="header-actions">
+        <nav class="top-nav" aria-label="{{MAIN_NAV}}">{{MAIN_LINKS}}</nav>
+        <nav class="languages" aria-label="{{LANGUAGE}}">{{LANG_LINKS}}</nav>
+        <details class="mobile-menu">
+          <summary aria-label="{{MAIN_NAV}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
+          <nav class="mobile-nav" aria-label="{{MAIN_NAV}}"><button type="button" class="menu-search">{{SEARCH}}</button>{{MAIN_LINKS}}</nav>
+        </details>
+      </div>
     </div>
-
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Мобильная навигация">
-      <a href="https://agentvera.ru/#features">Возможности</a>
-      <a href="https://agentvera.ru/#local">Приватность</a>
-      <a href="https://github.com/tripleguard/Vera" target="_blank" rel="noreferrer">GitHub</a>
-      <a class="header-download" href="https://agentvera.ru/#start">Скачать</a>
-    </nav>
   </header>
-
   <main class="docs-layout">
     <aside class="docs-sidebar">
       <div class="sidebar-inner">
-        <div class="sidebar-heading">
-          <span>Документация</span>
-        </div>
-
-        <div class="docs-search-wrap" data-search>
-          <label class="docs-search">
-            <span class="sr-only">Поиск по документации</span>
-            <input type="search" placeholder="Поиск по документации" autocomplete="off" aria-label="Поиск по документации" aria-expanded="false">
-            <kbd>/</kbd>
-          </label>
-          <div class="docs-search-results" role="dialog" aria-label="Результаты поиска" hidden></div>
-        </div>
-
-        <a class="versions-jump" href="#versions">
-          <span>Версии</span>
-          <strong>{{LATEST_VERSION}}</strong>
-          <span aria-hidden="true">↓</span>
-        </a>
-
-        <nav class="sidebar-nav" aria-label="Разделы документации">
-          {{NAVIGATION}}
-        </nav>
-
-        <a class="source-link" href="https://github.com/tripleguard/Vera/blob/main/README.md" target="_blank" rel="noreferrer">
-          <span>Исходный README</span>
-          <span aria-hidden="true">↗</span>
-        </a>
+        <div class="sidebar-heading">{{SIDEBAR_HEADING}}</div>
+        {{DESKTOP_SEARCH}}
+        <nav class="sidebar-nav" aria-label="{{CONTENTS}}">{{NAVIGATION}}</nav>
+        <a class="source-link" href="{{GUIDE_SOURCE}}">{{GUIDE_FILE}} <span aria-hidden="true">↗</span></a>
       </div>
     </aside>
-
-    <article class="docs-content" id="docs-content">
-      <div class="mobile-doc-tools">
-        <div class="docs-search-wrap" data-search>
-          <label class="docs-search">
-            <span class="sr-only">Поиск по документации</span>
-            <input type="search" placeholder="Поиск по документации" autocomplete="off" aria-label="Поиск по документации" aria-expanded="false">
-            <kbd>/</kbd>
-          </label>
-          <div class="docs-search-results" role="dialog" aria-label="Результаты поиска" hidden></div>
-        </div>
-
-        <a class="versions-jump" href="#versions">
-          <span>Версии</span>
-          <strong>{{LATEST_VERSION}}</strong>
-          <span aria-hidden="true">↓</span>
-        </a>
-      </div>
-
+    <article class="docs-content" id="guide" tabindex="-1">
+      <div class="mobile-doc-tools">{{MOBILE_SEARCH}}</div>
       <details class="mobile-toc">
-        <summary>Разделы документации</summary>
-        <nav aria-label="Мобильное оглавление">
-          {{NAVIGATION}}
-          <a href="#versions">Версии</a>
-        </nav>
+        <summary>{{CONTENTS}}</summary>
+        <nav aria-label="{{CONTENTS}}">{{NAVIGATION}}</nav>
       </details>
-
-      <section class="docs-hero" id="overview">
-        <h1>Документация Vera</h1>
+      <header class="docs-hero">
+        <div class="eyebrow"><span class="edition-dot"></span>{{EYEBROW}} <span aria-hidden="true">/</span> Windows x64</div>
+        <h1>{{HEADING}}</h1>
         <p class="hero-lead">{{LEAD}}</p>
-
-        <p class="hero-facts">Python {{PYTHON}} · Node.js {{NODE}} · Тестов: {{TESTS}}</p>
-
-        <blockquote class="hero-notice">
-          {{NOTICE}}
-        </blockquote>
-      </section>
-
+        <nav class="quick-path" aria-label="{{QUICK_START}}">{{QUICK_LINKS}}</nav>
+        <p class="edition-note"><a href="#versions">{{EDITION_NOTE}}</a></p>
+      </header>
       {{CONTENT}}
-
-      <section class="doc-section versions-section">
-        <h2 id="versions">Версии</h2>
-        <div class="versions-list">
-          {{VERSIONS}}
-        </div>
+      <section class="guide-versions" id="versions" tabindex="-1" aria-labelledby="versions-title">
+        <h2 id="versions-title">{{VERSIONS_TITLE}}</h2>
+        <p>{{VERSION_NOTE}}</p>
+        <div class="version-links">{{VERSION_LINKS}}</div>
       </section>
     </article>
   </main>
-
   <footer class="docs-footer">
-    <div>
-      <span>Vera</span>
-      <a href="https://github.com/tripleguard/Vera" target="_blank" rel="noreferrer">GitHub</a>
-    </div>
+    <div><span class="footer-brand">Vera<span> / {{DOCS_SHORT}}</span></span><nav aria-label="{{LINKS}}"><a href="{{EDIT_SOURCE}}">{{EDIT_GUIDE}}</a><a href="https://github.com/tripleguard/Vera/releases">{{RELEASES}}</a><a href="https://github.com/tripleguard/Vera">{{APP_SOURCE}}</a><a href="#guide">{{TOP}} ↑</a></nav></div>
   </footer>
-
-  <script src="./script.js?v=14"></script>
 </body>
 </html>

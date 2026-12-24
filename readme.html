@@ -3,817 +3,497 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Документация Vera</title>
-  <meta name="description" content="Актуальная документация локального голосового агента Vera, синхронизированная с README проекта.">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Пользовательская документация Vera для Windows: установка, первый запуск, настройка локальной модели и голоса, мини-Вера и решение проблем.">
+  <title>Руководство пользователя · Vera</title>
   <link rel="canonical" href="https://docs.agentvera.ru/">
+  <link rel="alternate" hreflang="ru" href="https://docs.agentvera.ru/">
+  <link rel="alternate" hreflang="en" href="https://docs.agentvera.ru/en.html">
+  <link rel="alternate" hreflang="x-default" href="https://docs.agentvera.ru/">
   <link rel="icon" href="./vera.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=14">
+  <link rel="stylesheet" href="./styles.css?v=0e6fd26082">
+  <script defer src="./script.js?v=0e6fd26082"></script>
 </head>
 <body>
+  <a class="skip-link" href="#guide">Перейти к руководству</a>
   <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
-
   <header class="site-header" id="site-header">
     <div class="header-container">
-      <a class="brand" href="https://agentvera.ru/">
-        <span class="brand-mark">
-          <img src="./vera.svg" alt="" width="32" height="32">
-        </span>
-        <span>Vera</span>
-      </a>
-
-      <nav class="top-nav" aria-label="Основная навигация">
-        <a href="https://agentvera.ru/#features">Возможности</a>
-        <a href="https://agentvera.ru/#local">Приватность</a>
-        <a class="header-github" href="https://github.com/tripleguard/Vera" target="_blank" rel="noreferrer">
-          GitHub
-        </a>
-        <a class="header-download" href="https://agentvera.ru/#start">Скачать</a>
-      </nav>
-
-      <button class="mobile-menu-button" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-nav">
-        <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-        <svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="m6 6 12 12M18 6 6 18"/>
-        </svg>
-      </button>
+      <div class="brand-lockup">
+        <a class="brand" href="https://agentvera.ru/" aria-label="Vera"><span class="brand-mark"><img src="./vera.svg" alt="" width="32" height="32"></span>Vera</a>
+        <span class="brand-divider" aria-hidden="true">/</span><a class="docs-home" href="./">Документация</a>
+      </div>
+      <div class="header-actions">
+        <nav class="top-nav" aria-label="Навигация по сайту"><a href="https://agentvera.ru/#features">Возможности</a><a href="#privacy">Приватность</a><a href="https://github.com/tripleguard/Vera">GitHub <span aria-hidden="true">↗</span></a><a class="header-install" href="#install">Установка</a></nav>
+        <nav class="languages" aria-label="Язык документации"><a lang="ru" hreflang="ru" href="./" aria-current="page" aria-label="Русский">RU</a><a lang="en" hreflang="en" href="./en.html" data-language-switch aria-label="English">EN</a></nav>
+        <details class="mobile-menu">
+          <summary aria-label="Навигация по сайту"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
+          <nav class="mobile-nav" aria-label="Навигация по сайту"><button type="button" class="menu-search">Поиск по руководству</button><a href="https://agentvera.ru/#features">Возможности</a><a href="#privacy">Приватность</a><a href="https://github.com/tripleguard/Vera">GitHub <span aria-hidden="true">↗</span></a><a class="header-install" href="#install">Установка</a></nav>
+        </details>
+      </div>
     </div>
-
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Мобильная навигация">
-      <a href="https://agentvera.ru/#features">Возможности</a>
-      <a href="https://agentvera.ru/#local">Приватность</a>
-      <a href="https://github.com/tripleguard/Vera" target="_blank" rel="noreferrer">GitHub</a>
-      <a class="header-download" href="https://agentvera.ru/#start">Скачать</a>
-    </nav>
   </header>
-
   <main class="docs-layout">
     <aside class="docs-sidebar">
       <div class="sidebar-inner">
-        <div class="sidebar-heading">
-          <span>Документация</span>
-        </div>
-
-        <div class="docs-search-wrap" data-search>
-          <label class="docs-search">
-            <span class="sr-only">Поиск по документации</span>
-            <input type="search" placeholder="Поиск по документации" autocomplete="off" aria-label="Поиск по документации" aria-expanded="false">
-            <kbd>/</kbd>
-          </label>
-          <div class="docs-search-results" role="dialog" aria-label="Результаты поиска" hidden></div>
-        </div>
-
-        <a class="versions-jump" href="#versions">
-          <span>Версии</span>
-          <strong>1.1.2</strong>
-          <span aria-hidden="true">↓</span>
-        </a>
-
-        <nav class="sidebar-nav" aria-label="Разделы документации">
-          <a href="#о-проекте">О проекте</a>
-          <a href="#возможности">Возможности</a>
-          <a href="#архитектура-памяти">Архитектура памяти</a>
-          <a href="#системные-требования">Системные требования</a>
-          <a href="#установка-и-запуск">Установка и запуск</a>
-          <a href="#графический-интерфейс-gui">Графический интерфейс (GUI)</a>
-          <a href="#внешние-llm-серверы">Внешние LLM-серверы</a>
-          <a href="#периодические-задачи-и-напоминания">Периодические задачи и напоминания</a>
-          <a href="#полный-справочник-команд">Полный справочник команд</a>
-          <a href="#skills">Skills</a>
-          <a href="#инструменты-tools">Инструменты (Tools)</a>
-          <a href="#telegram-режим">Telegram-режим</a>
-          <a href="#как-работает-веб-поиск">Как работает веб-поиск</a>
-          <a href="#конфигурация">Конфигурация</a>
-          <a href="#запуск-через-viteelectron">Запуск через Vite/Electron</a>
-          <a href="#тестирование">Тестирование</a>
-          <a href="#устранение-неполадок">Устранение неполадок</a>
-          <a href="#faq">FAQ</a>
-          <a href="#благодарности">Благодарности</a>
-          <a href="#лицензии-и-ссылки">Лицензии и ссылки</a>
-        </nav>
-
-        <a class="source-link" href="https://github.com/tripleguard/Vera/blob/main/README.md" target="_blank" rel="noreferrer">
-          <span>Исходный README</span>
-          <span aria-hidden="true">↗</span>
-        </a>
+        <div class="sidebar-heading">Руководство пользователя</div>
+        <div class="docs-search-wrap" data-search><label class="docs-search">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+    <span class="sr-only">Поиск по руководству</span><input type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="options-d" placeholder="Поиск по руководству" autocomplete="off" spellcheck="false" aria-expanded="false"><kbd aria-hidden="true">/</kbd>
+  </label><div class="docs-search-results" hidden><div class="search-results-header"><span class="search-results-heading"></span><button type="button" class="search-close" aria-label="Закрыть поиск">×</button></div><div class="search-results-list" id="options-d" role="listbox" aria-label="Результаты поиска"></div></div><span class="sr-only search-live" role="status" aria-live="polite"></span></div>
+        <nav class="sidebar-nav" aria-label="Оглавление"><div class="toc-group"><span class="toc-label">С чего начать</span><a href="#overview" title="Что такое Vera">Знакомство</a><a href="#requirements" title="Системные требования">Системные требования</a><a href="#install" title="Установка">Установка</a><a href="#first-start" title="Первый запуск">Первый запуск</a></div>
+<div class="toc-group"><span class="toc-label">Настроить Веру</span><a href="#model" title="Подключение языковой модели">Модель</a><a href="#voice" title="Настройка голоса">Голос и микрофон</a><a href="#settings" title="Настройки приложения">Настройки</a></div>
+<div class="toc-group"><span class="toc-label">Использовать</span><a href="#mini-vera" title="Мини-Вера на рабочем столе">Мини-Вера</a><a href="#chat" title="Чат, вложения и навыки">Чат</a><a href="#workspace" title="Файлы, проекты и терминал">Рабочая папка</a><a href="#browser" title="Браузер и веб-поиск">Браузер</a><a href="#memory" title="Память и история">Память</a><a href="#automation" title="Напоминания и автоматизация">Автоматизация</a></div>
+<div class="toc-group"><span class="toc-label">Справка</span><a href="#privacy" title="Приватность и локальная работа">Приватность</a><a href="#troubleshooting" title="Если что-то пошло не так">Решение проблем</a></div></nav>
+        <a class="source-link" href="https://github.com/tripleguard/vera-docs/blob/main/content/guide.ru.md">Исходник руководства <span aria-hidden="true">↗</span></a>
       </div>
     </aside>
-
-    <article class="docs-content" id="docs-content">
-      <div class="mobile-doc-tools">
-        <div class="docs-search-wrap" data-search>
-          <label class="docs-search">
-            <span class="sr-only">Поиск по документации</span>
-            <input type="search" placeholder="Поиск по документации" autocomplete="off" aria-label="Поиск по документации" aria-expanded="false">
-            <kbd>/</kbd>
-          </label>
-          <div class="docs-search-results" role="dialog" aria-label="Результаты поиска" hidden></div>
-        </div>
-
-        <a class="versions-jump" href="#versions">
-          <span>Версии</span>
-          <strong>1.1.2</strong>
-          <span aria-hidden="true">↓</span>
-        </a>
-      </div>
-
+    <article class="docs-content" id="guide" tabindex="-1">
+      <div class="mobile-doc-tools"><div class="docs-search-wrap" data-search><label class="docs-search">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+    <span class="sr-only">Поиск по руководству</span><input type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="options-m" placeholder="Поиск по руководству" autocomplete="off" spellcheck="false" aria-expanded="false"><kbd aria-hidden="true">/</kbd>
+  </label><div class="docs-search-results" hidden><div class="search-results-header"><span class="search-results-heading"></span><button type="button" class="search-close" aria-label="Закрыть поиск">×</button></div><div class="search-results-list" id="options-m" role="listbox" aria-label="Результаты поиска"></div></div><span class="sr-only search-live" role="status" aria-live="polite"></span></div></div>
       <details class="mobile-toc">
-        <summary>Разделы документации</summary>
-        <nav aria-label="Мобильное оглавление">
-          <a href="#о-проекте">О проекте</a>
-          <a href="#возможности">Возможности</a>
-          <a href="#архитектура-памяти">Архитектура памяти</a>
-          <a href="#системные-требования">Системные требования</a>
-          <a href="#установка-и-запуск">Установка и запуск</a>
-          <a href="#графический-интерфейс-gui">Графический интерфейс (GUI)</a>
-          <a href="#внешние-llm-серверы">Внешние LLM-серверы</a>
-          <a href="#периодические-задачи-и-напоминания">Периодические задачи и напоминания</a>
-          <a href="#полный-справочник-команд">Полный справочник команд</a>
-          <a href="#skills">Skills</a>
-          <a href="#инструменты-tools">Инструменты (Tools)</a>
-          <a href="#telegram-режим">Telegram-режим</a>
-          <a href="#как-работает-веб-поиск">Как работает веб-поиск</a>
-          <a href="#конфигурация">Конфигурация</a>
-          <a href="#запуск-через-viteelectron">Запуск через Vite/Electron</a>
-          <a href="#тестирование">Тестирование</a>
-          <a href="#устранение-неполадок">Устранение неполадок</a>
-          <a href="#faq">FAQ</a>
-          <a href="#благодарности">Благодарности</a>
-          <a href="#лицензии-и-ссылки">Лицензии и ссылки</a>
-          <a href="#versions">Версии</a>
-        </nav>
+        <summary>Оглавление</summary>
+        <nav aria-label="Оглавление"><div class="toc-group"><span class="toc-label">С чего начать</span><a href="#overview" title="Что такое Vera">Знакомство</a><a href="#requirements" title="Системные требования">Системные требования</a><a href="#install" title="Установка">Установка</a><a href="#first-start" title="Первый запуск">Первый запуск</a></div>
+<div class="toc-group"><span class="toc-label">Настроить Веру</span><a href="#model" title="Подключение языковой модели">Модель</a><a href="#voice" title="Настройка голоса">Голос и микрофон</a><a href="#settings" title="Настройки приложения">Настройки</a></div>
+<div class="toc-group"><span class="toc-label">Использовать</span><a href="#mini-vera" title="Мини-Вера на рабочем столе">Мини-Вера</a><a href="#chat" title="Чат, вложения и навыки">Чат</a><a href="#workspace" title="Файлы, проекты и терминал">Рабочая папка</a><a href="#browser" title="Браузер и веб-поиск">Браузер</a><a href="#memory" title="Память и история">Память</a><a href="#automation" title="Напоминания и автоматизация">Автоматизация</a></div>
+<div class="toc-group"><span class="toc-label">Справка</span><a href="#privacy" title="Приватность и локальная работа">Приватность</a><a href="#troubleshooting" title="Если что-то пошло не так">Решение проблем</a></div></nav>
       </details>
-
-      <section class="docs-hero" id="overview">
-        <h1>Документация Vera</h1>
-        <p class="hero-lead">Полностью локальный голосовой агент с оффлайн-распознаванием речи, встроенной локальной моделью LLM и удобным графическим интерфейсом.</p>
-
-        <p class="hero-facts">Python 3.10+ · Node.js 20.19+ · Тестов: 146</p>
-
-        <blockquote class="hero-notice">
-          <strong>Telegram-интеграция временно отключена.</strong> Код, зависимость и данные сохранены, но интеграция не публикуется модели и не запускается через команды или <code>/tg</code>.
-        </blockquote>
-      </section>
-
-      <section class="doc-section"><h2 id="о-проекте">О проекте</h2>
-<p>Vera — локальный голосовой агент для Windows, работающий без передачи данных в облако. Все вычисления выполняются на компьютере пользователя:</p>
-<ul>
-<li><strong>Распознавание речи:</strong> Sherpa-ONNX (оффлайн, streaming)</li>
-<li><strong>Модель LLM:</strong> Ваша локальная (при разработке использовалась Qwen 3.5 2B) или внешний сервер (Ollama, LM Studio)</li>
-<li><strong>Синтез речи:</strong> Supertonic (высококачественный нейросетевой голос Lily, локально через ONNX Runtime)</li>
-<li><strong>Интерфейс:</strong> Плавающий виджет и полноценное окно чата поверх всех окон</li>
-</ul>
-<p><strong>Важно:</strong> агент может ошибаться. Проверяйте критически важные данные, включая результаты веб-поиска, курсы валют, погодные данные и статистику.</p>
-<p>Чтобы прервать разговор Веры, скажите <strong>&quot;Вера&quot;</strong> — она остановится и будет ждать команду.</p>
-<p>Вы можете скачать агента на сайте <a href="https://agentvera.ru" target="_blank" rel="noreferrer">https://agentvera.ru</a></p></section>
-
-      <section class="doc-section"><h2 id="возможности">Возможности</h2>
-<table>
-<thead>
-<tr>
-<th>Категория</th>
-<th>Функции</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Интерфейс</td>
-<td>Плавающий виджет, текстовый чат, сессии, архив, заметки, проекты, рабочая панель, логи в реальном времени и шесть тем оформления</td>
-</tr>
-<tr>
-<td>Трей и запуск</td>
-<td>Иконка в системном трее Windows, открытие чата, скрытие и восстановление плавающего виджета, защита от запуска второго экземпляра</td>
-</tr>
-<tr>
-<td>Голосовое управление</td>
-<td>Активация по слову, прерывание командой, офлайн STT, синтез речи, выбор устройств ввода и вывода без перезапуска</td>
-</tr>
-<tr>
-<td>LLM-управление</td>
-<td>Переключение мышления, токенный бюджет, версия llama.cpp в настройках, обновление llama.cpp из интерфейса и подключение внешних LLM-серверов</td>
-</tr>
-<tr>
-<td>Приложения</td>
-<td>Запуск, закрытие, автоматический запуск по расписанию</td>
-</tr>
-<tr>
-<td>Окна</td>
-<td>Управление окнами (свернуть, развернуть, переключить)</td>
-</tr>
-<tr>
-<td>Файлы</td>
-<td>Поиск и открытие файлов, drag-and-drop, вставка из буфера обмена, предпросмотр изображений и анализ документов</td>
-</tr>
-<tr>
-<td>Мультимодальность</td>
-<td>Изображения на вход модели через локальный <code>mmproj</code>, совместные текстовые и визуальные запросы</td>
-</tr>
-<tr>
-<td>Веб</td>
-<td>Поиск, погода, курсы валют</td>
-</tr>
-<tr>
-<td>Продуктивность</td>
-<td>Таймеры, периодические задачи, заметки, списки задач, холст для рисования и визуальное управление расписанием</td>
-</tr>
-<tr>
-<td>Система</td>
-<td>Громкость, яркость, управление музыкой, скриншоты, меню Пуск, проводник</td>
-</tr>
-<tr>
-<td>Skills</td>
-<td>Локальные инструкции для специализированных сценариев с автоматической активацией и отдельными профилями инструментов</td>
-</tr>
-<tr>
-<td>Инструменты</td>
-<td>Чтение документов, интерпретатор Python, генерация презентаций, докладов, отчетов и текстовых документов</td>
-</tr>
-<tr>
-<td>Telegram</td>
-<td>Интеграция и данные сохранены, но функция временно деактивирована</td>
-</tr>
-<tr>
-<td>Память</td>
-<td>Гибридный поиск (BM25 + recency + category), закрепление фактов, автокатегоризация, сохранение контекста диалога</td>
-</tr>
-<tr>
-<td>Надежность</td>
-<td>Текстовый режим при недоступном голосовом пакете, отдельные статусы LLM/TTS/STT/audio, автоперезапуск backend и защищенный IPC-мост Electron</td>
-</tr>
-</tbody></table></section>
-
-      <section class="doc-section"><h2 id="архитектура-памяти">Архитектура памяти</h2>
-<p>Память Веры — это <strong>гибридная система поиска</strong>, спроектированная для работы полностью локально (без векторных БД и эмбеддингов, чтобы оставаться в рамках небольших моделей).</p>
-<h3 id="хранение">Хранение</h3>
-<table>
-<thead>
-<tr>
-<th>Что</th>
-<th>Где</th>
-<th>Формат</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Профиль и долгосрочные факты</td>
-<td><code>data/memory.json</code></td>
-<td>JSON</td>
-</tr>
-<tr>
-<td>История диалогов и сессии</td>
-<td><code>data/vera.db</code></td>
-<td>SQLite</td>
-</tr>
-</tbody></table>
-<p>Миграция из старого <code>.md</code> формата в JSON происходит автоматически и однократно при первом запуске; далее агент работает только с JSON.</p>
-<h3 id="категории-фактов">Категории фактов</h3>
-<p>Каждый факт автоматически относится к одной из категорий по regex-эвристикам (без LLM-вызова):</p>
-<table>
-<thead>
-<tr>
-<th>Категория</th>
-<th>Триггеры</th>
-<th>Пример</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>identity</code></td>
-<td>зовут, моё имя, кто я</td>
-<td>&quot;Меня зовут Тестовый пользователь&quot;</td>
-</tr>
-<tr>
-<td><code>contact</code></td>
-<td>@, телефон, почта, email</td>
-<td>&quot;мой email <a href="mailto:user@example.com">user@example.com</a>&quot;</td>
-</tr>
-<tr>
-<td><code>preference</code></td>
-<td>люблю, нравится, ненавижу, предпочитаю</td>
-<td>&quot;Любит тёмный шоколад&quot;</td>
-</tr>
-<tr>
-<td><code>project</code></td>
-<td>проект, задача, работаю над, разрабатываю</td>
-<td>&quot;Работаю над Vera&quot;</td>
-</tr>
-<tr>
-<td><code>fact</code></td>
-<td>(по умолчанию)</td>
-<td>&quot;Есть кот по имени Барсик&quot;</td>
-</tr>
-</tbody></table>
-<h3 id="гибридный-поиск">Гибридный поиск</h3>
-<p>Когда пользователь отправляет сообщение, агент извлекает <strong>последнюю реплику пользователя</strong> из истории диалога и использует её как поисковый запрос. Поиск работает по формуле:</p>
-<pre><code>score = 0.50 × keyword_score
-      + 0.30 × recency_score (с hard-cap 5%)
-      + 0.20 × category_match
-      + 0.15 × pinned_bonus
-</code></pre>
-<ul>
-<li><strong>keyword_score</strong> — BM25 с лёгким стеммингом (русские и английские словоформы: <em>Москва/Москве/Москву</em>, <em>loves/loved/loving</em>). Per-corpus нормализация (max raw → 1.0) даёт стабильный gate на маленьких корпусах.</li>
-<li><strong>recency_score</strong> — линейный спад от 1.0 (сейчас) до 0.0 (год назад), ограничен 5% вклада.</li>
-<li><strong>category_match</strong> — если категория запроса совпадает с категорией факта, +0.20 × weight[category] (preference/project весят 1.2, остальные 1.0).</li>
-<li><strong>pinned_bonus</strong> — закреплённые факты всегда попадают в контекст, даже при BM25 = 0.</li>
-</ul>
-<p>Итоговый контекст = <code>профиль + pinned-факты (целиком) + top-3 recalled факта</code>, с жёстким cap в 600 символов.</p>
-<h3 id="закрепление-фактов">Закрепление фактов</h3>
-<p>Любой факт можно «приколоть» через API — он будет гарантированно попадать в system prompt агента. Полезно для критичной информации (аллергии, имя, ограничения), которая не должна «выпасть» из контекста при большом корпусе фактов.</p>
-<h3 id="лимиты">Лимиты</h3>
-<table>
-<thead>
-<tr>
-<th>Параметр</th>
-<th>Значение</th>
-<th>Зачем</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>MAX_FACTS</code></td>
-<td>20</td>
-<td>Не даём корпусу расти бесконтролчно</td>
-</tr>
-<tr>
-<td><code>MAX_CONTEXT_LENGTH</code></td>
-<td>600 символов</td>
-<td>Не раздуваем system prompt</td>
-</tr>
-<tr>
-<td><code>MAX_DIALOG_MESSAGES</code></td>
-<td>20</td>
-<td>Ограничение истории диалога</td>
-</tr>
-<tr>
-<td><code>MAX_SESSION_SUMMARY_LENGTH</code></td>
-<td>300 символов</td>
-<td>Саммари сессии</td>
-</tr>
-</tbody></table></section>
-
-      <section class="doc-section"><h2 id="системные-требования">Системные требования</h2>
-<p>С учетом встроенной локальной LLM (Qwen3.5-2B-GGUF) и нейросетевых движков распознавания/синтеза речи (Sherpa-ONNX STT, Supertonic TTS):</p>
-<table>
+      <header class="docs-hero">
+        <div class="eyebrow"><span class="edition-dot"></span>Пользовательский гид <span aria-hidden="true">/</span> Windows x64</div>
+        <h1>Руководство по Вере</h1>
+        <p class="hero-lead">От первого запуска до повседневных задач: подключите модель, выберите голос и познакомьтесь с мини-Верой на рабочем столе.</p>
+        <nav class="quick-path" aria-label="Быстрые переходы"><a href="#install"><span class="step-index" aria-hidden="true">01</span> Установить Веру</a><a href="#model"><span class="step-index" aria-hidden="true">02</span> Настроить модель</a><a href="#voice"><span class="step-index" aria-hidden="true">03</span> Включить голос</a></nav>
+        <p class="edition-note"><a href="#versions">Исходники 1.1.3 · Выпущенный установщик 1.1.2</a></p>
+      </header>
+      <section class="doc-section" aria-labelledby="overview" data-keywords="Знакомство"><span id="о-проекте" class="legacy-anchor" data-other-anchor="overview" aria-hidden="true"></span><span id="возможности" class="legacy-anchor" data-other-anchor="overview" aria-hidden="true"></span><span id="благодарности" class="legacy-anchor" data-other-anchor="overview" aria-hidden="true"></span><h2 id="overview" tabindex="-1" data-other-anchor="overview">Что такое Vera</h2>
+<p>Vera — настольная помощница для Windows. Вы можете вести с ней диалог текстом или голосом, управлять приложениями, работать с файлами и документами, создавать небольшие проекты и настраивать напоминания. На рабочем столе живёт мини-Вера: чиби-персонаж, через которого удобно открывать чат.</p>
+<p>В актуальной версии приложение и ядро написаны на Rust, интерфейс работает в системном WebView2 через Tauri. Для обычного чата с локальной моделью не нужна облачная подписка или ключ API.</p>
+<blockquote>
+<p><strong>О версиях.</strong> Это руководство описывает текущие исходники Vera 1.1.3 в ветке main. Опубликованный на GitHub установщик v1.1.2 выпущен до перехода на Rust. Его интерфейс и некоторые действия отличаются от скриншотов здесь. Чтобы пользоваться всеми описанными возможностями уже сейчас, запускайте Vera из исходников.</p>
+</blockquote>
+<p>Начните с <a href="#requirements">системных требований</a>, <a href="#install">установки</a> и <a href="#model">подключения модели</a>. Для первого знакомства голос необязателен: текстовый чат работает и без микрофона.</p>
+</section>
+<section class="doc-section" aria-labelledby="requirements" data-keywords="Системные требования система оборудование память видеокарта"><span id="системные-требования" class="legacy-anchor" data-other-anchor="requirements" aria-hidden="true"></span><h2 id="requirements" tabindex="-1" data-other-anchor="requirements">Системные требования</h2>
+<div class="docs-table-wrap"><table>
 <thead>
 <tr>
 <th>Компонент</th>
-<th>Минимальные</th>
-<th>Рекомендуемые</th>
+<th>Что нужно</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>ОС</td>
-<td>Windows 10 (x64)</td>
-<td>Windows 11 (x64)</td>
+<td>Windows 10 версии 1809 или новее, либо Windows 11, x64</td>
 </tr>
 <tr>
-<td>Процессор (CPU)</td>
-<td>2 ядра, с поддержкой AVX2</td>
-<td>4+ ядер (Intel Core i5+ / AMD Ryzen)</td>
+<td>Процессор</td>
+<td>Совместимый с выбранной сборкой llama.cpp и языковой моделью</td>
 </tr>
 <tr>
-<td>ОЗУ (RAM)</td>
-<td>8 ГБ</td>
-<td>16 ГБ</td>
+<td>ОЗУ и видеопамять</td>
+<td>Зависит от размера и квантования модели, контекста и голосовых компонентов. Фиксированный минимум для всех моделей не установлен.</td>
 </tr>
 <tr>
-<td>Место на диске</td>
-<td>4 ГБ</td>
-<td>5 ГБ (на SSD)</td>
+<td>Видеоадаптер</td>
+<td>Необязателен для текстового режима. Поддерживаются CPU, Vulkan и отдельно устанавливаемый CUDA для совместимых NVIDIA GPU.</td>
 </tr>
 <tr>
-<td>Видеокарта(GPU)</td>
-<td>Встроенная (работа LLM на CPU)</td>
-<td>Совместимая с Vulkan (для ускорения LLM)</td>
+<td>Диск</td>
+<td>Место для исходников, инструментов сборки, весов LLM, при необходимости моделей речи</td>
 </tr>
 <tr>
-<td>Микрофон</td>
-<td>Не требуется для текстового режима</td>
-<td>Внешний USB или гарнитура для голосового режима</td>
+<td>Микрофон и звук</td>
+<td>Необязательны, если вы пользуетесь текстом</td>
+</tr>
+<tr>
+<td>Интернет</td>
+<td>Нужен для загрузки программы и весов, веб-поиска, погоды и других сетевых функций</td>
 </tr>
 </tbody></table>
-<p><em>Для разработчиков</em>:</p>
-<ul>
-<li><code>Python 3.10+</code></li>
-<li><code>Node.js 20.19+</code> (текущая ветка Vite 8 из <code>ui/package.json</code>).</li>
-</ul></section>
-
-      <section class="doc-section"><h2 id="установка-и-запуск">Установка и запуск</h2>
-<h3 id="шаг-1-клонирование">Шаг 1: Клонирование</h3>
-<pre><code class="language-bash">git clone https://github.com/tripleguard/Vera.git
-cd Vera
+</div>
+<p>Для сборки из исходников дополнительно установите Git, Node.js 24, Rust с Cargo и инструментарием MSVC, Microsoft C++ Build Tools с Windows SDK и WebView2 Runtime. Подробнее о компонентах сборки: <a href="https://v2.tauri.app/start/prerequisites/#windows">требования Tauri для Windows</a>.</p>
+<p>Если вы не знаете, какую языковую модель выбрать, начните с небольшой модели в формате GGUF с инструкционной настройкой (Instruct или Chat) и 4-битным квантованием. Более крупные модели обычно требуют больше памяти; возможности и качество выполнения поручений зависят от выбранной модели. Не увеличивайте размер контекста до максимума без необходимости.</p>
+</section>
+<section class="doc-section" aria-labelledby="install" data-keywords="Установка установка установить скачать установщик сборка"><span id="установка-и-запуск" class="legacy-anchor" data-other-anchor="install" aria-hidden="true"></span><span id="шаг-1-клонирование" class="legacy-anchor" data-other-anchor="install" aria-hidden="true"></span><span id="установка-через-exe" class="legacy-anchor" data-other-anchor="install" aria-hidden="true"></span><span id="шаг-2-зависимости" class="legacy-anchor" data-other-anchor="install" aria-hidden="true"></span><span id="шаг-3-бинарные-модели" class="legacy-anchor" data-other-anchor="install" aria-hidden="true"></span><span id="запуск-через-viteelectron" class="legacy-anchor" data-other-anchor="install" aria-hidden="true"></span><h2 id="install" tabindex="-1" data-other-anchor="install">Установка</h2>
+<h3 id="installer" tabindex="-1" data-other-anchor="installer">Готовый установщик Windows</h3>
+<p>Откройте <a href="https://github.com/tripleguard/Vera/releases">официальные релизы Vera</a>. Скачивайте установщик только оттуда и проверяйте номер выпуска. Старый v1.1.2 не содержит всех функций текущей версии; готовый Rust-установщик 1.1.3 пока не опубликован.</p>
+<p>Если вам нужен именно доступный опубликованный выпуск v1.1.2:</p>
+<ol>
+<li>Откройте <a href="https://github.com/tripleguard/Vera/releases/tag/v1.1.2">страницу v1.1.2</a> и скачайте <code>Vera-Setup-1.1.2.exe</code> из Assets.</li>
+<li>Сравните SHA-256 скачанного файла с указанной в релизе. Например, в PowerShell из папки загрузки выполните:</li>
+</ol>
+<div class="code-wrap"><pre><code class="language-powershell">Get-FileHash .\Vera-Setup-1.1.2.exe -Algorithm SHA256
 </code></pre>
-<h3 id="установка-через-exe">Установка через <code>.exe</code></h3>
-<p>Windows-установщик ставит Vera в <code>%LOCALAPPDATA%\Vera</code> и предлагает три типа установки:</p>
+</div>
+<ol start="3">
+<li>Запускайте только совпадающий файл из официального источника. Следуйте шагам мастера установки. В старом выпуске полная установка также скачивает модель и рантайм; компактный вариант предназначен для подключения внешнего локального сервера. Этот установщик не подписан цифровым сертификатом. Не отключайте системную защиту ради обхода предупреждения.</li>
+</ol>
+<p>В актуальных исходниках предусмотрены, в частности, два основных варианта установщика: «Vera для текстового чата» и «Vera с локальным голосом». Второй дополнительно устанавливает распознавание речи и синтез. Если вы хотите самостоятельно собрать установщик, используйте <a href="https://github.com/tripleguard/Vera/blob/main/docs/rust-distribution.md">инструкцию сборки</a>.</p>
+<p>Перед обновлением существующей установки полностью завершите Vera, включая значок в трее, и сохраните резервную копию папки <code>%LOCALAPPDATA%/Vera</code>. При возврате к v1.1.2 используйте копию, сделанную до обновления; обратный перенос новых вложений не поддерживается.</p>
+<h3 id="source-install" tabindex="-1" data-other-anchor="source-install">Запуск из исходников</h3>
+<ol>
+<li>Установите <a href="https://git-scm.com/download/win">Git для Windows</a> и <a href="https://nodejs.org/en/download">Node.js</a> версии 24.</li>
+<li>Установите <a href="https://visualstudio.microsoft.com/visual-cpp-build-tools/">Visual Studio Build Tools</a>. В установщике выберите «Разработка классических приложений на C++», MSVC x64 и Windows SDK.</li>
+<li>Установите <a href="https://www.rust-lang.org/tools/install">Rust</a> с инструментарием MSVC и убедитесь, что доступен Cargo. Если WebView2 отсутствует, скачайте <a href="https://developer.microsoft.com/microsoft-edge/webview2/">Microsoft Edge WebView2 Runtime</a>.</li>
+<li>Откройте новое окно PowerShell, перейдите в каталог, где хотите хранить Vera, и выполните:</li>
+</ol>
+<div class="code-wrap"><pre><code class="language-powershell">git --version
+node --version
+npm --version
+cargo --version
+</code></pre>
+</div>
+<p>Если команды работают и Node.js сообщает версию 24.x, загрузите и запустите проект:</p>
+<div class="code-wrap"><pre><code class="language-powershell">git clone https://github.com/tripleguard/Vera.git
+cd Vera
+npm --prefix ui ci
+npm --prefix ui start
+</code></pre>
+</div>
+<p>Первый запуск скачивает и собирает зависимости, поэтому займёт время. Не закрывайте PowerShell, пока Vera работает. Для следующего запуска откройте PowerShell в той же папке Vera и выполните <code>npm --prefix ui start</code>. Git clone повторять не нужно. Чтобы обновить неизменённую локальную копию исходников, полностью завершите приложение и выполните <code>git pull --ff-only</code> из корня проекта. Затем повторите <code>npm --prefix ui ci</code> и запуск; если Git сообщает о конфликте или локальных изменениях, не отменяйте их без резервной копии.</p>
+<p>Эти команды не скачивают веса LLM и пакеты речи автоматически. Их подключение описано ниже. Вам не требуется устанавливать Python для работы самой Vera.</p>
+</section>
+<section class="doc-section" aria-labelledby="first-start" data-keywords="Первый запуск первый запуск настройка старт"><span id="запуск" class="legacy-anchor" data-other-anchor="first-start" aria-hidden="true"></span><span id="графический-интерфейс-gui" class="legacy-anchor" data-other-anchor="first-start" aria-hidden="true"></span><h2 id="first-start" tabindex="-1" data-other-anchor="first-start">Первый запуск</h2>
+<p>При первом открытии Vera создаёт свой профиль. Если языковая модель ещё не настроена или недоступна, окно всё равно откроется и подскажет, что делать дальше.</p>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/first-start.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Стартовое окно чата Vera перед настройкой языковой модели"><img src="./assets/guide/ru/first-start.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Стартовое окно чата Vera перед настройкой языковой модели"></a><figcaption>Стартовое окно чата Vera перед настройкой языковой модели<span aria-hidden="true">↗</span></figcaption></figure>
+<ol>
+<li>Откройте «Настройки» (значок шестерёнки в окне приложения) и раздел <strong>Модель</strong>.</li>
+<li>Выберите один из двух способов: собственный GGUF с llama.cpp либо запущенный на этом же компьютере внешний сервер Ollama/LM Studio.</li>
+<li>Дождитесь готовности чата после загрузки модели. Если Вера предложит перезапустить приложение, сделайте это.</li>
+<li>Напишите короткий запрос, например «Привет, Вера!» и отправьте его кнопкой со стрелкой. Проверьте, что появился текст ответа.</li>
+</ol>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/welcome.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Готовый к диалогу пустой чат Vera с полем ввода и выбором папки"><img src="./assets/guide/ru/welcome.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Готовый к диалогу пустой чат Vera с полем ввода и выбором папки"></a><figcaption>Готовый к диалогу пустой чат Vera с полем ввода и выбором папки<span aria-hidden="true">↗</span></figcaption></figure>
+<p>Если вы начали с текстового режима и видите ошибку STT, TTS или аудиоустройств, это не означает, что сломана языковая модель. Вера показывает состояния этих компонентов отдельно. Скриншоты в руководстве сделаны в версии 1.1.3 на отдельном демонстрационном профиле.</p>
+</section>
+<section class="doc-section" aria-labelledby="model" data-keywords="Модель модели модель gguf llama.cpp ollama lm studio"><span id="внешние-llm-серверы" class="legacy-anchor" data-other-anchor="model" aria-hidden="true"></span><h2 id="model" tabindex="-1" data-other-anchor="model">Подключение языковой модели</h2>
+<p>Модель определяет, как Вера понимает запросы и отвечает на них. Она не входит в исходники и установщик. Vera работает с локальными весами llama.cpp или через OpenAI-совместимый интерфейс локального сервера. Для стороннего облачного сервиса этот режим не предназначен.</p>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/model.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Раздел Модель в настройках Vera: ресурсы, контекст, ускоритель и локальное подключение"><img src="./assets/guide/ru/model.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Раздел Модель в настройках Vera: ресурсы, контекст, ускоритель и локальное подключение"></a><figcaption>Раздел Модель в настройках Vera: ресурсы, контекст, ускоритель и локальное подключение<span aria-hidden="true">↗</span></figcaption></figure>
+<h3 id="model-gguf" tabindex="-1" data-other-anchor="model-gguf">Локальная GGUF через llama.cpp</h3>
+<ol>
+<li>Скачайте подходящий GGUF из доверенного репозитория автора модели, например на <a href="https://huggingface.co/models?library=gguf">Hugging Face</a>. Учитывайте лицензию модели, объём памяти и поддержку tool calling, если планируете поручать Вере многошаговые задачи.</li>
+<li>При работе из исходников положите файл <code>.gguf</code> в корень папки Vera. У установленного приложения можно разместить файл рядом с Vera.exe. Проекторы для зрения (<code>mmproj</code>) не считаются основными текстовыми моделями.</li>
+<li>В нижней строке приложения найдите кнопку <strong>llama.cpp</strong>, проверьте наличие совместимой версии и подтвердите скачивание. Если рантайм уже есть, пропустите этот шаг.</li>
+<li>В «Настройки → Модель» выключите «Внешний LLM-сервер». После установки или смены рантайма выполните предложенный перезапуск. При успешной загрузке название модели появится в строке состояния.</li>
+</ol>
+<p>Если у вас несколько моделей или веса лежат в другой папке, укажите точный путь. Сначала запустите Vera хотя бы один раз для создания профиля, затем полностью закройте её. Откройте <code>config.json</code> в Блокноте:</p>
+<div class="code-wrap"><pre><code class="language-powershell">notepad &quot;$env:LOCALAPPDATA\VeraDev\Vera\data\config.json&quot;
+</code></pre>
+</div>
+<p>Для установленной Rust-версии путь иной:</p>
+<div class="code-wrap"><pre><code class="language-powershell">notepad &quot;$env:LOCALAPPDATA\Vera\data\config.json&quot;
+</code></pre>
+</div>
+<p>Найдите существующий объект <code>&quot;model&quot;</code>. Измените только его поле <code>&quot;path&quot;</code>, подставив путь к своему файлу. Фрагмент JSON для примера:</p>
+<div class="code-wrap"><pre><code class="language-json">{
+  &quot;model&quot;: {
+    &quot;path&quot;: &quot;C:/Models/my-model.gguf&quot;,
+    &quot;use_external_server&quot;: false
+  }
+}
+</code></pre>
+</div>
+<p>Не заменяйте этим фрагментом весь файл: в нём находятся и остальные настройки. Сохраните изменения и запустите Vera. При пустом пути или значении <code>auto</code> приложение ищет первый подходящий файл по имени в своей рабочей папке, затем в двух родительских папках. В подкаталогах автоматически не ищет.</p>
+<h3 id="model-ollama" tabindex="-1" data-other-anchor="model-ollama">Подключение Ollama</h3>
+<ol>
+<li>Установите <a href="https://ollama.com/download">Ollama</a> для Windows и запустите её.</li>
+<li>Загрузите модель через Ollama. Команда <code>ollama list</code> показывает точные имена доступных моделей.</li>
+<li>В Vera откройте <strong>Настройки → Модель → Локальное подключение</strong> и включите <strong>Внешний LLM-сервер</strong>.</li>
+<li>В поле <strong>API Base URL</strong> введите <code>http://localhost:11434/v1</code>.</li>
+<li>В <strong>ID модели на сервере</strong> укажите имя из <code>ollama list</code>. Если оставить поле пустым, Вера выберет первую модель, которую вернёт сервер.</li>
+<li>Перезапустите Vera, когда она предложит это, и отправьте пробное текстовое сообщение.</li>
+</ol>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/model-external.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Пример подключения локального Ollama: переключатель внешнего сервера, URL и ID модели"><img src="./assets/guide/ru/model-external.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Пример подключения локального Ollama: переключатель внешнего сервера, URL и ID модели"></a><figcaption>Пример подключения локального Ollama: переключатель внешнего сервера, URL и ID модели<span aria-hidden="true">↗</span></figcaption></figure>
+<p>Если сервер использует другой локальный порт, укажите его. Ollama должна оставаться запущенной во время работы Vera. <a href="https://docs.ollama.com/api/openai-compatibility">Документация совместимости Ollama</a></p>
+<h3 id="model-lmstudio" tabindex="-1" data-other-anchor="model-lmstudio">Подключение LM Studio</h3>
+<ol>
+<li>Установите <a href="https://lmstudio.ai/download">LM Studio</a>, загрузите и выберите модель.</li>
+<li>Откройте раздел Developer и запустите локальный сервер. Запомните его порт.</li>
+<li>В Vera включите <strong>Внешний LLM-сервер</strong>, задайте API Base URL <code>http://localhost:1234/v1</code> (или фактический порт) и ID модели из списка LM Studio.</li>
+<li>Выполните предложенный перезапуск Vera и отправьте пробный запрос.</li>
+</ol>
+<p>Проверить список моделей можно по адресу <code>http://localhost:1234/v1/models</code> в обычном браузере. Вера не запускает и не выключает внешнюю модель автоматически; настройками памяти и ускорителя Ollama/LM Studio управляйте в самой программе. <a href="https://lmstudio.ai/docs/developer/openai-compat/models">Руководство LM Studio</a></p>
+<h3 id="model-resources" tabindex="-1" data-other-anchor="model-resources">Ресурсы, ускорение и качество ответов</h3>
+<p>В «Настройки → Модель» есть профиль ресурсов, размер контекста, выбор устройства, параметры генерации и системный промпт.</p>
 <ul>
-<li><strong>Полная:</strong> основное приложение, локальный <code>llama.cpp</code>, модель Qwen3.5-2B Q4_K_M и Supertonic 3.</li>
-<li><strong>Минимальная:</strong> основное приложение для работы с внешним LLM-сервером, без локальной LLM и голосового пакета.</li>
-<li><strong>Выборочная:</strong> ручной выбор компонентов.</li>
+<li><strong>Сбалансированный</strong> подходит для обычной работы. <strong>Экономный</strong> ограничивает ресурсы модели, синтеза и поиска файлов; на слабом ПК с него удобно начать.</li>
+<li><strong>Размер контекста</strong> определяет, сколько токенов доступно модели за запрос. Большое значение увеличивает потребление RAM/VRAM; если модель не загружается, попробуйте меньший контекст и более компактные веса.</li>
+<li><strong>Авто</strong> предпочитает Vulkan и при его недоступности переходит на CPU. <strong>CPU</strong> не выгружает слои на видеокарту. <strong>Вручную</strong> позволяет указать конкретный адаптер. <strong>CUDA</strong> доступна для подходящих NVIDIA GPU: выберите её, проверьте объём загрузки, скачайте необходимые архивы и перезапустите Веру.</li>
+<li>Температура, Top-p, Top-k, Min-p, штраф за повторения и лимит ответа меняют поведение генерации. Начните со значений по умолчанию. Часть параметров действует только для управляемого llama.cpp.</li>
+<li>В разделе <strong>Системный промпт</strong> можно уточнить предпочтения, например «Давай краткие ответы по умолчанию». Примените инструкции отдельной кнопкой. Слишком длинные инструкции занимают контекст и не гарантируют правильного выполнения действий.</li>
 </ul>
-<p>Supertonic является отдельным необязательным компонентом. Без него Vera запускается в текстовом режиме. Установщик также может создать ярлык на рабочем столе и добавить Vera в автозапуск Windows.</p>
-<p>Каталоги установленной версии:</p>
-<table>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/model-generation.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Развёрнутый раздел параметров генерации: температура, лимиты и настройки выборки"><img src="./assets/guide/ru/model-generation.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Развёрнутый раздел параметров генерации: температура, лимиты и настройки выборки"></a><figcaption>Развёрнутый раздел параметров генерации: температура, лимиты и настройки выборки<span aria-hidden="true">↗</span></figcaption></figure>
+<p>В настройках изображения можно выбрать OCR или путь к проектору зрения, когда используемая GGUF его поддерживает. Не любая текстовая модель способна распознавать изображение; Windows OCR извлекает текст, но не заменяет понимание визуального содержимого.</p>
+</section>
+<section class="doc-section" aria-labelledby="voice" data-keywords="Голос и микрофон микрофон голос звук громкость supertonic"><h2 id="voice" tabindex="-1" data-other-anchor="voice">Настройка голоса</h2>
+<p>Vera распознаёт речь локально через Sherpa-ONNX, а озвучивает ответы через Supertonic 3. Голосовые компоненты необязательны. Для работы из исходников их нужно подготовить один раз. В текущей сборке установщика можно выбрать голосовые компоненты при создании установки.</p>
+<h3 id="voice-components" tabindex="-1" data-other-anchor="voice-components">Голосовые файлы при запуске из исходников</h3>
+<p>Закройте приложение. Подготовьте следующие каталоги внутри папки проекта Vera:</p>
+<ul>
+<li><code>build/native-voice</code>: Windows x64 библиотеки <code>sherpa-onnx-c-api.dll</code>, <code>onnxruntime.dll</code> и <code>libportaudio64bit.dll</code>. Используйте <a href="https://github.com/k2-fsa/sherpa-onnx/releases/tag/v1.13.2">официальный выпуск Sherpa-ONNX v1.13.2</a> с Windows x64 shared Release (например, архив <code>sherpa-onnx-v1.13.2-win-x64-shared-MT-Release-lib.tar.bz2</code>; распакуйте его и найдите Sherpa C API и соответствующий ONNX Runtime) и <a href="https://github.com/spatialaudio/portaudio-binaries">репозиторий готовых PortAudio DLL</a>. Для Supertonic нужен совместимый ONNX Runtime с API 24 или новее. Если библиотеки уже находятся в другом каталоге, задайте его абсолютный путь через <code>VERA_VOICE_NATIVE_SOURCE</code>.</li>
+<li><code>sherpa-onnx-streaming-zipformer-small-ru-vosk-2025-08-16</code> в корне Vera: файлы <code>encoder.onnx</code>, <code>decoder.onnx</code>, <code>joiner.onnx</code>, <code>tokens.txt</code> и <code>README.md</code> из <a href="https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-small-ru-vosk-2025-08-16/tree/main">русской модели Sherpa</a>.</li>
+<li>Для английского распознавания выполните команду ниже из корня проекта Vera. Она сама скачивает комплект английской модели из закреплённой ревизии и проверяет SHA-256.</li>
+</ul>
+<div class="code-wrap"><pre><code class="language-powershell">node scripts/fetch_english_asr.cjs
+</code></pre>
+</div>
+<ul>
+<li><code>build/supertonic3</code>: файлы <code>config.json</code>, <code>LICENSE</code>, папка <code>onnx</code> с четырьмя ONNX-моделями (duration_predictor, text_encoder, vector_estimator и vocoder), <code>tts.json</code> и <code>unicode_indexer.json</code>, а также <code>voice_styles/F1.json</code> – <code>F5.json</code>. Их можно скачать из <a href="https://huggingface.co/Supertone/supertonic-3/tree/main">Supertonic 3</a>. Сохраняйте исходную структуру каталогов. Если комплект уже установлен в другой папке, можно указать абсолютный путь через <code>SUPERTONIC_CACHE_DIR</code>.</li>
+</ul>
+<p>Не помещайте DLL в системные каталоги Windows и не скачивайте их с неизвестных сайтов. Перед скачиванием моделей ознакомьтесь с их лицензиями. Схема компонентов описана в <a href="https://github.com/tripleguard/Vera/blob/main/docs/rust-voice.md">техническом руководстве по голосу</a>.</p>
+<h3 id="voice-devices" tabindex="-1" data-other-anchor="voice-devices">Проверка устройств</h3>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/voice.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Настройки голосового режима: микрофон и активация по имени"><img src="./assets/guide/ru/voice.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Настройки голосового режима: микрофон и активация по имени"></a><figcaption>Настройки голосового режима: микрофон и активация по имени<span aria-hidden="true">↗</span></figcaption></figure>
+<ol>
+<li>Запустите Vera и откройте <strong>Настройки → Голос</strong>.</li>
+<li>Убедитесь, что включён <strong>Голосовой режим</strong>.</li>
+<li>Выберите микрофон и нажмите <strong>Проверить микрофон</strong>. Говорите во время двухсекундной проверки; статус под полем покажет результат. При проблеме проверьте, включён ли доступ к микрофону в <strong>Параметры Windows → Конфиденциальность → Микрофон</strong>.</li>
+<li>Выберите устройство вывода («Системный выход» использует стандартное устройство Windows) и нажмите <strong>Проверить звук</strong>.</li>
+<li>В поле <strong>Когда озвучивать ответы</strong> выберите «Только на голосовые запросы», «На голосовые и текстовые запросы» или «Не озвучивать ответы».</li>
+<li>Выберите голос и отрегулируйте громкость, скорость и качество синтеза. В списке доступны «Вера», «Алиса», «Мира», «София», «Ника» и «Ева». Это пять штатных женских профилей Supertonic F1–F5: «Вера» (совместимый профиль Lily) и «Мира» используют F2. Скорость 1,0 соответствует обычному темпу; больше шагов синтеза увеличивает время генерации.</li>
+</ol>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/voice-output.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Настройки синтеза и вывода: выбор голоса, громкость, скорость и режим озвучивания"><img src="./assets/guide/ru/voice-output.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Настройки синтеза и вывода: выбор голоса, громкость, скорость и режим озвучивания"></a><figcaption>Настройки синтеза и вывода: выбор голоса, громкость, скорость и режим озвучивания<span aria-hidden="true">↗</span></figcaption></figure>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/voice-dropdown.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Раскрытый список доступных женских голосов Supertonic"><img src="./assets/guide/ru/voice-dropdown.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Раскрытый список доступных женских голосов Supertonic"></a><figcaption>Раскрытый список доступных женских голосов Supertonic<span aria-hidden="true">↗</span></figcaption></figure>
+<p>Переключение работает без перезапуска приложения. Если новое устройство не открылось, Вера сохраняет прежний выбор. В списках предпочтение отдаётся WASAPI; при недоступности нужного входа/выхода можно попробовать доступную альтернативу.</p>
+<h3 id="voice-wake" tabindex="-1" data-other-anchor="voice-wake">Голосовой запрос и обращение по имени</h3>
+<p>Для разового запроса нажмите кнопку микрофона в чате, дождитесь «Слушаю» и произнесите короткую фразу. Повторное нажатие отменяет захват. Распознанный текст отправляется в чат обычным сообщением.</p>
+<p>Чтобы обращаться к Вере без кнопки, включите <strong>Фоновая активация по имени</strong> в голосовых настройках. Дождитесь состояния ожидания обращения и скажите: «Вера, поставь таймер на пять минут». Можно сказать только имя, а затем запрос в течение установленной паузы. Имя для обращения и время ожидания меняются здесь же.</p>
+<p>Когда Вера говорит, прервите её словами «Вера» или «Вера, стоп». В самой программе можно нажать кнопку остановки ответа/озвучивания. Если вы временно не хотите держать микрофон активным, выключите фоновую активацию; для разового голосового запроса остаётся кнопка микрофона.</p>
+<p>При выборе English в разделе «Оформление» Vera использует английский распознаватель и имя Vera по умолчанию; собственное имя сохраняется. Одновременно загружена только одна модель распознавания. Для смешанной русской и английской речи автоматическое переключение языка не гарантируется.</p>
+</section>
+<section class="doc-section" aria-labelledby="settings" data-keywords="Настройки"><span id="конфигурация" class="legacy-anchor" data-other-anchor="settings" aria-hidden="true"></span><span id="системные-настройки-и-питание" class="legacy-anchor" data-other-anchor="settings" aria-hidden="true"></span><h2 id="settings" tabindex="-1" data-other-anchor="settings">Настройки приложения</h2>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/settings-overview.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Стартовая страница настроек с поиском и семью разделами"><img src="./assets/guide/ru/settings-overview.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Стартовая страница настроек с поиском и семью разделами"></a><figcaption>Стартовая страница настроек с поиском и семью разделами<span aria-hidden="true">↗</span></figcaption></figure>
+<p>Нажмите «Настройки» (значок шестерёнки в левом нижнем углу окна). На первом экране семь разделов:</p>
+<div class="docs-table-wrap"><table>
+<thead>
+<tr>
+<th>Раздел</th>
+<th>Что меняет</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Оформление</td>
+<td>Язык интерфейса и цветовую тему</td>
+</tr>
+<tr>
+<td>Чат</td>
+<td>Размер сообщений, плотность и автоматическое отображение логов</td>
+</tr>
+<tr>
+<td>Общие</td>
+<td>Видимость и самостоятельные занятия мини-Веры</td>
+</tr>
+<tr>
+<td>Модель</td>
+<td>Контекст, профили ресурсов, ускорение и поведение LLM</td>
+</tr>
+<tr>
+<td>Голос</td>
+<td>Ввод, активацию, голос и вывод звука</td>
+</tr>
+<tr>
+<td>Память</td>
+<td>Профиль, сохранённые факты и карту памяти</td>
+</tr>
+<tr>
+<td>Автоматизация</td>
+<td>Повторяющиеся задачи и напоминания</td>
+</tr>
+</tbody></table>
+</div>
+<p>Поиском в правой верхней части окна найдите нужный параметр. Большинство изменений сохраняется автоматически после ввода; общего «Сохранить» больше нет. Если параметр требует перезапуска, Vera покажет соответствующее действие. Новый системный промпт и новая задача расписания тоже имеют отдельные кнопки применения/создания.</p>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/appearance.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Настройки оформления: выбор темы и языка"><img src="./assets/guide/ru/appearance.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Настройки оформления: выбор темы и языка"></a><figcaption>Настройки оформления: выбор темы и языка<span aria-hidden="true">↗</span></figcaption></figure>
+<p>В <strong>Оформление → Язык интерфейса</strong> переключайтесь между Русским и English. Меняются интерфейс, встроенные команды и язык речи. Ваши старые сообщения, заметки и факты автоматически не переводятся. Выберите любую из шести тем; внешний вид обновится сразу.</p>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/chat.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Настройки чата: размер текста, плотность сообщений и показ логов"><img src="./assets/guide/ru/chat.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Настройки чата: размер текста, плотность сообщений и показ логов"></a><figcaption>Настройки чата: размер текста, плотность сообщений и показ логов<span aria-hidden="true">↗</span></figcaption></figure>
+<p>В <strong>Чат</strong> можно увеличить размер текста, выбрать более компактную плотность сообщений и включить показ логов при запуске.</p>
+</section>
+<section class="doc-section" aria-labelledby="mini-vera" data-keywords="Мини-Вера чиби виджет анимации музыка танец"><span id="музыка-и-медиа" class="legacy-anchor" data-other-anchor="mini-vera" aria-hidden="true"></span><h2 id="mini-vera" tabindex="-1" data-other-anchor="mini-vera">Мини-Вера на рабочем столе</h2>
+<p>Мини-Вера показывает состояние помощницы и даёт быстрый доступ к чату.</p>
+<ul>
+<li>Левой кнопкой откройте или скройте чат, правой — запустите короткую пробежку с прыжком. Перетащите персонажа в удобное место.</li>
+<li>При наведении Вера поворачивает голову к указателю и приветствует взмахом руки. Кнопки рядом с виджетом позволяют начать новый чат и управлять микрофоном.</li>
+<li>Во время задачи она работает за ноутбуком в очках, при голосовом вводе слушает, при ответе говорит. В режиме самостоятельных занятий она бегает, прыгает, зевает и засыпает.</li>
+<li>Скажите «Вера, ты лучшая!» или «Спасибо», чтобы увидеть реакцию смущения. Если Вера явно не поняла запрос, она может пожать плечами.</li>
+<li>Когда Windows сообщает о воспроизведении музыки в поддерживаемом настольном плеере (например, Spotify или Яндекс Музыке), Вера танцует в наушниках. Голосовые сообщения Telegram, видео и музыка в обычном браузере не запускают танец.</li>
+</ul>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/general.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Общие настройки Vera с переключателями виджета и самостоятельных занятий"><img src="./assets/guide/ru/general.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Общие настройки Vera с переключателями виджета и самостоятельных занятий"></a><figcaption>Общие настройки Vera с переключателями виджета и самостоятельных занятий<span aria-hidden="true">↗</span></figcaption></figure>
+<p>Дополнительные анимации можно отключить в «Настройки → Общие → Самостоятельные занятия мини-Веры», а виджет скрыть крестиком при наведении. Вернуть его можно через системный трей или «Общие → Показывать плавающий виджет». Анимации учитывают системное отключение эффектов движения.</p>
+<p>Сами анимации показаны в <a href="https://github.com/tripleguard/Vera#%D0%B7%D0%BD%D0%B0%D0%BA%D0%BE%D0%BC%D1%8C%D1%82%D0%B5%D1%81%D1%8C-%D0%BC%D0%B8%D0%BD%D0%B8-%D0%B2%D0%B5%D1%80%D0%B0">README проекта</a>.</p>
+</section>
+<section class="doc-section" aria-labelledby="chat" data-keywords="Чат переписка чат"><span id="полный-справочник-команд" class="legacy-anchor" data-other-anchor="chat" aria-hidden="true"></span><span id="приложения-и-окна" class="legacy-anchor" data-other-anchor="chat" aria-hidden="true"></span><span id="корзина-диспетчер-задач-и-утилиты" class="legacy-anchor" data-other-anchor="chat" aria-hidden="true"></span><span id="telegram-режим" class="legacy-anchor" data-other-anchor="chat" aria-hidden="true"></span><h2 id="chat" tabindex="-1" data-other-anchor="chat">Чат, вложения и навыки</h2>
+<p>Откройте чат и напишите просьбу своими словами. Например:</p>
+<ul>
+<li>«Найди информацию о локальных языковых моделях и дай ссылки на источники».</li>
+<li>«Поставь таймер на пять минут».</li>
+<li>«Запомни, что я предпочитаю короткие ответы».</li>
+<li>«Открой блокнот».</li>
+<li>«Создай таблицу расходов на неделю».</li>
+</ul>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/conversation.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Демонстрационный чат Vera с запросом о плане сайта и примером ответа"><img src="./assets/guide/ru/conversation.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Демонстрационный чат Vera с запросом о плане сайта и примером ответа"></a><figcaption>Демонстрационный чат Vera с запросом о плане сайта и примером ответа<span aria-hidden="true">↗</span></figcaption></figure>
+<p>В боковой панели можно начать новую сессию, переключаться между беседами и открывать архив. История сохраняется на компьютере. Если задача требует нескольких действий, Вера может показывать их план и прогресс; проверяйте итоговый файл, результат команды и сообщения об ошибках, а не только обещание модели.</p>
+<p><strong>Приложите документ</strong> через кнопку добавления файлов или перетащите его в чат. Изображения и скриншоты можно вставлять из буфера обмена. Попросите объяснить содержимое, найти нужный фрагмент или составить краткую сводку. Для понимания визуального содержимого нужна подходящая модель и её проектор; для извлечения текста из изображения можно использовать Windows OCR.</p>
+<p>Встроенные заметки, чек-листы и холст для рисования позволяют сохранить рабочие записи рядом с чатом.</p>
+<h3 id="chat-skills" tabindex="-1" data-other-anchor="chat-skills">Навыки (Skills)</h3>
+<p>Откройте «Навыки» в боковой панели или введите <code>@</code> в чате. Выберите навык и напишите, какой нужен результат. Например:</p>
+<ul>
+<li><code>@documents Подготовь отчёт об исследовании с краткими выводами</code>.</li>
+<li><code>@presentations Сделай презентацию из пяти слайдов о локальном ИИ</code>.</li>
+<li><code>@browser Прочитай текущую вкладку и выдели главное</code>.</li>
+</ul>
+<p>Навык добавляет специальные инструкции для выбранной задачи. Для создания материалов выбирайте рабочую папку заранее. Vera поддерживает пользовательские навыки; их структура описана в <a href="https://github.com/tripleguard/Vera/blob/main/docs/rust-chat.md#%D0%BD%D0%B0%D0%B2%D1%8B%D0%BA%D0%B8">документации ядра</a>.</p>
+</section>
+<section class="doc-section" aria-labelledby="workspace" data-keywords="Рабочая папка файлы папки"><span id="skills" class="legacy-anchor" data-other-anchor="workspace" aria-hidden="true"></span><span id="инструменты-tools" class="legacy-anchor" data-other-anchor="workspace" aria-hidden="true"></span><span id="файлы-и-папки" class="legacy-anchor" data-other-anchor="workspace" aria-hidden="true"></span><span id="чтение-и-аналитика-документов-readdocument" class="legacy-anchor" data-other-anchor="workspace" aria-hidden="true"></span><span id="офисные-инструменты-и-презентации" class="legacy-anchor" data-other-anchor="workspace" aria-hidden="true"></span><span id="интерпретатор-python-codeinterpreter" class="legacy-anchor" data-other-anchor="workspace" aria-hidden="true"></span><h2 id="workspace" tabindex="-1" data-other-anchor="workspace">Файлы, проекты и терминал</h2>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/workspace.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Рабочая панель рядом с чатом Vera: дерево тестового проекта и кнопки вкладок терминала и браузера"><img src="./assets/guide/ru/workspace.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Рабочая панель рядом с чатом Vera: дерево тестового проекта и кнопки вкладок терминала и браузера"></a><figcaption>Рабочая панель рядом с чатом Vera: дерево тестового проекта и кнопки вкладок терминала и браузера<span aria-hidden="true">↗</span></figcaption></figure>
+<h3 id="workspace-files" tabindex="-1" data-other-anchor="workspace-files">Работа с файлами</h3>
+<ol>
+<li>Откройте боковую рабочую панель и перейдите к файлам (значок папки).</li>
+<li>Нажмите «Выбрать папку» и укажите папку, в которой собираетесь работать. Лучше создать отдельный каталог для проекта, а не выбирать весь диск или рабочий стол.</li>
+<li>Откройте нужную подпапку; файл можно перетащить в чат для анализа, открыть двойным щелчком или попросить Веру прочитать.</li>
+<li>Для результата задайте имя и формат, например «Создай в этой папке отчёт summary.txt». После записи проверьте файл в панели или через Проводник.</li>
+</ol>
+<p>Vera умеет читать и создавать документы, таблицы и презентации. Формулируйте цель, формат и желаемое место сохранения. Сверяйте важные данные из готового файла.</p>
+<h3 id="workspace-project" tabindex="-1" data-other-anchor="workspace-project">Создание проекта</h3>
+<p>Выберите пустую рабочую папку и попросите: «Создай простую игру змейка на HTML». Вера может создать самостоятельный HTML-файл с CSS/JS и открыть его в собственном предпросмотре. Для нового безымянного HTML-результата она подбирает свободное имя, не заменяя существующий <code>index.html</code>.</p>
+<p>Для существующих проектов можно попросить изучить структуру, перейти в подпапку, создать каталог, прочитать и изменить конкретные файлы или исправить ошибку. Рабочая навигация агента ограничена выбранным корнем, но отдельные подтверждённые команды терминала могут иметь права текущего пользователя за его пределами.</p>
+<p>В чате можно открыть <strong>Логи</strong>. Выделите текст мышью или Ctrl+A в области журнала, скопируйте через Ctrl+C. Кнопка <strong>Копировать</strong> сохраняет в буфер весь отображаемый журнал. Это помогает понять, что именно выполнила Вера, особенно при ошибке.</p>
+<h3 id="workspace-terminal" tabindex="-1" data-other-anchor="workspace-terminal">Встроенный терминал</h3>
+<p>Терминал пользователя — настоящий CMD, в котором можно вручную запускать команды. Переключение на вкладку файлов или скрытие рабочей панели не прерывает его сессию.</p>
+<p>Командный терминал самой Веры отделён от вашего CMD: для просьбы «Выполни команды в постоянном терминале проекта» она использует отдельный PowerShell. Перед каждой запускаемой ею командой показывается запрос подтверждения. Проверяйте содержимое, особенно при работе с файлами, сетью и установкой программ.</p>
+<p>После успешной команды, выполняемой в фоне, Vera может продолжить явно заданный план. При ошибке или остановке дальнейшие действия не запускаются автоматически. Используйте <code>/терминал</code>, чтобы посмотреть состояние терминала агента, <code>/стоп-терминал</code> для остановки его процесса, <code>/забыть-план</code> для отмены продолжения. Подробнее: <a href="https://github.com/tripleguard/Vera/blob/main/docs/terminal.md">терминалы Vera</a>.</p>
+</section>
+<section class="doc-section" aria-labelledby="browser" data-keywords="Браузер"><span id="как-работает-веб-поиск" class="legacy-anchor" data-other-anchor="browser" aria-hidden="true"></span><span id="веб-поиск-погода-и-курсы-валют" class="legacy-anchor" data-other-anchor="browser" aria-hidden="true"></span><h2 id="browser" tabindex="-1" data-other-anchor="browser">Браузер и веб-поиск</h2>
+<p>В рабочей панели откройте <strong>Браузер</strong> (значок глобуса). Для встроенного браузера используйте явные запросы:</p>
+<ul>
+<li>«Открой <a href="https://example.org">https://example.org</a> во встроенном браузере».</li>
+<li>«Прочитай текущую вкладку и кратко перескажи её».</li>
+<li>«Найди на открытой странице информацию о доставке».</li>
+</ul>
+<p>Вера работает с вкладками внутри своего окна WebView2: читает видимый текст, переходит по доступным ссылкам, заполняет поле поиска. Она не получает произвольного доступа к вкладкам других браузеров. Вход в аккаунт, CAPTCHA и отправку обычных форм выполняет сам пользователь. Не сообщайте модели пароль или код входа.</p>
+<p>Для общего веб-поиска не требуется заранее открывать вкладку: спросите «Найди новости о релизе Rust и укажи источники». Вера попробует поисковые сервисы Brave Search и DuckDuckGo, обработает выдержки и покажет ссылки. Также доступны погода, курсы валют и публичная информация. Проверяйте важные сведения по первоисточникам.</p>
+<p>Веб-запросы требуют интернета. Если сеть недоступна, Vera не сможет гарантировать актуальность сведений. Если вы не хотите отправлять запрос в сеть, укажите «без интернета».</p>
+</section>
+<section class="doc-section" aria-labelledby="memory" data-keywords="Память"><span id="архитектура-памяти" class="legacy-anchor" data-other-anchor="memory" aria-hidden="true"></span><span id="хранение" class="legacy-anchor" data-other-anchor="memory" aria-hidden="true"></span><span id="категории-фактов" class="legacy-anchor" data-other-anchor="memory" aria-hidden="true"></span><span id="гибридный-поиск" class="legacy-anchor" data-other-anchor="memory" aria-hidden="true"></span><span id="закрепление-фактов" class="legacy-anchor" data-other-anchor="memory" aria-hidden="true"></span><span id="лимиты" class="legacy-anchor" data-other-anchor="memory" aria-hidden="true"></span><span id="память-и-контекст" class="legacy-anchor" data-other-anchor="memory" aria-hidden="true"></span><h2 id="memory" tabindex="-1" data-other-anchor="memory">Память и история</h2>
+<p>Vera хранит переписку и устойчивые факты о пользователе на компьютере. Для явного сохранения используйте «Запомни, что меня зовут Алиса». Затем спросите «Как меня зовут?» или «Что ты знаешь обо мне?». В обычном диалоге модель также может предложить сохранить подходящий факт; сохранение проходит отдельную проверку.</p>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/memory.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Карта памяти со связанными категориями и демонстрационными фактами"><img src="./assets/guide/ru/memory.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Карта памяти со связанными категориями и демонстрационными фактами"></a><figcaption>Карта памяти со связанными категориями и демонстрационными фактами<span aria-hidden="true">↗</span></figcaption></figure>
+<p>Откройте <strong>Настройки → Память</strong>. Здесь доступны карта связей и список. Найдите факт, закрепите его, отредактируйте или удалите. Карта группирует факты; предлагаемые по совпадениям слов связи служат навигацией, а не подтверждёнными сведениями о вас.</p>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/memory-list.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Список памяти с полями профиля и сохранёнными фактами"><img src="./assets/guide/ru/memory-list.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Список памяти с полями профиля и сохранёнными фактами"></a><figcaption>Список памяти с полями профиля и сохранёнными фактами<span aria-hidden="true">↗</span></figcaption></figure>
+<p>Для проектной памяти сначала выберите корневую папку проекта. Команда <code>/запомни-проект используем pnpm</code> сохранит заметку в памяти этой папки. <code>/проект</code> покажет её, <code>/проект pnpm</code> найдёт совпадение, <code>/забыть-проект 1</code> удалит заметку под номером 1.</p>
+<p>Отдельно работает поиск по прошлым чатам. Например, «Найди в прошлых чатах описание проекта». Удаление факта из памяти не удаляет исходное сообщение из истории, если оно там сохранилось. Не сохраняйте конфиденциальные данные и пароли.</p>
+</section>
+<section class="doc-section" aria-labelledby="automation" data-keywords="Автоматизация напоминания расписание"><span id="периодические-задачи-и-напоминания" class="legacy-anchor" data-other-anchor="automation" aria-hidden="true"></span><span id="запланированный-запуск-приложений" class="legacy-anchor" data-other-anchor="automation" aria-hidden="true"></span><h2 id="automation" tabindex="-1" data-other-anchor="automation">Напоминания и автоматизация</h2>
+<p>Самый простой вариант — написать или произнести поручение:</p>
+<ul>
+<li>«Поставь таймер на пять минут».</li>
+<li>«Напомни выпить воду через 20 минут».</li>
+<li>«Напомни выпить воду каждый день в 11:00».</li>
+<li>«Покажи расписание».</li>
+</ul>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/automation.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Раздел Автоматизация: список расписаний и кнопка Добавить задачу"><img src="./assets/guide/ru/automation.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Раздел Автоматизация: список расписаний и кнопка Добавить задачу"></a><figcaption>Раздел Автоматизация: список расписаний и кнопка Добавить задачу<span aria-hidden="true">↗</span></figcaption></figure>
+<p>Чтобы настроить регулярную задачу в интерфейсе:</p>
+<ol>
+<li>Откройте <strong>Настройки → Автоматизация</strong>, нажмите <strong>Добавить задачу</strong>.</li>
+<li>Введите понятное описание.</li>
+<li>Выберите тип <strong>Напоминание</strong>, если нужно только уведомление, или <strong>Выполнить задачу</strong>, если Вера должна выполнить указанное действие. Для действий формулируйте однозначную цель и проверяйте связанные разрешения.</li>
+<li>Установите повтор (один раз, ежедневно, по будням, по выходным либо через интервал) и время, дату или интервал.</li>
+<li>Нажмите кнопку создания. Новая задача создаётся отключённой. После проверки описания и параметров включите её переключателем.</li>
+</ol>
+<p>Изменения существующей задачи сохраняются автоматически. Удалите или отключите то, что больше не нужно. Если хотите изменить тип уже сохранённой задачи, создайте новую.</p>
+<p>Для выполнения расписания Vera должна работать, в том числе в системном трее; закрытие самого приложения прекращает работу фонового планировщика. Это не облачная служба, которая продолжает исполнять задачи, пока компьютер выключен. Для действий, требующих LLM или сети, нужны доступные модель или подключение.</p>
+</section>
+<section class="doc-section" aria-labelledby="privacy" data-keywords="Приватность"><h2 id="privacy" tabindex="-1" data-other-anchor="privacy">Приватность и локальная работа</h2>
+<p>При локальной модели и установленных пакетах речи Vera обрабатывает обычный диалог, синтез и распознавание на вашем компьютере. Внешний сервер модели подключается по loopback HTTP-адресу, например <code>http://localhost:11434/v1</code>. Если вы пользуетесь сторонней локальной программой, учитывайте её собственные настройки обработки данных.</p>
+<div class="docs-table-wrap"><table>
 <thead>
 <tr>
 <th>Данные</th>
-<th>Путь</th>
+<th>Где хранятся</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Приложение и исполняемые файлы</td>
-<td><code>%LOCALAPPDATA%\Vera</code></td>
+<td>Настройки и факты памяти</td>
+<td><code>Vera/data/config.json</code> и <code>Vera/data/memory.json</code></td>
 </tr>
 <tr>
-<td>Конфигурация, память, сессии, расписания и загрузки</td>
-<td><code>%LOCALAPPDATA%\Vera\data</code></td>
+<td>Чаты, история и новые вложения</td>
+<td><code>Vera/data/vera.db</code> (SQLite)</td>
 </tr>
 <tr>
-<td>Supertonic 3</td>
-<td><code>%LOCALAPPDATA%\Vera\models\supertonic3</code></td>
+<td>Интерфейс, заметки и данные WebView2</td>
+<td><code>Vera/desktop</code></td>
 </tr>
 <tr>
-<td>Данные Electron, кэш и настройка видимости виджета</td>
-<td><code>%APPDATA%\Vera</code></td>
+<td>Логи локальной модели</td>
+<td><code>Vera/data/logs/llama-server.rust.log</code></td>
 </tr>
 </tbody></table>
-<p>При установке новой версии файлы приложения копируются из новой сборки повторно. Пользовательские данные в <code>%LOCALAPPDATA%\Vera\data</code> не входят в состав staging приложения и сохраняются отдельно.</p>
-<h3 id="шаг-2-зависимости">Шаг 2: Зависимости</h3>
-<pre><code class="language-bash">pip install -r requirements.txt
-</code></pre>
-<p>Для сетевых запросов веб-слой использует <code>niquests</code> как основной HTTP-клиент с
-автоматическим fallback на <code>requests</code>. Поэтому после обновления зависимостей Vera
-получает более современный клиент, но старые окружения не ломаются, если
-<code>niquests</code> еще не установлен.</p>
-<pre><code class="language-bash">cd ui
-npm install
-cd ..
-</code></pre>
-<h3 id="шаг-3-бинарные-модели">Шаг 3: Бинарные модели</h3>
-<p><strong>Sherpa-ONNX:</strong></p>
-<ol>
-<li>Скачайте модель <code>sherpa-onnx-streaming-zipformer-small-ru-vosk-2025-08-16</code></li>
-<li>Распакуйте её в корень проекта</li>
-</ol>
-<p><strong>LLM:</strong>
-Если вы используете встроенный механизм запуска, скачайте модель формата GGUF (в установщике используется Qwen3.5-2B-Q4_K_M) и поместите файл в корень проекта.</p>
-<p>В Windows-установщике Supertonic предлагается отдельным необязательным компонентом. Без него Vera запускается в текстовом режиме и явно показывает, что синтез речи недоступен.</p>
-<h3 id="запуск">Запуск</h3>
-<pre><code class="language-bash">cd ui
-npm start
-</code></pre>
-<p><code>npm start</code> поднимает Vite + Electron и автоматически запускает Python backend (<code>server.py</code>) из <code>.venv</code>, если окружение найдено.</p>
-<p>Консольные команды:</p>
-<table>
+</div>
+<p>У установленной Vera корень находится в <code>%LOCALAPPDATA%</code>; у запуска из исходников — в <code>%LOCALAPPDATA%/VeraDev</code>. Веса модели могут находиться отдельно. Перед резервным копированием закройте приложение, чтобы сохранить согласованное состояние истории и настроек.</p>
+<p>Фоновое распознавание микрофона включается только по вашему выбору. Микрофонный PCM не записывается в профиль, но распознанный отправленный запрос является частью истории чата. При выключенной фоновой активации микрофон открывается для разового голосового ввода.</p>
+<p>Для браузера, поиска, погоды, курсов валют, скачивания компонентов и проверки обновлений llama.cpp используется сеть. Поисковый сервис получает поисковую фразу; избегайте секретов в сетевых запросах. Модель может ошибаться: проверяйте важные сведения и операции с файлами, а перед подтверждением команды читайте её целиком. Интеграция Telegram в текущей Vera отключена.</p>
+</section>
+<section class="doc-section" aria-labelledby="troubleshooting" data-keywords="Решение проблем ошибка ошибки неполадки не работает помощь"><span id="устранение-неполадок" class="legacy-anchor" data-other-anchor="troubleshooting" aria-hidden="true"></span><span id="тестирование" class="legacy-anchor" data-other-anchor="troubleshooting" aria-hidden="true"></span><span id="запуск-отдельного-модуля" class="legacy-anchor" data-other-anchor="troubleshooting" aria-hidden="true"></span><span id="что-не-покрыто-out-of-scope" class="legacy-anchor" data-other-anchor="troubleshooting" aria-hidden="true"></span><span id="лицензии-и-ссылки" class="legacy-anchor" data-other-anchor="troubleshooting" aria-hidden="true"></span><h2 id="troubleshooting" tabindex="-1" data-other-anchor="troubleshooting">Если что-то пошло не так</h2>
+<h3 id="troubleshooting-start" tabindex="-1" data-other-anchor="troubleshooting-start">Vera не запускается</h3>
+<ul>
+<li>Убедитесь, что подключены Rust/MSVC, Node.js 24, C++ Build Tools, Windows SDK и WebView2. После установки инструментов откройте новое окно PowerShell.</li>
+<li>Проверьте, что команду <code>npm --prefix ui start</code> запускаете из корня репозитория, после <code>npm --prefix ui ci</code>.</li>
+<li>Если PowerShell запрещает запуск npm.ps1, выполните вместо него <code>npm.cmd --prefix ui ci</code> и <code>npm.cmd --prefix ui start</code>; менять глобальную политику выполнения скриптов не нужно.</li>
+<li>Если сборка не может загрузить зависимости, проверьте сеть и доступ к официальным серверам пакетов; не выключайте защиту Windows.</li>
+<li>Если окно чата скрыто, проверьте значок Vera в трее. При повторном запуске Vera использует уже созданный экземпляр.</li>
+</ul>
+<h3 id="troubleshooting-model" tabindex="-1" data-other-anchor="troubleshooting-model">Модель не загрузилась или не отвечает</h3>
+<div class="docs-table-wrap"><table>
 <thead>
 <tr>
-<th>Команда</th>
-<th>Описание</th>
+<th>Симптом</th>
+<th>Что проверить</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>/mute / /unmute</td>
-<td>Управление микрофоном</td>
+<td>Не найден GGUF</td>
+<td>Путь в <code>model.path</code>, наличие подходящего <code>.gguf</code> и правильный профиль разработки/установки</td>
 </tr>
 <tr>
-<td>/exit</td>
-<td>Завершение работы</td>
-</tr>
-</tbody></table></section>
-
-      <section class="doc-section"><h2 id="графический-интерфейс-gui">Графический интерфейс (GUI)</h2>
-<p>Агент работает в фоновом режиме через графический интерфейс с плавающим поверх остальных окон виджетом, который пульсирует во время разговора и обдумывания ответа. Также доступно окно чата для текстового взаимодействия и отдельная панель сессий, открывающаяся слева от основного окна. Распознанные голосовые запросы автоматически отображаются в чате вместе с ответами.</p>
-<p>В интерфейсе чата доступны следующие визуальные элементы и кнопки управления:</p>
-<ul>
-<li><strong>Плавающий виджет:</strong> Виджет можно скрыть крестиком при наведении. Настройка «Показывать плавающий виджет» применяется сразу и сохраняется между запусками.</li>
-<li><strong>Системный трей (Windows):</strong> Иконка агента в трее открывает чат, а через контекстное меню доступны действия «Открыть чат», «Показывать плавающий виджет» и «Выход».</li>
-<li><strong>Кнопка-скрепка (Прикрепление файлов):</strong> Позволяет загружать файлы прямо в чат, передавая их содержимое в контекст запроса. Поддерживаются форматы <code>.docx</code>, <code>.txt</code>, <code>.xlsx</code>, <code>.pptx</code>, <code>.md</code>, <code>.py</code>, <code>.pdf</code>, <code>.html</code>, <code>.json</code>. Загрузив документ, вы можете просить агента извлечь нужную информацию, проанализировать код или таблицы, сделать саммари.</li>
-<li><strong>Drag-and-drop и буфер обмена:</strong> Файлы и изображения можно перетаскивать в активную область чата или вставлять из буфера обмена. Для изображений отображается миниатюра, а мультимодальная модель получает текст и изображение в одном запросе.</li>
-<li><strong>Панель сессий:</strong> Каждая сессия хранится отдельно, поддерживает переименование, закрепление, архивирование и удаление. Архивный режим показывает архивные сессии отдельно от активного списка, при этом сообщения внутри архивных сессий сохраняются и снова доступны после открытия или возврата сессии из архива. При переключении агент подгружает только контекст выбранной сессии.</li>
-<li><strong>Заметки:</strong> Раздел заметок содержит текстовые записи, чек-листы и холст для свободного рисования. Заметки сохраняются локально, поддерживают несколько записей, задачи с приоритетами, цвета, перо, ластик, очистку холста и масштабирование.</li>
-<li><strong>Проекты:</strong> Созданные презентации доступны в отдельном разделе, открываются напрямую из приложения и при необходимости перемещаются в системную корзину.</li>
-<li><strong>Рабочая панель:</strong> Правая панель содержит дерево выбранной директории и интерактивный CMD-терминал. Файлы из дерева можно открывать и перетаскивать в чат.</li>
-<li><strong>Нижняя панель:</strong> Показывает активную модель и версию приложения, открывает периодические задачи и поток системных логов. Если доступна новая сборка llama.cpp, рядом с моделью появляется кнопка обновления, которая скачивает подходящий архив, устанавливает runtime и перезапускает агент.</li>
-<li><strong>Настройки модели:</strong> В разделе модели отображается установленная версия llama.cpp в формате <code>b12345</code>, а также доступны параметры локальной модели, контекста, режима размышления и внешнего LLM-сервера.</li>
-<li><strong>Настройки голоса и аудио:</strong> Стилизованные списки позволяют без перезапуска менять микрофон и устройство вывода. Vera показывает только уникальные WASAPI-устройства, поддерживает проверку входа/выхода и автоматически откатывает нерабочий выбор.</li>
-<li><strong>Режим озвучивания:</strong> Можно озвучивать только ответы на голосовые запросы (значение по умолчанию), все ответы либо полностью отключить TTS.</li>
-<li><strong>Темы оформления:</strong> В настройках доступны шесть светлых и темных тем: «Обсидиан», «Дневной», «Терминал», «Сакура», «Графит» и «Аврора».</li>
-<li><strong>Переключатель мышления (иконка мозга рядом с вводом):</strong> Позволяет быстро включать/выключать режим размышления модели; токенный бюджет задается в настройках, а ход мысли можно раскрыть в карточке ответа.</li>
-<li><strong>Индикатор активности:</strong> Во время генерации отображается компактная надпись «Думает», а при выполнении функции индикатор показывает фактическое действие: поиск в интернете, чтение документа, создание презентации и другие операции.</li>
-<li><strong>Кнопки источников:</strong> Ссылки из веб-поиска парсятся и отображаются в виде аккуратных кликабельных кнопок с доменами сайтов, открывающихся в браузере.</li>
-<li><strong>Кнопка &quot;Открыть папку с файлом&quot;:</strong> После генерации документа или презентации и создания скриншота появляется кнопка для быстрого перехода к файлу в Проводнике.</li>
-<li><strong>Системные уведомления в чате:</strong> GUI показывает служебные сообщения при проблемах backend (автоперезапуск, исчерпание попыток, сетевые неполадки).</li>
-</ul>
-<p>Для удобства пользователя реализован стриминг ответов: в чате текст набирается плавно и постепенно, слово за словом (в голосовом режиме ответы выводятся целиком для синхронизации со звуком).</p></section>
-
-      <section class="doc-section"><h2 id="внешние-llm-серверы">Внешние LLM-серверы</h2>
-<p>Агент поддерживает работу со сторонними серверами, такими как Ollama или LM Studio. Это позволяет не запускать локальную модель силами самого агента, а перенаправить запросы на уже запущенный в системе (или в другой сети) инстанс, экономя ресурсы компьютера и обеспечивая гибкость в выборе моделей.</p>
-<p><strong>Как подключить другой эндпоинт:</strong></p>
-<ol>
-<li>Откройте <strong>настройки</strong> в графическом интерфейсе агента.</li>
-<li>Включите опцию <strong>&quot;Внешний LLM-сервер&quot;</strong>.</li>
-<li>Введите URL вашего сервера (например, <code>http://localhost:11434/v1</code> для Ollama или <code>http://localhost:1234/v1</code> для LM Studio).</li>
-<li>Нажмите кнопку сохранения. Изменения применяются мгновенно без необходимости перезапуска агента.</li>
-</ol></section>
-
-      <section class="doc-section"><h2 id="периодические-задачи-и-напоминания">Периодические задачи и напоминания</h2>
-<p>Вы можете управлять фоновыми задачами и напоминаниями двумя способами: ставя их голосом или настраивая самостоятельно через графический интерфейс.</p>
-<p><strong>Самостоятельная настройка через GUI:</strong></p>
-<ol>
-<li>Откройте окно <strong>Настроек</strong> в интерфейсе агента.</li>
-<li>Перейдите к разделу <strong>&quot;Периодические задачи&quot;</strong>.</li>
-<li>В этом разделе представлен список всех активных задач. Вы можете визуально добавлять новые напоминания, редактировать время и интервал срабатывания существующих, включать и отключать задачи, а также удалять их.</li>
-<li>Расписание хранится локально в <code>data/heartbeat_tasks.json</code>: при сохранении задачи валидируются, получают устойчивый <code>id</code>, нормализованное время, статус последнего запуска (<code>running</code> / <code>success</code> / <code>failed</code>), текст последней ошибки и счетчик выполнений. Если список очищен, фоновые задачи сразу удаляются и из файла, и из памяти работающего агента.</li>
-<li>Интервальные задачи защищены от некорректных значений: нулевой интервал автоматически приводится к минимальному рабочему интервалу, а невалидное время сбрасывается к безопасному значению по умолчанию.</li>
-<li>Сложные задачи (например, запрос новостей или погоды по утрам) автоматически направляются в LLM для обработки, а простые (напоминания вроде &quot;попей воду&quot;) сразу выводятся на экран в виде текста.</li>
-</ol>
-<p><strong>Виджет и звук таймера:</strong><br>При установке таймера в маленьком плавающем виджете агента наглядно отображается обратный отсчет. По истечении времени (с секундной точностью) проигрывается обновленный звук таймера и через backend отправляется одно системное уведомление «Таймер завершён». Звук повторяется до тех пор, пока вы не остановите его командой «стоп». После остановки виджет автоматически возвращается в обычный режим.</p>
-<p><strong>Управление голосом (Примеры команд):</strong></p>
-<pre><code>Вера, таймер 10 минут
-Вера, напомни через полчаса позвонить начальнику
-Вера, читай мне новости каждое утро в 9:30
-Вера, удали таймер
-</code></pre></section>
-
-      <section class="doc-section"><h2 id="полный-справочник-команд">Полный справочник команд</h2>
-<h3 id="приложения-и-окна">Приложения и окна</h3>
-<p>Агент использует нечёткий поиск названий программ.</p>
-<pre><code>Вера, открой хром
-Вера, закрой телеграм
-Вера, запусти калькулятор
-Вера, открой командную строку
-Вера, сверни окно
-Вера, разверни браузер
-Вера, переключись на телеграм
-</code></pre>
-<h3 id="запланированный-запуск-приложений">Запланированный запуск приложений</h3>
-<p>Агент может запускать приложения по расписанию, автоматически определяя правильные даты.</p>
-<pre><code>Вера, запускай телегу каждый день в 9 утра
-Вера, запускай хром в 8:30 по будням
-Вера, запусти дискорд в 22:30
-Вера, покажи запланированные запуски
-</code></pre>
-<h3 id="файлы-и-папки">Файлы и папки</h3>
-<p>Поиск директорий и файлов с фильтрацией по дискам и fallback на встроенный поиск Windows:</p>
-<pre><code>Вера, открой файл отчет
-Вера, найди файл резюме
-Вера, открой папку проект
-Вера, открой папку bb на диске d
-</code></pre>
-<h3 id="системные-настройки-и-питание">Системные настройки и питание</h3>
-<pre><code>Вера, громкость 75 процентов
-Вера, яркость 7
-Вера, открой пуск
-Вера, мой компьютер
-Вера, сделай скриншот
-Вера, какой мой IP
-Вера, выключи компьютер
-Вера, перезагрузи через час
-Вера, спящий режим
-</code></pre>
-<h3 id="музыка-и-медиа">Музыка и медиа</h3>
-<p>Управление воспроизведением (Spotify, Яндекс Музыка и другие плееры). Команды выполняются без голосового подтверждения.</p>
-<pre><code>Вера, пауза
-Вера, играй
-Вера, продолжи
-Вера, стоп музыка
-Вера, выключи музыку
-Вера, дальше трек
-Вера, следующий трек
-Вера, назад
-</code></pre>
-<h3 id="корзина-диспетчер-задач-и-утилиты">Корзина, диспетчер задач и утилиты</h3>
-<pre><code>Вера, открой корзину
-Вера, очисти корзину
-Вера, открой диспетчер задач
-Вера, закрой диспетчер задач
-Вера, подбрось монетку
-</code></pre>
-<h3 id="веб-поиск-погода-и-курсы-валют">Веб-поиск, Погода и Курсы валют</h3>
-<p>Агент самостоятельно очищает и нормализует содержимое загруженных веб-страниц, чтобы небольшой локальной модели было проще работать с контекстом:</p>
-<pre><code>Вера, погода в Москве
-Вера, запомни мой город Москва
-Вера, погода
-Вера, курс доллара
-Вера, найди информацию о Python
-Вера, кто такой Эйнштейн
-Вера, открой ютуб
-</code></pre>
-<p>Погода определяется по указанному городу. Если город в запросе не назван, но агент знает ваш город из памяти, простой запрос «Вера, погода» будет искать прогноз именно для этого города. Профиль можно заполнить обычной командой памяти, например: «Вера, запомни мой город Москва». В ответе показываются текущая температура, погодные условия и короткая рекомендация по одежде или осадкам.</p>
-<p>Источником курсов валют является ЦБ РФ.</p>
-<h3 id="память-и-контекст">Память и контекст</h3>
-<p>Агент обладает долгосрочной персистентной памятью (сохраняется между запусками в <code>data/memory.json</code>). Факты извлекаются автоматически из обычного разговора и автоматически распределяются по категориям (<code>identity</code> / <code>contact</code> / <code>preference</code> / <code>project</code> / <code>fact</code>). При формировании ответа используется гибридный поиск (BM25 + recency + category match) — релевантные факты подтягиваются в system prompt как контекст.</p>
-<p>Прямое управление:</p>
-<pre><code>Вера, запомни меня зовут Имя
-Вера, запомни я работаю программистом
-Вера, запомни мой email user@example.com
-Вера, запомни работаю над проектом X
-Вера, что ты знаешь обо мне
-Вера, забудь про работу
-Вера, забудь всё
-</code></pre>
-<p>Подробнее об архитектуре памяти и поиска — в разделе <a href="#%D0%B0%D1%80%D1%85%D0%B8%D1%82%D0%B5%D0%BA%D1%82%D1%83%D1%80%D0%B0-%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8">Архитектура памяти</a>.</p></section>
-
-      <section class="doc-section"><h2 id="skills">Skills</h2>
-<p>Skills расширяют поведение агента локальными инструкциями для конкретных классов задач. Каждый skill хранится в отдельном каталоге с файлом <code>SKILL.md</code>, описывает назначение, правила выполнения, разрешенные инструменты и профиль модели. Агент загружает только подходящий skill, поэтому основной системный промпт остается компактным даже при большом количестве возможностей.</p>
-<p>В Vera входят skills для презентаций и текстовых документов:</p>
-<ul>
-<li><code>skills/presentations</code> — исследование темы, планирование структуры, подбор визуального стиля, генерация <code>.pptx</code> и сохранение результата в проекты;</li>
-<li><code>skills/documents</code> — создание докладов, отчетов, статей и текстовых документов с проверкой фактического пути сохраненного файла.</li>
-</ul>
-<p>Установленные skills отображаются в разделе <strong>Skills</strong> интерфейса. Пользовательские skills могут дополнять встроенные или переопределять их без изменения кода агента.</p></section>
-
-      <section class="doc-section"><h2 id="инструменты-tools">Инструменты (Tools)</h2>
-<p>Агент выбирает небольшой релевантный набор инструментов через единый маршрутизатор намерений. Это уменьшает системный промпт, снижает количество ложных вызовов на небольших моделях и сохраняет полный набор возможностей при работе с более крупными LLM.</p>
-<h3 id="чтение-и-аналитика-документов-readdocument">Чтение и аналитика документов (read_document)</h3>
-<pre><code>Вера, расскажи что написано в файле readme
-Вера, прочитай документ отчёт.docx
-Вера, о чём файл changelog.md
-</code></pre>
-<p>Длинные документы автоматически суммаризируются.</p>
-<h3 id="офисные-инструменты-и-презентации">Офисные инструменты и презентации</h3>
-<p>Создание текстовых файлов, таблиц и презентаций. Для презентаций агент исследует тему через веб-поиск, объединяет источники, подбирает структуру и визуальный стиль. Если сеть недоступна, используется локальный контекст и знания модели:</p>
-<pre><code>Вера, создай заметку с текстом привет мир
-Вера, сделай презентацию про искусственный интеллект
-Вера, создай таблицу с расходами
-</code></pre>
-<p>Презентации используют разные композиции и цветовые схемы, сохраняются в раздел <strong>Проекты</strong> и содержат источники, если использовался поиск. Доклады, отчеты и статьи создаются отдельным документным pipeline, который возвращает фактический путь готового файла.</p>
-<h3 id="интерпретатор-python-codeinterpreter">Интерпретатор Python (code_interpreter)</h3>
-<p>Безопасное выполнение скриптов в отдельном процессе с защитой от зацикливания:</p>
-<pre><code>Вера, посчитай факториал 20
-Вера, сгенерируй случайный пароль
-Вера, реши уравнение x^2 - 5x + 6 = 0
-</code></pre></section>
-
-      <section class="doc-section"><h2 id="telegram-режим">Telegram-режим</h2>
-<blockquote>
-<p>В текущей версии этот режим деактивирован единым feature flag. Раздел ниже
-сохранён как документация для возможного контролируемого возврата функции.</p>
-</blockquote>
-<p>Агент может работать через &quot;Telethon&quot;, подключаясь к привязанному аккаунту Telegram, обрабатывая команды прямо из папки <strong>Избранное (Saved Messages)</strong>:</p>
-<pre><code>Вера, уйди в телегу
-Вера, перейди в телеграм
-</code></pre>
-<ul>
-<li><strong>Работа с файлами:</strong> можно написать &quot;скинь файл отчет.docx&quot; — агент найдет и отправит документ или фото прямо в чат. Если доступно несколько вариантов, он предложит выбор.</li>
-<li><strong>Генерация презентаций:</strong> отправьте запрос на создание презентации, и готовый <code>.pptx</code> файл автоматически придет в чат.</li>
-<li>Для возврата в десктопный режим напишите «вернись» в чате. С целью безопасности в Telegram-режиме отключено управление ПК.</li>
-</ul>
-<p>Доступно чтение сообщений из переписок с нормализацией имён:</p>
-<pre><code>Вера, напиши Назару привет
-Вера, что написал Назар?
-Вера, мне кто-то писал в телеге?
-Вера, выйди из телеги
-</code></pre></section>
-
-      <section class="doc-section"><h2 id="как-работает-веб-поиск">Как работает веб-поиск</h2>
-<p>HTTP-запросы веб-слоя проходят через <code>web/http_client.py</code>: сначала используется
-<code>niquests</code>, а если он недоступен, система автоматически возвращается к
-<code>requests</code>. Это сохраняет совместимость с текущим кодом и дает возможность
-использовать более современный HTTP-клиент там, где он доступен.</p>
-<ol>
-<li>Поисковый запрос сначала отправляется в Brave Search.</li>
-<li>Если Brave недоступен, вернул ошибку или не нашёл результатов, Vera автоматически переключается на DuckDuckGo Lite.</li>
-<li>Из выдачи выбираются ссылки с учётом доменных фильтров и базового ранжирования по релевантности.</li>
-<li>Страницы загружаются параллельно, чтобы не тратить лишнее время на последовательные сетевые запросы.</li>
-<li>Основной контент страницы извлекается через <code>trafilatura</code> сразу в Markdown. Это убирает меню, скрипты, служебные блоки и сохраняет заголовки, списки, ссылки и текст в форме, удобной для LLM.</li>
-<li>Если <code>trafilatura</code> недоступна или не смогла извлечь полезный контент, Vera использует встроенный fallback-экстрактор на <code>BeautifulSoup</code>.</li>
-<li>Полученный контекст ограничивается по объёму, сортируется по релевантности и передаётся модели для краткого ответа строго по найденным источникам.</li>
-</ol></section>
-
-      <section class="doc-section"><h2 id="конфигурация">Конфигурация</h2>
-<p>В установленной версии файл находится в <code>%LOCALAPPDATA%\Vera\data\config.json</code>, при запуске из исходников — в <code>data/config.json</code> проекта.
-Ключевые параметры: настройки слова активации, таймаут тишины, выбранные устройства (<code>audio.input_device</code>, <code>audio.output_device</code>), голос и параметры синтеза речи (<code>tts.voice_name</code>, <code>tts.total_steps</code>, <code>tts.volume</code>, <code>tts.speak_responses</code>), внешние серверы LLM и алиасы сайтов.</p></section>
-
-      <section class="doc-section"><h2 id="запуск-через-viteelectron">Запуск через Vite/Electron</h2>
-<pre><code class="language-bash">cd ui
-npm start
-</code></pre>
-<p>Desktop-приложение использует Electron (<code>ui/main.js</code>) и FastAPI backend (<code>server.py</code>). Renderer работает без прямого доступа к Node.js и взаимодействует с системными функциями через ограниченный preload API (<code>ui/preload.js</code>).</p></section>
-
-      <section class="doc-section"><h2 id="тестирование">Тестирование</h2>
-<p>Тесты лежат в <code>tests/</code> и используют <code>unittest</code> и функции в стиле <code>pytest</code>. Полный прогон:</p>
-<pre><code class="language-bash">python -m pytest -q
-</code></pre>
-<p>Покрытие (145 тестов и 4 subtests):</p>
-<table>
-<thead>
-<tr>
-<th>Область</th>
-<th>Что покрывает</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Аудио и мультимодальность</td>
-<td>Нормализация громкости TTS, отсутствие клиппинга, дедупликация устройств, переключение входа/выхода с откатом, поиск основной GGUF-модели и передача изображений</td>
+<td>Нет llama-server</td>
+<td>Установку через кнопку llama.cpp и предложенный перезапуск</td>
 </tr>
 <tr>
-<td>Голосовой контроль</td>
-<td>Распознавание <code>Вера</code>, <code>стоп</code>, <code>Вера, стоп</code>, защита от отправки стоп-фраз в LLM</td>
+<td>Не хватает памяти</td>
+<td>Более компактные веса, размер контекста, экономный режим, CPU/Vulkan вместо неработающего GPU</td>
 </tr>
 <tr>
-<td>Память и сессии</td>
-<td>Дедупликация, лимиты, закрепленные факты, геозависимый контекст, изоляция сессий, архивирование и перенос старой истории</td>
+<td>Не отвечает Ollama или LM Studio</td>
+<td>Запущен ли сервер, правильный порт и путь <code>/v1</code>, список <code>/v1/models</code>, идентификатор модели</td>
 </tr>
 <tr>
-<td>Skills и системный промпт</td>
-<td>Загрузка встроенных и пользовательских skills, правила переопределения, компактная сборка prompt</td>
-</tr>
-<tr>
-<td>Маршрутизация инструментов</td>
-<td>Выбор веб-поиска, Telegram, интерпретатора, чтения документов и специализированных skills</td>
-</tr>
-<tr>
-<td>Документы и презентации</td>
-<td>Разбор запроса, исследование темы, offline fallback, нормализация контента и сохранение результата</td>
-</tr>
-<tr>
-<td>Веб и погода</td>
-<td>Веб-поиск без утечки <code>&lt;think&gt;</code>, извлечение основного контента через <code>trafilatura</code> и fallback на <code>BeautifulSoup</code>, погодные ответы с городом из памяти</td>
-</tr>
-<tr>
-<td>Уведомления и виджет</td>
-<td>Единичное backend-уведомление таймера и напоминания, отсутствие Electron-toast, сохранение и IPC-контракт видимости виджета</td>
+<td>Проблема со зрением</td>
+<td>Совместимую модель, её проектор и выбранный режим обработки изображений</td>
 </tr>
 </tbody></table>
-<h3 id="запуск-отдельного-модуля">Запуск отдельного модуля</h3>
-<pre><code class="language-bash">python tests/test_memory.py
-python tests/test_tool_router.py
-python tests/test_presentation_generator.py
-</code></pre>
-<h3 id="что-не-покрыто-out-of-scope">Что НЕ покрыто (out of scope)</h3>
+</div>
+<p>Кнопка <strong>Показать логи</strong> в строке состояния открывает журнал работы Vera. Подробный лог управляемой модели находится в <code>%LOCALAPPDATA%/Vera/data/logs/llama-server.rust.log</code> (разработка — <code>%LOCALAPPDATA%/VeraDev/Vera/data/logs/</code>). Он появляется после запуска процесса. Если ошибка возникла раньше, посмотрите сообщение в чате.</p>
+<h3 id="troubleshooting-voice" tabindex="-1" data-other-anchor="troubleshooting-voice">Нет микрофона, голоса или распознавания</h3>
 <ul>
-<li>Полный E2E-прогон Electron / Vite UI с реальным управлением окнами</li>
-<li>Sherpa-ONNX / Supertonic нейросетевые модели (требуют GPU/CPU setup)</li>
-<li>llama.cpp инференс (требует скачанной GGUF модели)</li>
-<li>Сквозной Telegram-режим (в версии <code>1.1.2</code> отключён feature flag и требует credentials при повторном включении)</li>
-</ul></section>
-
-      <section class="doc-section"><h2 id="устранение-неполадок">Устранение неполадок</h2>
-<ul>
-<li><strong>Бесконечное соединение при запуске:</strong> в версиях до <code>1.1.2</code> запуск мог зависать на соединении, если микрофон отсутствовал, был отключён или недоступен системе. Проблема исправлена в версии <code>1.1.2</code>: текстовый чат запускается независимо от микрофона, STT и TTS, а интерфейс показывает конкретное состояние недоступного компонента.</li>
-<li><strong>Sherpa-ONNX не загружается:</strong> проверьте наличие папки с моделью (например, <code>sherpa-onnx-streaming-zipformer-small-ru-vosk-2025-08-16</code>).</li>
-<li><strong>LLM не заводится / Ошибка llama-server.exe:</strong> <ol>
-<li>Проверьте, что в папке с программой (<code>%LOCALAPPDATA%\Vera</code> по умолчанию) есть файл <code>llama-server.exe</code> и сопутствующие ему DLL.</li>
-<li>Если файлы отсутствуют (ошибка автоматического скачивания), скачайте архив <code>llama-bin-win-vulkan-x64.zip</code> (или <code>cpu</code> версию) с <a href="https://github.com/ggml-org/llama.cpp/releases" target="_blank" rel="noreferrer">официального релиза llama.cpp</a> и распакуйте его содержимое прямо в папку с приложением.</li>
-<li>Убедитесь, что там же лежит файл модели <code>.gguf</code>.</li>
-</ol>
-</li>
-<li><strong>Нет звука:</strong> проверьте компонент Supertonic, режим <code>tts.speak_responses</code>, выбранное устройство вывода и имя голоса в <code>tts.voice_name</code>. Устройство можно проверить и поменять в настройках без перезапуска.</li>
-<li><strong>Микрофон не работает:</strong> разрешите доступ к микрофону в параметрах конфиденциальности Windows и выберите нужное WASAPI-устройство в настройках Vera. Даже при ошибке микрофона текстовый чат продолжает работать.</li>
-<li><strong>Команды &quot;Вера&quot;, &quot;стоп&quot; или &quot;Вера, стоп&quot; не останавливают речь:</strong> убедитесь, что микрофон не выключен через <code>/mute</code> или кнопку микрофона в GUI. Если таймер звенит, команда должна остановить таймер без обращения к LLM; если Вера говорит, команда очищает очередь TTS и прерывает воспроизведение.</li>
-<li><strong>Ответ пустой или видны теги <code>&lt;think&gt;</code>:</strong> отключите режим мышления в GUI или уменьшите thinking budget. Vera дополнительно чистит <code>&lt;think&gt;</code> из обычных и веб-ответов, но сторонний LLM-сервер может отдавать нестандартный формат.</li>
-<li><strong>Веб-поиск ничего не нашёл:</strong> проверьте доступ браузера/сети. Vera сначала пробует Brave Search, затем DuckDuckGo Lite; при блокировке обоих источников ответ будет построен только на локальных знаниях или вернёт понятную ошибку.</li>
-<li><strong>Погода подставляет не тот город:</strong> проверьте поле <code>город</code> в панели памяти или в <code>%LOCALAPPDATA%\Vera\data\memory.json</code> (<code>data/memory.json</code> при запуске из исходников). Город из памяти используется только для геозависимых запросов вроде погоды, маршрутов и мест рядом.</li>
-<li><strong>Backend перезапускается:</strong> в GUI появится служебное уведомление о перезапуске. Если попытки исчерпаны, перезапустите приложение и проверьте логи backend.</li>
-<li><strong>Внешний LLM не отвечает:</strong> проверьте URL в настройках, наличие <code>/v1</code> для OpenAI-compatible серверов, запущена ли модель в Ollama/LM Studio, и не занят ли порт.</li>
-<li><strong>Память «забывает» факты:</strong> проверьте, что <code>%LOCALAPPDATA%\Vera\data\memory.json</code> (<code>data/memory.json</code> при запуске из исходников) не повреждён. Это единственное хранилище профиля и долгосрочных фактов. Лимит — 20 фактов; закреплённые (pinned) факты сохраняются последними при эвикции.</li>
-</ul></section>
-
-      <section class="doc-section"><h2 id="faq">FAQ</h2>
-<p><strong>Передает ли агент данные в интернет?</strong><br>Нет, кроме веб-поиска, погоды и курсов валют. STT и LLM работают локально (или на вашем внешнем сервере, если он настроен).</p>
-<p><strong>Можно ли изменить слово активации?</strong><br>Да, в общих настройках GUI или в <code>config.json</code>.</p>
-<p><strong>Как прервать Веру, когда она говорит?</strong><br>Просто скажите &quot;Вера&quot; или &quot;Вера, стоп&quot; — она сразу остановится.</p>
-<p><strong>Как работает поиск по памяти?</strong><br>Подробное описание алгоритма (BM25 + recency + category + pinned bonus) — в разделе <a href="#%D0%B0%D1%80%D1%85%D0%B8%D1%82%D0%B5%D0%BA%D1%82%D1%83%D1%80%D0%B0-%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8">Архитектура памяти</a>. Коротко: последняя реплика пользователя используется как поисковый запрос, факты ранжируются гибридной формулой, top-3 + pinned попадают в system prompt.</p>
-<p><strong>Можно ли «приколоть» факт, чтобы он не терялся?</strong><br>Да, через API <code>MemoryManager.pin(fact_id)</code>. Закреплённые факты гарантированно попадают в контекст и не вытесняются при достижении лимита <code>MAX_FACTS=20</code>.</p></section>
-
-      <section class="doc-section"><h2 id="благодарности">Благодарности</h2>
-<ul>
-<li><a href="https://github.com/ggerganov" target="_blank" rel="noreferrer">Георгию Герганову</a> — за вклад в развитие локальных языковых моделей.</li>
-</ul></section>
-
-      <section class="doc-section"><h2 id="лицензии-и-ссылки">Лицензии и ссылки</h2>
-<p>Sherpa-ONNX: <a href="https://github.com/k2-fsa/sherpa-onnx" target="_blank" rel="noreferrer">https://github.com/k2-fsa/sherpa-onnx</a><br>llama.cpp: <a href="https://github.com/ggerganov/llama.cpp" target="_blank" rel="noreferrer">https://github.com/ggerganov/llama.cpp</a></p></section>
-
-      <section class="doc-section versions-section">
-        <h2 id="versions">Версии</h2>
-        <div class="versions-list">
-          <details class="version-release">
-              <summary>1.1.2</summary>
-              <div class="version-release-content"><ul>
-<li><strong>Текстовый режим больше не зависит от микрофона и TTS.</strong> Если микрофон недоступен, отсутствует STT или не установлен Supertonic, Vera сообщает конкретную причину и продолжает принимать текстовые запросы.</li>
-<li><strong>Понятная диагностика запуска.</strong> Интерфейс получает отдельные состояния <code>llm</code>, <code>tts</code>, <code>stt</code> и <code>audio</code> с текстом ошибки вместо единственного общего флага готовности.</li>
-<li><strong>Переключение аудио без перезапуска.</strong> Микрофон и устройство вывода применяются и сохраняются сразу; если новое устройство не открылось, Vera автоматически возвращает предыдущее.</li>
-<li><strong>Чистый список устройств Windows.</strong> В настройках показываются физические WASAPI-устройства без повторов одного устройства через MME, DirectSound и WDM-KS.</li>
-<li><strong>Обновлённые настройки голоса.</strong> Списки аудиоустройств, режима озвучивания и голоса получили единое стилизованное меню. По умолчанию ответы озвучиваются только после голосовых запросов; также доступны озвучивание всех ответов и полностью текстовый режим.</li>
-<li><strong>Supertonic как отдельный компонент установщика.</strong> Голосовой пакет можно не устанавливать — чат останется полностью работоспособным. При установке компонент размещается в <code>%LOCALAPPDATA%\Vera\models\supertonic3</code>.</li>
-<li><strong>Усилена IPC-безопасность.</strong> Обработчик выдачи API-токена регистрируется до создания окон Electron, что устраняет гонку при первом запуске интерфейса.</li>
-<li><strong>Telegram временно отключён.</strong> Код и пользовательские данные сохранены, но распознавание обычных фраз больше не может случайно активировать Telegram-инструменты.</li>
-<li><strong>Управление плавающим виджетом.</strong> Виджет можно скрыть крестиком при наведении, вернуть через контекстное меню в трее или включить в общих настройках. Выбранное состояние сохраняется между запусками.</li>
-<li><strong>Уведомления таймеров.</strong> После завершения таймер продолжает воспроизводить циклический сигнал и дополнительно показывает одно системное уведомление через backend.</li>
-</ul></div>
-            </details>
-        </div>
+<li>Проверьте разрешение доступа к микрофону в Windows, выбранное устройство, голосовой режим и фоновую активацию. Для отдельной диагностики отключите фоновое прослушивание и используйте «Проверить микрофон».</li>
+<li>Проверьте аудиовыход, громкость, включён ли режим озвучивания, и «Проверить звук».</li>
+<li>Если отсутствует распознаватель, проверьте модель Sherpa, файлы и DLL. Если проблема только на английском, выполните <code>node scripts/fetch_english_asr.cjs</code>.</li>
+<li>Если Supertonic не загружается, проверьте путь к комплекту и совместимость ONNX Runtime. Текстовый чат должен оставаться доступным.</li>
+<li>Если Vera продолжает говорить, нажмите кнопку остановки; с включённой фоновой активацией скажите «Вера, стоп».</li>
+</ul>
+<h3 id="faq" tabindex="-1" data-other-anchor="troubleshooting">Частые вопросы</h3>
+<p><strong>Нужен ли API-ключ?</strong> Для управляемого llama.cpp нет. Для внешнего сервера на том же ПК используйте установленную у себя модель и настройки сервера.</p>
+<p><strong>Можно ли работать без интернета?</strong> Да, обычный чат, память и голос работают локально при наличии всех компонентов. Сетевые запросы, загрузки и обновления без интернета недоступны.</p>
+<p><strong>Почему Vera не выполняет запрос или неправильно понимает его?</strong> Возможности зависят от модели. Попросите конкретный результат, укажите папку и формат файла, проверьте план и лог. Маленькая модель может выбирать инструменты не так надёжно, как более крупная. Если Вера сообщает об ошибке, не считайте задачу выполненной до проверки результата.</p>
+<p><strong>Где сообщить об ошибке?</strong> Откройте <a href="https://github.com/tripleguard/Vera/issues">Issues проекта Vera</a>. Укажите версию приложения, Windows, модель, движок, шаги воспроизведения и относящиеся к сбою строки журнала. Перед публикацией удалите из лога личные сведения, секреты и пути к вашим приватным папкам.</p>
+</section>
+      <section class="guide-versions" id="versions" tabindex="-1" aria-labelledby="versions-title">
+        <h2 id="versions-title">О версиях</h2>
+        <p>Руководство описывает сборку из исходников на Rust. Установщик в опубликованном релизе относится к предыдущей версии: интерфейс и возможности отличаются.</p>
+        <div class="version-links"><a href="https://github.com/tripleguard/Vera/tree/main">Исходники <b>1.1.3</b> ↗</a><a href="https://github.com/tripleguard/Vera/releases/tag/v1.1.2">Опубликованный релиз <b>v1.1.2</b> ↗</a></div>
       </section>
     </article>
   </main>
-
   <footer class="docs-footer">
-    <div>
-      <span>Vera</span>
-      <a href="https://github.com/tripleguard/Vera" target="_blank" rel="noreferrer">GitHub</a>
-    </div>
+    <div><span class="footer-brand">Vera<span> / Документация</span></span><nav aria-label="Полезные ссылки"><a href="https://github.com/tripleguard/vera-docs/edit/main/content/guide.ru.md">Предложить правку</a><a href="https://github.com/tripleguard/Vera/releases">Релизы</a><a href="https://github.com/tripleguard/Vera">Код приложения</a><a href="#guide">Наверх ↑</a></nav></div>
   </footer>
-
-  <script src="./script.js?v=14"></script>
 </body>
 </html>
