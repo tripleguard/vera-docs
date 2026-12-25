@@ -54,7 +54,7 @@ The following are planned allowances **in addition to an already installed Windo
 
 For example, for a built CPU/Vulkan app with one 4B Q4 model (a 2.5–3 GiB file) and voice, leave at least 7 GiB free. History, documents and future models can use more disk space.
 
-**Only if building from source:** Git, Node.js 24 with npm, stable Rust with Cargo and the x64 MSVC toolchain, Microsoft C++ Build Tools with **Desktop development with C++**, the Windows SDK and WebView2 Runtime. Vera itself doesn't require Python. [Tauri Windows prerequisites](https://v2.tauri.app/start/prerequisites/#windows).
+**Only if building from source:** Git, Node.js 24 with npm, stable Rust with Cargo and the x64 MSVC toolchain, Microsoft C++ Build Tools with **Desktop development with C++**, the Windows SDK and WebView2 Runtime. Vera itself doesn't require Python. An external Python interpreter is needed only if you ask it to run or syntax-check your own Python script. [Tauri Windows prerequisites](https://v2.tauri.app/start/prerequisites/#windows).
 
 If you're new to Vera, start with a 2–4B Q4 Instruct/Chat model in text mode. On a constrained PC, use a smaller context and economy mode. Move up to larger models for complex tasks when resources permit. [Vera model configuration guidelines](https://github.com/tripleguard/Vera/blob/main/docs/local-model-profiles.md).
 
@@ -128,6 +128,8 @@ Start with the default resource profile. If Windows slows down when loading a GG
 
 ![Expanded generation parameters in Model settings.](./assets/guide/en/model-generation.webp "Generation parameters: start with defaults and expand the controls only when you need to tune the model.")
 
+On a repeat launch of a managed GGUF, Vera can reuse a previously successful partial GPU placement when the model, settings, runtime and available graphics memory remain compatible. That may shorten **loading**, not the time per generated token. If free memory changes, Vera may calculate placement again.
+
 ## Set up voice and the microphone {#voice}
 
 ### Add speech to a source build {#voice-components}
@@ -161,9 +163,9 @@ The [native voice notes](https://github.com/tripleguard/Vera/blob/main/docs/rust
 
 ## Find and personalize settings {#settings}
 
-Open **Settings** and search for the specific change you want, such as **microphone** or **context**. A result takes you to the matching control and opens its group. The seven sections are **Appearance**, **Chat**, **General**, **Model**, **Voice**, **Memory** and **Automation**.
+Open **Settings** and search for the specific change you want, such as **microphone** or **context**. A result takes you to the matching control and opens its group. The six sections are **Appearance**, **Chat**, **General**, **Model**, **Voice** and **Memory**. [Scheduled tasks](#automation) has its own entry in the main sidebar.
 
-![The English settings overview shows a search box and sections for display, chat, the model and voice.](./assets/guide/en/settings-overview.webp "Find a setting at the upper right searches across all seven sections.")
+![The English settings overview shows a search box and sections for display, chat, the model and voice.](./assets/guide/en/settings-overview.webp "Find a setting at the upper right searches across all six sections.")
 
 - **Appearance:** choose a theme or switch the interface between Russian and English. Built-in command phrases follow the language; existing notes, files and conversations keep their original text.
 - **Chat:** adjust message size and spacing, or choose whether the log opens automatically. These settings affect chat messages, not the Windows display scale or the desktop character.
@@ -177,7 +179,7 @@ Most options save automatically. There is no global **Save** button. Finish edit
 
 ## Meet Mini Vera, the desktop companion {#mini-vera}
 
-Click the chibi character to open or hide chat; drag her to move her. Point at the shadow below her for **New chat** and microphone shortcuts. Right-click for a short run and jump. She waves when your pointer enters, works at a tiny laptop during a task, and can yawn and fall asleep when idle.
+In floating mode, click the chibi character to open or hide chat; drag her to move her. Point at the shadow below her for **New chat** and microphone shortcuts. Right-click for a short run and jump. She waves when your pointer enters, works at a tiny laptop during a task, and can yawn and fall asleep when idle.
 
 - **Shy and puzzled:** in English, try **“Vera, you’re the best!”** She can blush and cover her face. If she needs to ask what you meant, she can shrug; not every question triggers this animation.
 - **Music:** when Windows reports music playing in a supported desktop player, such as Spotify or Yandex Music, Mini Vera puts on headphones and dances. The detector doesn’t listen to your audio or read song titles. Telegram voice messages and ordinary browser playback intentionally do not trigger it, even when a browser tab is playing music.
@@ -185,7 +187,13 @@ Click the chibi character to open or hide chat; drag her to move her. Point at t
 
 ![General settings separately control the floating character and her idle activities.](./assets/guide/en/general.webp "To keep Mini Vera on screen without idle runs or naps, leave Show floating widget on and turn off Mini-Vera activities.")
 
-[See six animated examples in the project README](https://github.com/tripleguard/Vera#english).
+[See the animated examples in the project README](https://github.com/tripleguard/Vera#english).
+
+**Search:** the magnifying glass appears while Vera looks up a web source, reads a web page, or searches a permitted folder for a file by name. A fast file lookup may finish before the brief gesture does; the animation doesn’t delay your result. Browsing folders or searching saved memories doesn’t trigger it.
+
+**Seat her on the taskbar:** in **Settings → General → Mini-Vera**, enable **Sit on the taskbar**. She starts at the left of the primary display’s bottom taskbar. Drag her by the head or upper body along the bar or onto a second monitor’s bottom taskbar; the position is remembered. Clicks through her legs still reach the taskbar. She breathes and blinks quietly between occasional waves and leg swings. Reduced motion keeps her still. Turn the option off to return to the floating widget.
+
+![Mini Vera sitting on the upper edge of the Windows taskbar.](./assets/guide/en/seated.webp)
 
 ## Work in a chat {#chat}
 
@@ -195,6 +203,20 @@ For text inside a screenshot, ask Vera to **extract the text**. Windows OCR read
 
 ![A demonstration conversation asks Vera for a short plan for a notes website.](./assets/guide/en/conversation.webp "In this example, the reply is a plan. It does not claim that a website or file has already been created.")
 
+### See what the model can still read {#chat-context}
+
+Open **Context** beside the message box. One meter covers both sides of the active conversation in the current workspace, including previous answers. Reopen that session after a restart: you don’t have to send a message to restore the meter. **≈** means an estimate, not GPU memory use. If the server doesn’t report its context limit, Vera can show a token estimate without a percentage.
+
+When the conversation gets long, send `/compact` (or `/сжать`). Vera keeps recent turns in full and saves a shorter checkpoint of older material for future requests. Your original messages and files stay intact. Compaction is manual; a short session may not need it. Keep exact requirements in your new request when a detail matters.
+
+![Context after a restart: estimated tokens, model window, generation reserve and breakdown.](./assets/guide/en/context.webp)
+
+### Edit a message and undo the rewind {#chat-rewind}
+
+Click **Edit** beside a message you sent. Its original text and any available attachment return to the message box. That message and the replies after it leave the active context immediately. Edit and send to continue from there, or click the small **Cancel** next to Send to restore the old conversation. You can reopen the same session and still cancel until you send a replacement.
+
+Vera also rewinds text edits recorded by its own file writer in the same workspace. If you changed a tracked file manually or a required snapshot is missing, Vera stops rather than overwriting your work. This is **not** a system-wide undo: terminal commands, running apps, scheduled tasks, separately saved memories and binary files such as workbooks are not reversed. [What can be undone](https://github.com/tripleguard/Vera/blob/main/docs/session-rewind.md).
+
 ### Use a skill for one request {#chat-skills}
 
 Type `@` in the message box, choose a skill, and **add an instruction**. The built-in skills are `@documents`, `@presentations` and `@browser`. For example, choose a [workspace folder](#workspace-files), then send **“@documents Create a one-page meeting agenda in that folder.”** Selecting a skill only prepares the message; it doesn’t run a task by itself. A skill applies to this request, not to the entire conversation.
@@ -203,11 +225,37 @@ Type `@` in the message box, choose a skill, and **add an instruction**. The bui
 
 ### Give Vera a working folder {#workspace-files}
 
-1. Open the side panel, switch to **Files**, and use **Choose workspace folder**. Start with an empty folder such as `Vera-playground`, not your whole desktop.
+1. Open **Files** in the right-hand panel. Click a folder name to make it the workspace; the chevron expands its tree without changing the workspace. Click `../` at the top to go up one level; above the drive root, choose another drive in the **same panel**. For a test, pick a folder such as `Vera-playground`, not your entire desktop.
 2. Ask **“Create hello.html in this folder with the heading Hello, Vera.”** Watch the task plan and log. When it finishes, look for the actual file in the file list and open it to check the result. A written answer alone is not a saved file.
 3. For an existing document, attach or drag **that file** into chat and say what to read or change. Back up important originals before asking for edits.
 
 ![An example project file tree is open beside a chat that outlines a notes website.](./assets/guide/en/workspace.webp "Files, Terminal and Browser share the right-hand panel. This sample folder contains index.html, README.md, style.css and two subfolders.")
+
+### Find a file by name {#workspace-search}
+
+Try **“Find the file budget.xlsx”** or **Find the file “meeting notes.docx”.** A simple name lookup runs locally, without reading files or asking the model. Include the extension or part of the relative path to distinguish copies. Exact matches come first; Vera can also match parts of names, Cyrillic transliteration and small typos. It won’t substitute a PDF if you asked for an XLSX.
+
+Search stays in the selected workspace. Without a workspace, Vera uses configured search folders or its default local locations, not an unrestricted scan of the PC. A partial search is not proof that the file doesn’t exist: select a narrower folder and try again. A request to find **and read** a file is a different task.
+
+### Preview Word and Excel in the side panel {#workspace-office}
+
+Double-click a `.docx` or `.xlsx` under **Files**, or click a supported document Vera attached to chat. The preview opens on the right, locally, without Microsoft Office. For Word, read headings, paragraphs and tables. For Excel, select another sheet and use the paging controls for additional rows.
+
+![The Excel panel with sheet tabs and a table of sample weather observations.](./assets/guide/en/excel-preview.webp "Click a sheet name to switch worksheets without leaving the conversation.")
+
+The preview is **read-only**, not a full Office layout renderer: pictures and charts are not reproduced, and formulas aren’t recalculated. Older `.doc` or `.xls` files must first be saved as `.docx` or `.xlsx` in a compatible editor.
+
+![A Word document in the right-hand panel with a heading, body text and a table.](./assets/guide/en/word-preview.webp "The Word file stays beside the chat. Open it in your usual editor if you need the original page layout.")
+
+### Make or edit an Excel workbook {#workspace-excel}
+
+Choose a working folder, then ask **“Create budget.xlsx with sheets Income and Expenses. On Expenses, put Category in A1 and Amount in B1.”** To change it later: **“In budget.xlsx, on Expenses, set B2 to the number 12.”** Name the workbook, sheet and cell; ask to **add a sheet** explicitly if it doesn’t exist. You can also append rows or ask Vera to list the sheets. Open the result in the [preview](#workspace-office) to verify it.
+
+Vera writes a workbook locally: no Excel installation or Python runtime is needed. Distinguish a number from text and a formula from a literal starting with `=`. For example, ask explicitly to put the formula `=SUM(B2:B7)` in B8 on the same sheet. Only a limited set of simple formulas is accepted; open the workbook in Excel or another spreadsheet app to recalculate. Back up complex workbooks; macros, external links and the full Excel object model aren’t part of this editor. If a complex edit is rejected, check the sheet name and try one change at a time.
+
+### Create a presentation from real data {#workspace-slides}
+
+Try **“@presentations Create a four-slide PPTX for a project review. Compare cold start (76 ms) with warm start (24 ms); use images/prototype.png on the introduction.”** Put the picture in the workspace first. Vera can arrange steps, comparisons and takeaways differently, add an editable chart for comparable labelled numbers, and embed a named local PNG or JPEG. It doesn’t invent missing chart values or fetch illustrations automatically. Open the resulting deck in a presentation app to review layout and sources.
 
 ### Continue a project {#workspace-project}
 
@@ -217,11 +265,17 @@ Continue in the same conversation and name the file or subfolder: **“In hello.
 
 The **Terminal** tab is an interactive Windows **CMD** session for commands you type. When you ask the **agent** to run a project command, it uses a separate **PowerShell** session and asks for your approval. Read the proposed command and working folder first. Approval grants the command your Windows user’s access, including access outside the selected folder and to the network. The folder picker is not a security sandbox.
 
+You can also type **“Open the terminal”** in chat. This opens the interactive CMD tab directly or brings back the existing session; opening the tab does not need approval and does not run a model-generated command. **Show logs** lets you copy the request, actual tool activity and the final reply. When the local model returns its optional diagnostic output, it is logged separately; with thinking off there may be no such entry. Review the log for private text and paths before sharing it.
+
 ## Read a page in the built-in browser {#browser}
 
 Open the **Browser** tab next to Files and Terminal and enter a public web address. Once a page loads, try **“Summarize the current tab in three bullets.”** For an explicit browser task, choose `@browser` before writing the request. Vera uses its own WebView2 tab, not a tab already open in Edge, Chrome or Firefox.
 
 The current-page snapshot and a web search are different: one reads the page you opened; the other looks for sources online. Sign in yourself when a site requires it; don’t paste passwords into chat. If a guide is behind a login or a page won’t load, open a public page first to check whether the tab works.
+
+### Local clock or online sources? {#browser-time}
+
+**“What time is it?”** or **“What year is it?”** uses the PC’s clock, not a web result. If it’s wrong, first check Windows date, time and time zone. **“When was this product released?”** is a different question: ask for a source, open the cited page and check that its date refers to the release, not to the article update. If search is rate-limited or the date cannot be verified, try again later or give Vera the public source URL.
 
 ## Inspect, edit and forget memories {#memory}
 
@@ -231,18 +285,23 @@ Ask **“Remember that my name is Alex.”** Then ask **“What is my name?”**
 
 ![The list of saved facts in the English Memory settings demo.](./assets/guide/en/memory-list.webp "List view for searching, pinning and removing individual saved facts.")
 
-A saved fact is not the same thing as a chat transcript. Removing a fact is not a way to erase the message in which you originally told Vera. Manage the conversation separately in chat history. Project context is separate from personal facts.
+A question, quotation or isolated place name isn’t a personal fact. Vera checks suggested facts against your own words before saving them. A saved fact is not the same thing as a chat transcript. Removing a fact is not a way to erase the message in which you originally told Vera. Manage the conversation separately in chat history. Project context is separate from personal facts.
 
 ## Set a timer, reminder or scheduled task {#automation}
 
-For a quick timer, type or say **“Set a timer for five minutes.”** For a recurring reminder, open **Settings → Automation**:
+For a one-off timer, say **“Set a timer for five minutes.”** To set up a recurring job, open **Scheduled tasks** in the sidebar, not Settings. Select **New scheduled task**, then **Custom task** or **Template**.
 
-1. Click **Add task**. Give it a useful description, such as **“Stand up and stretch.”**
-2. Set **Task type** to **Reminder**, choose a repeat schedule, and enter the time. A reminder notifies you; it is not permission to run a command.
-3. Click **Create task**. A new task starts disabled by default; enable it when you’re ready. Check its time and enabled state in the list. Existing edits save automatically. To change the type of an existing task, create a replacement.
-4. For a first test, set a reminder a few minutes ahead and leave Vera running. Do not rely on it to wake a sleeping or powered-off PC.
+1. Choose **Reminder** for a notification, or **Run a task** for work that needs Vera’s tools. Write an instruction that names the result you expect.
+2. Choose a frequency and local time. Click **Create task** to enable it now, or **Save paused** if you want to check it first. To change it later, select it in the list and click **Save**.
+3. For a first test, choose a time a few minutes ahead and leave Vera running, including in the tray. A local schedule cannot wake a powered-off PC. If an action was missed, Vera asks **Run now** or **Skip** instead of silently running a backlog.
 
-![The Automation page has an empty schedule and an Add task button.](./assets/guide/en/automation.webp "No active tasks is normal in a fresh profile. Add task starts a draft; it does not immediately schedule anything.")
+![The Scheduled tasks drawer with the instruction, task type, time and Save paused controls.](./assets/guide/en/automation.webp "Use a template as a starting point or write your own instruction. Create task enables the schedule; Save paused does not.")
+
+### News briefings, opening apps and scheduled documents {#automation-examples}
+
+- **News:** say **“Every morning send me an IT news roundup.”** If you haven’t supplied a time, answer Vera’s follow-up, for example **“08:30.”** The news digest checks RSS/Atom feeds for dated publications from the last **72 hours**. It filters by topic and skips previously used links or matching normalized headlines. Each item includes its source, publication time and original link. If no qualifying new items are available, Vera says so; there need not be five stories every day.
+- **Open an app:** **“Launch Notepad every day at 17:00.”** The application must be installed and discoverable on this PC. Choose **Run a task**, not a reminder, if configuring this in the sidebar.
+- **Research → document → chat:** create a **Run a task** instruction such as **“Find two recent public space-mission updates. Write a DOCX with the date and source link under each item, then attach it here.”** Once successful, use **Open chat** on the task to find the result and file. The model and network must be available. Check important facts against the cited pages: if a required detail cannot be supported, Vera can report an incomplete run instead of sending a document. For a difficult comparison, narrow the request and retry rather than treating an incomplete result as verified.
 
 ## Know what stays on your computer {#privacy}
 

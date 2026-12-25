@@ -22,7 +22,7 @@ export const labels = {
     app_source: 'Код приложения', top: 'Наверх', open_image: 'Открыть скриншот в полном размере',
     group: ['С чего начать', 'Настроить Веру', 'Использовать', 'Справка'],
     short: ['Знакомство', 'Системные требования', 'Установка', 'Первый запуск', 'Модель', 'Голос и микрофон', 'Настройки', 'Мини-Вера', 'Чат', 'Рабочая папка', 'Браузер', 'Память', 'Автоматизация', 'Приватность', 'Решение проблем'],
-    keywords: { requirements:'система оборудование память видеокарта', install:'установка установить скачать установщик сборка', 'first-start':'первый запуск настройка старт', model:'модели модель gguf llama.cpp ollama lm studio', voice:'микрофон голос звук громкость supertonic', 'mini-vera':'чиби виджет анимации музыка танец', chat:'переписка чат', workspace:'файлы папки', automation:'напоминания расписание', troubleshooting:'ошибка ошибки неполадки не работает помощь' },
+    keywords: { requirements:'система оборудование память видеокарта', install:'установка установить скачать установщик сборка', 'first-start':'первый запуск настройка старт', model:'модели модель gguf llama.cpp ollama lm studio', voice:'микрофон голос звук громкость supertonic', 'mini-vera':'чиби виджет анимации музыка танец лупа панель задач', chat:'переписка чат', workspace:'файлы папки каталог', automation:'напоминания расписание регулярные задачи', troubleshooting:'ошибка ошибки неполадки не работает помощь' },
   },
   en: {
     description: 'Vera’s Windows user guide: install the app, connect a local model, set up voice, meet mini-Vera, and troubleshoot common problems.',
@@ -38,7 +38,7 @@ export const labels = {
     app_source: 'Application source', top: 'Back to top', open_image: 'Open the full-size screenshot',
     group: ['Get started', 'Configure Vera', 'Use Vera', 'Reference'],
     short: ['Overview', 'System requirements', 'Installation', 'First launch', 'Model', 'Voice & microphone', 'Settings', 'Mini-Vera', 'Chat', 'Workspace', 'Browser', 'Memory', 'Automation', 'Privacy', 'Troubleshooting'],
-    keywords: { requirements:'hardware system memory graphics gpu', install:'install installation download installer setup build', 'first-start':'first launch setup startup', model:'model models gguf llama.cpp ollama lm studio', voice:'microphone voice sound output volume supertonic', 'mini-vera':'chibi widget avatar animations music dance', workspace:'files folders workspace', automation:'reminders schedule', troubleshooting:'error errors problems not working help' },
+    keywords: { requirements:'hardware system memory graphics gpu', install:'install installation download installer setup build', 'first-start':'first launch setup startup', model:'model models gguf llama.cpp ollama lm studio', voice:'microphone voice sound output volume supertonic', 'mini-vera':'chibi widget avatar animations music dance magnifier taskbar', workspace:'files folders workspace directory', automation:'reminders schedule scheduled tasks', troubleshooting:'error errors problems not working help' },
   },
 };
 
