@@ -4,7 +4,7 @@ Vera is a voice and text assistant for Windows. She runs a language model on you
 
 **Choose the version you want before you download.** [Vera v1.1.2](https://github.com/tripleguard/Vera/releases/tag/v1.1.2) is the published Windows installer. It predates the Rust rewrite. This guide and its screenshots describe **1.1.3 from the source repository**: the redesigned settings, English interface and current Mini Vera animations. Downloading the older installer won’t give you those screens.
 
-The screenshots use the real Rust interface with example conversations, project files and memory, not a personal profile.
+The screenshots use the real Rust interface with example conversations, project files and memory, not a personal profile. Some close-up settings examples were captured earlier in the development of 1.1.3, before the compact dialog was finalized.
 
 For a first text conversation, you need only three things: [Vera](#install), [a local model](#model) and [a chat](#first-start). You can leave the microphone and voice files until later.
 
@@ -169,25 +169,43 @@ The [native voice notes](https://github.com/tripleguard/Vera/blob/main/docs/rust
 
 ## Find and personalize settings {#settings}
 
-Open **Settings** and search for the specific change you want, such as **microphone** or **context**. A result takes you to the matching control and opens its group. The six sections are **Appearance**, **Chat**, **General**, **Model**, **Voice** and **Memory**. [Scheduled tasks](#automation) has its own entry in the main sidebar.
+**Settings** opens a compact dialog over the chat. The upper-right expand control gives it more room; press **Esc** or use × to close it. On a narrow window, the side navigation becomes a section selector. Click **Find a setting** or press **Ctrl+K** inside the dialog to search; choosing a result opens the matching control and its group. [Scheduled tasks](#automation) still opens separately from the main sidebar.
 
-![The English settings overview shows a search box and sections for display, chat, the model and voice.](./assets/guide/en/settings-overview.webp "Find a setting at the upper right searches across all six sections.")
+| Section | What it changes |
+| --- | --- |
+| Appearance | Interface language and font |
+| Color scheme | 60 light and dark themes with palette previews and search |
+| Chat | Message text size, density and logs on launch |
+| General | Visibility and idle activities of Mini Vera |
+| About | Application version, release check and project links |
+| Model | Context, resource modes, acceleration, runtime and generation |
+| Voice | Capture, wake by name, recognition and speech output |
+| Memory | Profile, saved facts and memory map |
 
-- **Appearance:** choose a theme or switch the interface between Russian and English. Built-in command phrases follow the language; existing notes, files and conversations keep their original text.
-- **Chat:** adjust message size and spacing, or choose whether the log opens automatically. These settings affect chat messages, not the Windows display scale or the desktop character.
-- **General:** show or hide Mini Vera, or turn off her idle activities without turning off chat.
+### Language, fonts and themes {#settings-appearance}
 
-![Appearance settings show the interface-language selector and theme choices in a demo profile.](./assets/guide/en/appearance.webp "Use Interface language to switch between English and Russian; you can keep the same theme.")
+In **Appearance**, select Russian or English and choose one of six local interface fonts: bundled Inter, Windows system (Segoe UI), Arial, Tahoma, Verdana or Calibri. Your preference survives restarts; if a system font is unavailable, the interface uses a local fallback. Code and terminal text stay monospace. Existing conversations, notes and facts are not translated.
 
-![Chat settings offer message size, spacing and the option to open logs automatically.](./assets/guide/en/chat.webp "Turn on the log preference if you want to see tool activity every time Vera starts.")
+In **Color scheme**, switch between **Light** (30 themes) and **Dark** (30 themes). Use **Search themes…** with a Russian or English palette name in the selected group. Select a swatch to apply it immediately. This uses only local resources.
 
-Most options save automatically. There is no global **Save** button. Finish editing a number or text field so Vera can validate it. **Apply instructions** applies a changed system prompt, and **Restart** activates changes that need the model to reload.
+![The compact Color scheme dialog shows 30 dark palettes and the search field.](./assets/guide/en/settings-overview.webp "Choose Light or Dark, search by palette name, and click a swatch. All eight settings sections remain in the dialog.")
+
+Under **Chat**, message size and density affect conversations rather than Windows display scaling or the desktop character. Enable logs on launch if you want to see tool activity right away.
+
+Most settings save automatically. Finish editing numeric and text fields so Vera can validate them. There is no global Save button. **Apply instructions** applies the edited system prompt, and **Restart** activates changes that need the model to reload.
+
+### Check Vera’s version and updates {#settings-about}
+
+Open **Settings → About** to see and copy the app version. **Check now** contacts the official GitHub Releases only when requested. It distinguishes a newer source build from the latest published release, and links to the release notes; it does not download or install Vera. The **More information → Model runtime** button separately checks llama.cpp and uses the [runtime installation confirmation](#model-gguf). Update checks require a network connection; everyday local chat does not.
+
+![About shows the source version and GitHub release check alongside help links.](./assets/guide/en/about.webp "A source build can be ahead of the published installer. The model runtime check is a separate action.")
+
 
 ## Meet Mini Vera, the desktop companion {#mini-vera}
 
 In floating mode, click the chibi character to open or hide chat; drag her to move her. Point at the shadow below her for **New chat** and microphone shortcuts. Right-click for a short run and jump. She waves when your pointer enters, works at a tiny laptop during a task, and can yawn and fall asleep when idle.
 
-- **Shy and puzzled:** in English, try **“Vera, you’re the best!”** She can blush and cover her face. If she needs to ask what you meant, she can shrug; not every question triggers this animation.
+- **Shy and puzzled:** in English, try **“Vera, you’re the best!”** She can blush and cover her face. Her feet stay anchored and the gesture returns to her ordinary pose without resizing. If she needs to ask what you meant, she can shrug; not every question triggers this animation.
 - **Music:** when Windows reports music playing in a supported desktop player, such as Spotify or Yandex Music, Mini Vera puts on headphones and dances. The detector doesn’t listen to your audio or read song titles. Telegram voice messages and ordinary browser playback intentionally do not trigger it, even when a browser tab is playing music.
 - **Visibility and motion:** in **Settings → General**, turn off idle activities or **Show floating widget**. Restore the widget from the system tray if the chat window is closed. Windows reduced-motion settings can suppress movement.
 
@@ -207,9 +225,17 @@ If you turn the widget off, Vera keeps its window for 30 seconds in case you swi
 
 Choose **New session** in the sidebar for an unrelated task. Select a saved conversation to continue it, or use **Search** if you have several. Type a request, or paste an image or attach a document before you send it. Be specific: **“Read the attached meeting notes and list only the decisions.”** Stop the current response if you need to correct the request. Notes, checklists and the drawing canvas are available alongside the conversation.
 
+Use **Enter** to send a message and **Shift+Enter** for a new line. For a long draft, use the expand icon at the top-right of the message field. Click it again or press **Esc** in the expanded field to collapse it without losing the text. The left conversation sidebar and right workspace panel can be opened or hidden independently from the top bar. The transitions respect Windows’ reduced-motion preference.
+
+![The expanded message field in a new session.](./assets/guide/en/composer-expanded.webp "Collapse the expanded composer with its corner control or Esc; the draft remains intact.")
+
 For text inside a screenshot, ask Vera to **extract the text**. Windows OCR reads lettering on-device. Interpreting a diagram, a face or a photo is a different task: it needs a compatible vision model and, for managed llama.cpp, its matching projector.
 
-![A demonstration conversation asks Vera for a short plan for a notes website.](./assets/guide/en/conversation.webp "In this example, the reply is a plan. It does not claim that a website or file has already been created.")
+### Formatted answers and copying code {#chat-format}
+
+Markdown in answers supports tables, headings, lists and code blocks. Wide tables scroll sideways. Use the copy icon above a table to get its original Markdown, or the one on a code block to copy code with indentation intact. Completed blocks in supported languages (e.g. Rust, Python, TypeScript, SQL or PowerShell) receive local syntax highlighting; unfinished, unknown or very long blocks remain plain text. The chat does not execute HTML or automatically load remote Markdown images.
+
+![Formatted chat shows a comparison of photo formats and a syntax-highlighted sample script.](./assets/guide/en/conversation.webp "Copy the table as Markdown or the Python code as plain text with indentation. This is a demonstration conversation, not an actual file operation.")
 
 ### Change the volume, brightness or open an app {#chat-system}
 

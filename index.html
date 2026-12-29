@@ -11,8 +11,8 @@
   <link rel="alternate" hreflang="en" href="https://docs.agentvera.ru/en.html">
   <link rel="alternate" hreflang="x-default" href="https://docs.agentvera.ru/">
   <link rel="icon" href="./vera.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=0e6fd26082">
-  <script defer src="./script.js?v=0e6fd26082"></script>
+  <link rel="stylesheet" href="./styles.css?v=96962f28aa">
+  <script defer src="./script.js?v=96962f28aa"></script>
 </head>
 <body>
   <a class="skip-link" href="#guide">Перейти к руководству</a>
@@ -70,6 +70,7 @@
       <section class="doc-section" aria-labelledby="overview" data-keywords="Знакомство"><span id="о-проекте" class="legacy-anchor" data-other-anchor="overview" aria-hidden="true"></span><span id="возможности" class="legacy-anchor" data-other-anchor="overview" aria-hidden="true"></span><span id="благодарности" class="legacy-anchor" data-other-anchor="overview" aria-hidden="true"></span><h2 id="overview" tabindex="-1" data-other-anchor="overview">Что такое Vera</h2>
 <p>Vera — настольная помощница для Windows. Вы можете вести с ней диалог текстом или голосом, управлять приложениями, работать с файлами и документами, создавать небольшие проекты и настраивать напоминания. На рабочем столе живёт мини-Вера: чиби-персонаж, через которого удобно открывать чат.</p>
 <p>В актуальной версии приложение и ядро написаны на Rust, интерфейс работает в системном WebView2 через Tauri. Для обычного чата с локальной моделью не нужна облачная подписка или ключ API.</p>
+<p>На отдельных иллюстрациях параметров показаны более ранние снимки разработки 1.1.3; оформление окна вокруг этих элементов может отличаться от нового компактного диалога.</p>
 <blockquote>
 <p><strong>О версиях.</strong> Это руководство описывает текущие исходники Vera 1.1.3 в ветке main. Опубликованный на GitHub установщик v1.1.2 выпущен до перехода на Rust. Его интерфейс и некоторые действия отличаются от скриншотов здесь. Чтобы пользоваться всеми описанными возможностями уже сейчас, запускайте Vera из исходников.</p>
 </blockquote>
@@ -229,12 +230,12 @@ npm --prefix ui start
 <li>Дождитесь готовности чата после загрузки модели. Если Вера предложит перезапустить приложение, сделайте это.</li>
 <li>Напишите короткий запрос, например «Привет, Вера!» и отправьте его кнопкой со стрелкой. Проверьте, что появился текст ответа.</li>
 </ol>
-<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/welcome.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Готовый к диалогу пустой чат Vera с полем ввода и выбором папки"><img src="./assets/guide/ru/welcome.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Готовый к диалогу пустой чат Vera с полем ввода и выбором папки"></a><figcaption>Готовый к диалогу пустой чат Vera с полем ввода и выбором папки<span aria-hidden="true">↗</span></figcaption></figure>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/welcome.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Готовый к диалогу пустой чат Vera с полем ввода и выбором папки"><img src="./assets/guide/ru/welcome.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Готовый к диалогу пустой чат Vera с полем ввода и выбором папки"></a><figcaption>Готовый к диалогу пустой чат Vera с полем ввода и выбором папки<span aria-hidden="true">↗</span></figcaption></figure>
 <p>Если вы начали с текстового режима и видите ошибку STT, TTS или аудиоустройств, это не означает, что сломана языковая модель. Вера показывает состояния этих компонентов отдельно. Скриншоты в руководстве сделаны в версии 1.1.3 на отдельном демонстрационном профиле.</p>
 </section>
 <section class="doc-section" aria-labelledby="model" data-keywords="Модель модели модель gguf llama.cpp ollama lm studio"><span id="внешние-llm-серверы" class="legacy-anchor" data-other-anchor="model" aria-hidden="true"></span><h2 id="model" tabindex="-1" data-other-anchor="model">Подключение языковой модели</h2>
 <p>Модель определяет, как Вера понимает запросы и отвечает на них. В чистой копии исходников нет весов модели. Vera работает с локальными весами llama.cpp или через OpenAI-совместимый интерфейс локального сервера. Для стороннего облачного сервиса этот режим не предназначен.</p>
-<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/model.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Раздел Модель в настройках Vera: ресурсы, контекст, ускоритель и локальное подключение"><img src="./assets/guide/ru/model.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Раздел Модель в настройках Vera: ресурсы, контекст, ускоритель и локальное подключение"></a><figcaption>Раздел Модель в настройках Vera: ресурсы, контекст, ускоритель и локальное подключение<span aria-hidden="true">↗</span></figcaption></figure>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/model.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Раздел Модель в настройках Vera: ресурсы, контекст, ускоритель и локальное подключение"><img src="./assets/guide/ru/model.webp" width="795" height="665" loading="lazy" decoding="async" alt="Раздел Модель в настройках Vera: ресурсы, контекст, ускоритель и локальное подключение"></a><figcaption>Раздел Модель в настройках Vera: ресурсы, контекст, ускоритель и локальное подключение<span aria-hidden="true">↗</span></figcaption></figure>
 <h3 id="model-gguf" tabindex="-1" data-other-anchor="model-gguf">Локальная GGUF через llama.cpp</h3>
 <ol>
 <li>Скачайте подходящий GGUF из доверенного репозитория автора модели, например на <a href="https://huggingface.co/models?library=gguf">Hugging Face</a>. Учитывайте лицензию модели, объём памяти и поддержку tool calling, если планируете поручать Вере многошаговые задачи.</li>
@@ -311,7 +312,7 @@ npm --prefix ui start
 </ul>
 <p>Не помещайте DLL в системные каталоги Windows и не скачивайте их с неизвестных сайтов. Перед скачиванием моделей ознакомьтесь с их лицензиями. Схема компонентов описана в <a href="https://github.com/tripleguard/Vera/blob/main/docs/rust-voice.md">техническом руководстве по голосу</a>.</p>
 <h3 id="voice-devices" tabindex="-1" data-other-anchor="voice-devices">Проверка устройств</h3>
-<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/voice.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Настройки голосового режима: микрофон и активация по имени"><img src="./assets/guide/ru/voice.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Настройки голосового режима: микрофон и активация по имени"></a><figcaption>Настройки голосового режима: микрофон и активация по имени<span aria-hidden="true">↗</span></figcaption></figure>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/voice.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Настройки голосового режима: микрофон и активация по имени"><img src="./assets/guide/ru/voice.webp" width="795" height="630" loading="lazy" decoding="async" alt="Настройки голосового режима: микрофон и активация по имени"></a><figcaption>Настройки голосового режима: микрофон и активация по имени<span aria-hidden="true">↗</span></figcaption></figure>
 <ol>
 <li>Запустите Vera и откройте <strong>Настройки → Голос</strong>.</li>
 <li>Убедитесь, что включён <strong>Голосовой режим</strong>.</li>
@@ -331,8 +332,7 @@ npm --prefix ui start
 <p>При выборе English в разделе «Оформление» Vera использует английский распознаватель и имя Vera по умолчанию; собственное имя сохраняется. Одновременно загружена только одна модель распознавания. Для смешанной русской и английской речи автоматическое переключение языка не гарантируется.</p>
 </section>
 <section class="doc-section" aria-labelledby="settings" data-keywords="Настройки"><span id="конфигурация" class="legacy-anchor" data-other-anchor="settings" aria-hidden="true"></span><span id="системные-настройки-и-питание" class="legacy-anchor" data-other-anchor="settings" aria-hidden="true"></span><h2 id="settings" tabindex="-1" data-other-anchor="settings">Настройки приложения</h2>
-<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/settings-overview.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Стартовая страница настроек с поиском и шестью разделами"><img src="./assets/guide/ru/settings-overview.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Стартовая страница настроек с поиском и шестью разделами"></a><figcaption>Стартовая страница настроек с поиском и шестью разделами<span aria-hidden="true">↗</span></figcaption></figure>
-<p>Нажмите «Настройки» (значок шестерёнки в левом нижнем углу окна). На первом экране шесть разделов. <a href="#automation">Регулярные задачи</a> открываются отдельно из бокового меню.</p>
+<p>Нажмите <strong>Настройки</strong>: откроется компактный диалог поверх чата. Кнопка разворота в правом верхнем углу увеличивает его почти на всё окно; Escape и крестик закрывают настройки. В узком окне вместо бокового меню появится список разделов. Нажмите <strong>Найти настройку</strong> или Ctrl+K внутри диалога, затем выберите результат — Вера откроет нужный параметр и его группу. <a href="#automation">Регулярные задачи</a> по-прежнему находятся в основном боковом меню.</p>
 <div class="docs-table-wrap"><table>
 <thead>
 <tr>
@@ -342,7 +342,11 @@ npm --prefix ui start
 </thead>
 <tbody><tr>
 <td>Оформление</td>
-<td>Язык интерфейса и цветовую тему</td>
+<td>Язык интерфейса и шрифт</td>
+</tr>
+<tr>
+<td>Цветовая схема</td>
+<td>60 светлых и тёмных тем, образцы палитр и поиск</td>
 </tr>
 <tr>
 <td>Чат</td>
@@ -353,12 +357,16 @@ npm --prefix ui start
 <td>Видимость и самостоятельные занятия мини-Веры</td>
 </tr>
 <tr>
+<td>О программе</td>
+<td>Версия, проверка релизов и ссылки проекта</td>
+</tr>
+<tr>
 <td>Модель</td>
-<td>Контекст, профили ресурсов, ускорение и поведение LLM</td>
+<td>Контекст, режимы ресурсов, ускорение, движок и параметры генерации</td>
 </tr>
 <tr>
 <td>Голос</td>
-<td>Ввод, активацию, голос и вывод звука</td>
+<td>Ввод, активацию, распознавание и озвучивание</td>
 </tr>
 <tr>
 <td>Память</td>
@@ -366,11 +374,16 @@ npm --prefix ui start
 </tr>
 </tbody></table>
 </div>
-<p>Поиском в правой верхней части окна найдите нужный параметр. Большинство изменений сохраняется автоматически после ввода; общего «Сохранить» больше нет. Если параметр требует перезапуска, Vera покажет соответствующее действие. Новый системный промпт нужно применить отдельно.</p>
-<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/appearance.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Настройки оформления: выбор темы и языка"><img src="./assets/guide/ru/appearance.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Настройки оформления: выбор темы и языка"></a><figcaption>Настройки оформления: выбор темы и языка<span aria-hidden="true">↗</span></figcaption></figure>
-<p>В <strong>Оформление → Язык интерфейса</strong> переключайтесь между Русским и English. Меняются интерфейс, встроенные команды и язык речи. Ваши старые сообщения, заметки и факты автоматически не переводятся. Выберите любую из шести тем; внешний вид обновится сразу.</p>
-<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/chat.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Настройки чата: размер текста, плотность сообщений и показ логов"><img src="./assets/guide/ru/chat.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Настройки чата: размер текста, плотность сообщений и показ логов"></a><figcaption>Настройки чата: размер текста, плотность сообщений и показ логов<span aria-hidden="true">↗</span></figcaption></figure>
-<p>В <strong>Чат</strong> можно увеличить размер текста, выбрать более компактную плотность сообщений и включить показ логов при запуске.</p>
+<h3 id="settings-appearance" tabindex="-1" data-other-anchor="settings-appearance">Язык, шрифты и темы</h3>
+<p>В <strong>Оформлении</strong> выберите русский или английский язык и один из шести локальных шрифтов: встроенный Inter, системный шрифт Windows (Segoe UI), Arial, Tahoma, Verdana или Calibri. Выбор сохраняется после перезапуска; если системного шрифта нет, используется локальная замена. Код и терминал остаются моноширинными. Старые сообщения, заметки и факты автоматически не переводятся.</p>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/appearance.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Выбор шрифта и языка интерфейса."><img src="./assets/guide/ru/appearance.webp" width="984" height="440" loading="lazy" decoding="async" alt="Выбор шрифта и языка интерфейса."></a><figcaption>Выбор шрифта и языка интерфейса.<span aria-hidden="true">↗</span></figcaption></figure>
+<p>В разделе <strong>Цветовая схема</strong> доступны 30 светлых и 30 тёмных тем. Переключите группу, при желании введите название на русском или английском в поле <strong>Поиск тем</strong> и нажмите на образец палитры. Тема применится сразу, без скачивания.</p>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/settings-overview.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Выберите светлые или тёмные темы, найдите палитру по названию и нажмите на образец. Все восемь разделов остаются доступны в диалоге."><img src="./assets/guide/ru/settings-overview.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Компактный диалог «Цветовая схема» с 30 светлыми палитрами и поиском."></a><figcaption>Выберите светлые или тёмные темы, найдите палитру по названию и нажмите на образец. Все восемь разделов остаются доступны в диалоге.<span aria-hidden="true">↗</span></figcaption></figure>
+<p>В <strong>Чате</strong> размер и плотность текста настраиваются отдельно от масштаба Windows и мини-Веры. Можно включить показ логов при запуске.</p>
+<p>Большинство настроек сохраняется автоматически. Завершайте ввод числовых и текстовых значений, чтобы Вера смогла их проверить. Общей кнопки «Сохранить» нет. Системный промпт применяется отдельно, а настройки, требующие перезапуска, вступают в силу после нажатия «Перезапустить».</p>
+<h3 id="settings-about" tabindex="-1" data-other-anchor="settings-about">Версия и обновления</h3>
+<p>В <strong>Настройки → О программе</strong> показана версия установленной сборки; её можно скопировать. Кнопка <strong>Проверить</strong> вручную обращается к официальным релизам на GitHub, отличает новую сборку из исходников от опубликованного релиза и предлагает ссылку на его описание. Само приложение не скачивается и не устанавливается. В <strong>Дополнительно → Движок модели</strong> находится отдельная проверка llama.cpp с <a href="#model-gguf">подтверждением установки</a>. Для проверок нужен интернет; обычный локальный чат может работать без него.</p>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/about.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Исходная сборка может быть новее опубликованного установщика. Проверка движка модели — отдельное действие."><img src="./assets/guide/ru/about.webp" width="1600" height="950" loading="lazy" decoding="async" alt="Раздел «О программе» со статусом релиза и ссылками на документацию."></a><figcaption>Исходная сборка может быть новее опубликованного установщика. Проверка движка модели — отдельное действие.<span aria-hidden="true">↗</span></figcaption></figure>
 </section>
 <section class="doc-section" aria-labelledby="mini-vera" data-keywords="Мини-Вера чиби виджет анимации музыка танец лупа панель задач"><span id="музыка-и-медиа" class="legacy-anchor" data-other-anchor="mini-vera" aria-hidden="true"></span><h2 id="mini-vera" tabindex="-1" data-other-anchor="mini-vera">Мини-Вера на рабочем столе</h2>
 <p>Мини-Вера показывает состояние помощницы и даёт быстрый доступ к чату.</p>
@@ -378,10 +391,10 @@ npm --prefix ui start
 <li>В плавающем режиме левой кнопкой откройте или скройте чат, правой — запустите короткую пробежку с прыжком. Перетащите персонажа в удобное место.</li>
 <li>При наведении Вера поворачивает голову к указателю и приветствует взмахом руки. Кнопки рядом с виджетом позволяют начать новый чат и управлять микрофоном.</li>
 <li>Во время задачи она работает за ноутбуком в очках, при голосовом вводе слушает, при ответе говорит. В режиме самостоятельных занятий она бегает, прыгает, зевает и засыпает.</li>
-<li>Скажите «Вера, ты лучшая!» или «Спасибо», чтобы увидеть реакцию смущения. Если Вера явно не поняла запрос, она может пожать плечами.</li>
+<li>Скажите «Вера, ты лучшая!» или «Спасибо», чтобы увидеть реакцию смущения. Жест смущения проигрывается без изменения размера персонажа и возвращает Веру в обычную позу. Если Вера явно не поняла запрос, она может пожать плечами.</li>
 <li>Когда Windows сообщает о воспроизведении музыки в поддерживаемом настольном плеере (например, Spotify или Яндекс Музыке), Вера танцует в наушниках. Голосовые сообщения Telegram, видео и музыка в обычном браузере не запускают танец.</li>
 </ul>
-<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/general.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Общие настройки Vera с переключателями виджета и самостоятельных занятий"><img src="./assets/guide/ru/general.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Общие настройки Vera с переключателями виджета и самостоятельных занятий"></a><figcaption>Общие настройки Vera с переключателями виджета и самостоятельных занятий<span aria-hidden="true">↗</span></figcaption></figure>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/general.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Общие настройки Vera с переключателями виджета и самостоятельных занятий"><img src="./assets/guide/ru/general.webp" width="795" height="284" loading="lazy" decoding="async" alt="Общие настройки Vera с переключателями виджета и самостоятельных занятий"></a><figcaption>Общие настройки Vera с переключателями виджета и самостоятельных занятий<span aria-hidden="true">↗</span></figcaption></figure>
 <p>Дополнительные анимации можно отключить в «Настройки → Общие → Самостоятельные занятия мини-Веры», а виджет скрыть крестиком при наведении. Вернуть его можно через системный трей или «Общие → Показывать плавающий виджет». Анимации учитывают системное отключение эффектов движения.</p>
 <p>Если выключить виджет, Вера ещё 30 секунд держит его окно для быстрого возврата, затем освобождает его и запоминает положение. Когда чат скрыт, Вера просит WebView2 снизить расход памяти; открытый терминал при этом продолжает работу.</p>
 <p>Посмотрите <a href="https://github.com/tripleguard/Vera#%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9">примеры анимаций в README проекта</a>.</p>
@@ -398,10 +411,14 @@ npm --prefix ui start
 <li>«Открой блокнот».</li>
 <li>«Создай таблицу расходов на неделю».</li>
 </ul>
-<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/conversation.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Демонстрационный чат Vera с запросом о плане сайта и примером ответа"><img src="./assets/guide/ru/conversation.webp" width="1240" height="850" loading="lazy" decoding="async" alt="Демонстрационный чат Vera с запросом о плане сайта и примером ответа"></a><figcaption>Демонстрационный чат Vera с запросом о плане сайта и примером ответа<span aria-hidden="true">↗</span></figcaption></figure>
 <p>В боковой панели можно начать новую сессию, переключаться между беседами и открывать архив. История сохраняется на компьютере. Если задача требует нескольких действий, Вера может показывать их план и прогресс; проверяйте итоговый файл, результат команды и сообщения об ошибках, а не только обещание модели.</p>
+<p>Enter отправляет сообщение, Shift+Enter добавляет новую строку. Для длинного черновика нажмите кнопку разворота в правом верхнем углу поля ввода; повторное нажатие или Esc внутри развёрнутого поля возвращает компактный вид, сохраняя текст. Левая панель бесед и правая рабочая панель открываются и скрываются независимо кнопками верхней строки. Переходы учитывают системное отключение эффектов движения.</p>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/composer-expanded.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Сверните черновик кнопкой в углу или Escape: текст сохранится."><img src="./assets/guide/ru/composer-expanded.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Развёрнутое поле ввода в новой сессии."></a><figcaption>Сверните черновик кнопкой в углу или Escape: текст сохранится.<span aria-hidden="true">↗</span></figcaption></figure>
 <p><strong>Приложите документ</strong> через кнопку добавления файлов или перетащите его в чат. Изображения и скриншоты можно вставлять из буфера обмена. Попросите объяснить содержимое, найти нужный фрагмент или составить краткую сводку. Для понимания визуального содержимого нужна подходящая модель и её проектор; для извлечения текста из изображения можно использовать Windows OCR.</p>
 <p>Встроенные заметки, чек-листы и холст для рисования позволяют сохранить рабочие записи рядом с чатом.</p>
+<h3 id="chat-format" tabindex="-1" data-other-anchor="chat-format">Форматирование ответов и копирование кода</h3>
+<p>В ответах поддерживается Markdown: таблицы, заголовки, списки и блоки кода. Широкие таблицы прокручиваются горизонтально. Кнопка копирования таблицы выдаёт исходный Markdown, а кнопка блока кода сохраняет код и отступы. Завершённые блоки поддерживаемых языков (например Rust, Python, TypeScript, SQL или PowerShell) получают локальную подсветку синтаксиса; незавершённые, неизвестные и очень большие блоки остаются обычным текстом. Чат не исполняет HTML из ответа и не загружает автоматически внешние изображения Markdown.</p>
+<figure class="guide-figure"><a class="screenshot" href="./assets/guide/ru/conversation.webp" target="_blank" rel="noopener" aria-label="Открыть скриншот в полном размере: Скопируйте таблицу в Markdown или код с отступами. Это демонстрационная беседа, а не выполненная операция над файлами."><img src="./assets/guide/ru/conversation.webp" width="1250" height="800" loading="lazy" decoding="async" alt="Демо-ответ: таблица сравнения форматов фотографий и блок кода с подсветкой."></a><figcaption>Скопируйте таблицу в Markdown или код с отступами. Это демонстрационная беседа, а не выполненная операция над файлами.<span aria-hidden="true">↗</span></figcaption></figure>
 <h3 id="chat-system" tabindex="-1" data-other-anchor="chat-system">Громкость, яркость и запуск программ</h3>
 <p>Скажите или напишите <strong>«Громкость 5»</strong>, чтобы поставить 50%, или <strong>«Громкость 5%»</strong>, чтобы поставить ровно 5%. <strong>«Яркость 10»</strong> означает 100% на экране с поддержкой управления яркостью Windows. Числа от 0 до 10 без знака процента задают уровень по десятибалльной шкале. Вера выполняет такие явные команды локально, не дожидаясь языковой модели. При озвучке только голосовых запросов ответ на набранную команду остаётся текстовым.</p>
 <p>По команде <strong>«Открой Блокнот»</strong> Вера ищет программу по имени среди Windows App Paths и локальных ярлыков меню «Пуск» или рабочего стола. Небольшой индекс обновляется по уведомлениям Windows: после установки программы обычно не нужно запускать сканирование вручную. Если совпало несколько названий, назовите программу точнее. Если Вера её не находит, подойдёт ярлык на исполняемый файл; произвольные идентификаторы приложений из Store и адреса лаунчеров не поддерживаются.</p>
