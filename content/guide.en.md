@@ -106,6 +106,8 @@ Use **one** route. With a GGUF, Vera manages the process that runs the model. Wi
 3. In **Settings → Model**, leave **External LLM server** off. Use the **llama.cpp** control in the status bar to install a compatible runtime if needed. This downloads the program that runs the GGUF, not the model itself.
 4. Restart when prompted. Wait for **Chat ready** and send a short message. Normal text chat does not need a vision projector.
 
+Click the new llama.cpp version in the status bar to open the confirmation inside Vera. Choose **Install** to download the update, or press **Esc** to cancel. After installation, you can keep chatting and restart later. Save any terminal work before confirming **Restart**: restarting Vera closes its running terminals.
+
 ### Ollama {#model-ollama}
 
 1. Start Ollama and run `ollama list` in PowerShell. If the list is empty, download a **local** chat model in Ollama first; do not choose a cloud-only model.
@@ -130,6 +132,8 @@ Start with the default resource profile. If Windows slows down when loading a GG
 
 On a repeat launch of a managed GGUF, Vera can reuse a previously successful partial GPU placement when the model, settings, runtime and available graphics memory remain compatible. That may shorten **loading**, not the time per generated token. If free memory changes, Vera may calculate placement again.
 
+On a PC with limited memory, keep the default context size unless a task needs more. With managed llama.cpp, the extra prompt cache is capped at **384 MiB** for windows up to 8,192 tokens and **512 MiB** for larger windows. That is a ceiling for one cache, not the total RAM the model needs.
+
 ## Set up voice and the microphone {#voice}
 
 ### Add speech to a source build {#voice-components}
@@ -152,6 +156,8 @@ The [native voice notes](https://github.com/tripleguard/Vera/blob/main/docs/rust
 3. Return to chat, click the microphone once, wait for the listening indicator, and speak one short sentence. Your words should appear in the active conversation. Click again to cancel capture. You can choose from five stock female voices and adjust volume, speed and synthesis quality using the output settings.
 
 ![The Voice page separates controls for the microphone from controls for spoken replies.](./assets/guide/en/voice.webp "Test the microphone before enabling hands-free activation. A separate Test sound button checks the selected output device.")
+
+**Keeping text chat light.** In Balanced mode with **Voice requests only**, opening the chat does not preload the speech synthesizer. Vera prepares it when you press the microphone or when the listener hears your wake name, then releases it after about three idle minutes. **Voice and text requests** preloads at startup and keeps the synthesizer ready between replies. Economy loads it on demand and releases it after one idle minute. Turning off speech output frees the idle synthesizer without disabling text chat.
 
 ### Enable wake by name and interrupt a reply {#voice-wake}
 
@@ -185,6 +191,8 @@ In floating mode, click the chibi character to open or hide chat; drag her to mo
 - **Music:** when Windows reports music playing in a supported desktop player, such as Spotify or Yandex Music, Mini Vera puts on headphones and dances. The detector doesn’t listen to your audio or read song titles. Telegram voice messages and ordinary browser playback intentionally do not trigger it, even when a browser tab is playing music.
 - **Visibility and motion:** in **Settings → General**, turn off idle activities or **Show floating widget**. Restore the widget from the system tray if the chat window is closed. Windows reduced-motion settings can suppress movement.
 
+If you turn the widget off, Vera keeps its window for 30 seconds in case you switch it back on, then releases it and remembers its position. Hiding the chat requests a lower-memory mode from WebView2; it doesn’t end your running terminal.
+
 ![General settings separately control the floating character and her idle activities.](./assets/guide/en/general.webp "To keep Mini Vera on screen without idle runs or naps, leave Show floating widget on and turn off Mini-Vera activities.")
 
 [See the animated examples in the project README](https://github.com/tripleguard/Vera#english).
@@ -203,13 +211,21 @@ For text inside a screenshot, ask Vera to **extract the text**. Windows OCR read
 
 ![A demonstration conversation asks Vera for a short plan for a notes website.](./assets/guide/en/conversation.webp "In this example, the reply is a plan. It does not claim that a website or file has already been created.")
 
+### Change the volume, brightness or open an app {#chat-system}
+
+Try **“Volume 5”** for 50%, or **“Volume 5%”** for exactly 5%. **“Brightness 10”** means 100% on a display that supports Windows brightness control. Bare numbers from 0 to 10 use a ten-point scale. Type these commands or speak them; Vera handles supported explicit commands locally without waiting for the language model. With **Voice requests only**, a typed command stays silent.
+
+For **“Open Notepad”**, Vera looks up the installed app by name using Windows App Paths and local Start menu or Desktop shortcuts. It keeps a small index and refreshes it when Windows reports changes, so you don’t have to rescan after each installation. If several apps match, use a more specific name. An executable shortcut is a good fallback for an app Vera cannot find; arbitrary Store app IDs and launcher URLs are not supported.
+
 ### See what the model can still read {#chat-context}
 
-Open **Context** beside the message box. One meter covers both sides of the active conversation in the current workspace, including previous answers. Reopen that session after a restart: you don’t have to send a message to restore the meter. **≈** means an estimate, not GPU memory use. If the server doesn’t report its context limit, Vera can show a token estimate without a percentage.
+Click the small **ring** beside the message box. The **Session context** panel shows how much of the model window is in use, and breaks it down into sources: messages, system instructions, tool definitions and project rules when present. Click a block or row to read its available text. The percentages in the breakdown are shares of the material shown, not of the entire model window. **≈** marks an estimate.
 
-When the conversation gets long, send `/compact` (or `/сжать`). Vera keeps recent turns in full and saves a shorter checkpoint of older material for future requests. Your original messages and files stay intact. Compaction is manual; a short session may not need it. Keep exact requirements in your new request when a detail matters.
+After a restart you can open the same session without sending another message. **Preview** reconstructs the available sources from saved history and current settings, not the exact earlier request. Inspecting the panel doesn’t call the model.
 
-![Context after a restart: estimated tokens, model window, generation reserve and breakdown.](./assets/guide/en/context.webp)
+Send `/compact` (or `/сжать`) to summarize older turns; click the resulting chat marker to read the summary. Recent turns stay in full when they fit, and the original chat and files remain intact. Manual compaction is the default. Enable **Automatic context compaction** in Model settings to see a threshold mark: it is 88% of the *usable input budget*, after reserving room for a reply, not 88% of the whole window. Eligible completed text turns can trigger compaction; opening the panel never does.
+
+![The Session context panel breaks a sample request into system instructions, tools and project rules.](./assets/guide/en/context.webp "Select a source to inspect its available text. Raw context describes the last recorded request; after a restart, Preview shows reconstructed sources.")
 
 ### Edit a message and undo the rewind {#chat-rewind}
 
@@ -259,6 +275,8 @@ Try **“@presentations Create a four-slide PPTX for a project review. Compare c
 
 ### Continue a project {#workspace-project}
 
+If your folder has an `AGENTS.md` in its root, Vera automatically includes a bounded excerpt on ordinary model requests when it fits. Open the context panel to see whether it was included; use the project control to disable or re-enable it for that folder. Edits take effect on the next request. Project rules can describe conventions, but cannot grant tools or skip confirmations.
+
 Continue in the same conversation and name the file or subfolder: **“In hello.html, add a second paragraph.”** Vera can navigate and create subfolders instead of treating a file path as a chat message. For a separate, new one-file HTML project, Vera’s creation flow chooses a free filename if `index.html` is already taken. An explicit request to edit an existing file is different and can change it.
 
 ### Understand the two terminals {#workspace-terminal}
@@ -294,6 +312,8 @@ For a one-off timer, say **“Set a timer for five minutes.”** To set up a rec
 1. Choose **Reminder** for a notification, or **Run a task** for work that needs Vera’s tools. Write an instruction that names the result you expect.
 2. Choose a frequency and local time. Click **Create task** to enable it now, or **Save paused** if you want to check it first. To change it later, select it in the list and click **Save**.
 3. For a first test, choose a time a few minutes ahead and leave Vera running, including in the tray. A local schedule cannot wake a powered-off PC. If an action was missed, Vera asks **Run now** or **Skip** instead of silently running a backlog.
+
+**Silence a ringing timer:** click **×** on the timer strip in Vera, close the main Vera window, or dismiss that timer’s Windows notification yourself. Simply letting the Windows banner fade does not silence it. With wake by name enabled, say **“Vera, stop the timer.”** This stops the current alarm locally, even without the language model; it does not cancel later timers.
 
 ![The Scheduled tasks drawer with the instruction, task type, time and Save paused controls.](./assets/guide/en/automation.webp "Use a template as a starting point or write your own instruction. Create task enables the schedule; Save paused does not.")
 
