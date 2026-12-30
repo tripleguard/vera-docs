@@ -50,7 +50,7 @@ try {
         assert.equal(await page.locator('html').getAttribute('lang'),lang);
         assert.equal(await page.locator('h1').count(),1);
         const palette = await page.evaluate(()=>[getComputedStyle(document.documentElement).backgroundColor,getComputedStyle(document.body).backgroundColor,getComputedStyle(document.querySelector('.site-header')).backgroundColor]);
-        assert.deepEqual(palette,Array(3).fill('rgb(248, 246, 247)'),'Documentation uses the approved landing background across page and navigation');
+        assert.deepEqual(palette,Array(3).fill('rgb(255, 255, 255)'),'Documentation uses the white reading background across page and navigation');
         assert.deepEqual(await page.locator('.doc-section h2').evaluateAll(nodes=>nodes.map(el=>el.id)),sections);
         assert.equal(await page.locator('.languages [aria-current=page]').getAttribute('lang'),lang);
         assert.equal(await page.locator('.guide-versions').isVisible(),true);
@@ -58,7 +58,12 @@ try {
         for (const id of ['settings-appearance','settings-about','chat-format','chat-system','chat-context','chat-rewind','workspace-search','workspace-office','workspace-excel','workspace-slides','browser-time','automation-examples']) {
           assert.equal(await page.locator('#'+id).getAttribute('data-other-anchor'),id);
         }
-        // Global navigation mirrors the landing page; search stays inside the guide.
+        if (!mobile) {
+          const article = await page.locator('.docs-content').boundingBox();
+          const outline = await page.locator('.docs-sidebar').boundingBox();
+          assert.ok(outline.x >= article.x + article.width && article.width <= 680);
+          assert.ok(await page.locator('.site-header [data-search] input').isVisible());
+        }
         const header=page.locator('.site-header');
         const landing='https://agentvera.ru'+(lang==='ru'?'/':'/en/');
         const home=lang==='ru'?'./':'./en.html', repo='https://github.com/tripleguard/Vera';
@@ -71,7 +76,7 @@ try {
         assert.equal(await header.locator('.top-nav').isVisible(),!mobile);
         assert.equal(await header.locator('.mobile-menu summary').isVisible(),mobile);
         assert.equal(await header.locator('.header-cta').isVisible(),!mobile);
-        assert.equal(await header.evaluate(el=>el.getBoundingClientRect().height),mobile?56:59);
+        assert.equal(await header.evaluate(el=>el.getBoundingClientRect().height),mobile?56:64);
         const issues=await page.evaluate(()=>{
           const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);
           const missed=[...document.querySelectorAll('a[href^="#"]')].map(a=>decodeURIComponent(a.hash.slice(1))).filter(id=>!document.getElementById(id));

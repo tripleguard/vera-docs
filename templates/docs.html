@@ -20,6 +20,7 @@
   <header class="site-header" id="site-header">
     <div class="header-container">
       <a class="brand" href="{{LANDING_URL}}" aria-label="Vera"><span class="brand-mark"><img src="./vera.svg" alt="" width="31" height="31"></span>Vera</a>
+      {{DESKTOP_SEARCH}}
       <div class="header-actions">
         <nav class="top-nav" aria-label="{{MAIN_NAV}}"><a href="{{LANDING_URL}}#features">{{FEATURES}}</a><a href="{{LANDING_URL}}#local">{{PRIVACY}}</a><a href="{{REPO_URL}}">GitHub</a></nav>
         <a class="header-docs" href="{{HOME}}" aria-label="{{DOCS_TITLE}}" aria-current="page"><span class="docs-label">{{DOCS_TITLE}}</span><span class="docs-short">{{DOCS_COMPACT}}</span></a>
@@ -35,8 +36,7 @@
   <main class="docs-layout">
     <aside class="docs-sidebar">
       <div class="sidebar-inner">
-        <div class="sidebar-heading">{{SIDEBAR_HEADING}}</div>
-        {{DESKTOP_SEARCH}}
+        <div class="sidebar-heading">{{CONTENTS}}</div>
         <nav class="sidebar-nav" aria-label="{{CONTENTS}}">{{NAVIGATION}}</nav>
         <a class="source-link" href="{{GUIDE_SOURCE}}">{{GUIDE_FILE}} <span aria-hidden="true">↗</span></a>
       </div>
@@ -48,10 +48,9 @@
         <nav aria-label="{{CONTENTS}}">{{NAVIGATION}}</nav>
       </details>
       <header class="docs-hero">
-        <div class="eyebrow"><span class="edition-dot"></span>{{EYEBROW}} <span aria-hidden="true">/</span> Windows x64</div>
         <h1>{{HEADING}}</h1>
         <p class="hero-lead">{{LEAD}}</p>
-        <nav class="quick-path" aria-label="{{QUICK_START}}">{{QUICK_LINKS}}</nav>
+        <nav class="quick-path" aria-label="{{QUICK_START}}"><ul>{{QUICK_LINKS}}</ul></nav>
         <p class="edition-note"><a href="#versions">{{EDITION_NOTE}}</a></p>
       </header>
       {{CONTENT}}

@@ -11,8 +11,8 @@
   <link rel="alternate" hreflang="en" href="https://docs.agentvera.ru/en.html">
   <link rel="alternate" hreflang="x-default" href="https://docs.agentvera.ru/">
   <link rel="icon" href="./vera.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=b8ba32ad3a">
-  <script defer src="./script.js?v=b8ba32ad3a"></script>
+  <link rel="stylesheet" href="./styles.css?v=b6b0a8ffbc">
+  <script defer src="./script.js?v=b6b0a8ffbc"></script>
 </head>
 <body>
   <a class="skip-link" href="#guide">Перейти к руководству</a>
@@ -20,6 +20,10 @@
   <header class="site-header" id="site-header">
     <div class="header-container">
       <a class="brand" href="https://agentvera.ru/" aria-label="Vera"><span class="brand-mark"><img src="./vera.svg" alt="" width="31" height="31"></span>Vera</a>
+      <div class="docs-search-wrap" data-search><label class="docs-search">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+    <span class="sr-only">Поиск по руководству</span><input type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="options-d" placeholder="Поиск по руководству" autocomplete="off" spellcheck="false" aria-expanded="false"><kbd aria-hidden="true">/</kbd>
+  </label><div class="docs-search-results" hidden><div class="search-results-header"><span class="search-results-heading"></span><button type="button" class="search-close" aria-label="Закрыть поиск">×</button></div><div class="search-results-list" id="options-d" role="listbox" aria-label="Результаты поиска"></div></div><span class="sr-only search-live" role="status" aria-live="polite"></span></div>
       <div class="header-actions">
         <nav class="top-nav" aria-label="Основная навигация"><a href="https://agentvera.ru/#features">Возможности</a><a href="https://agentvera.ru/#local">Приватность</a><a href="https://github.com/tripleguard/Vera">GitHub</a></nav>
         <a class="header-docs" href="./" aria-label="Документация" aria-current="page"><span class="docs-label">Документация</span><span class="docs-short">Док.</span></a>
@@ -35,11 +39,7 @@
   <main class="docs-layout">
     <aside class="docs-sidebar">
       <div class="sidebar-inner">
-        <div class="sidebar-heading">Руководство пользователя</div>
-        <div class="docs-search-wrap" data-search><label class="docs-search">
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
-    <span class="sr-only">Поиск по руководству</span><input type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="options-d" placeholder="Поиск по руководству" autocomplete="off" spellcheck="false" aria-expanded="false"><kbd aria-hidden="true">/</kbd>
-  </label><div class="docs-search-results" hidden><div class="search-results-header"><span class="search-results-heading"></span><button type="button" class="search-close" aria-label="Закрыть поиск">×</button></div><div class="search-results-list" id="options-d" role="listbox" aria-label="Результаты поиска"></div></div><span class="sr-only search-live" role="status" aria-live="polite"></span></div>
+        <div class="sidebar-heading">Оглавление</div>
         <nav class="sidebar-nav" aria-label="Оглавление"><div class="toc-group"><span class="toc-label">С чего начать</span><a href="#overview" title="Что такое Vera">Знакомство</a><a href="#requirements" title="Системные требования">Системные требования</a><a href="#install" title="Установка">Установка</a><a href="#first-start" title="Первый запуск">Первый запуск</a></div>
 <div class="toc-group"><span class="toc-label">Настроить Веру</span><a href="#model" title="Подключение языковой модели">Модель</a><a href="#voice" title="Настройка голоса">Голос и микрофон</a><a href="#settings" title="Настройки приложения">Настройки</a></div>
 <div class="toc-group"><span class="toc-label">Использовать</span><a href="#mini-vera" title="Мини-Вера на рабочем столе">Мини-Вера</a><a href="#chat" title="Чат, вложения и навыки">Чат</a><a href="#workspace" title="Файлы, проекты и терминал">Рабочая папка</a><a href="#browser" title="Браузер и веб-поиск">Браузер</a><a href="#memory" title="Память и история">Память</a><a href="#automation" title="Напоминания и автоматизация">Автоматизация</a></div>
@@ -60,10 +60,9 @@
 <div class="toc-group"><span class="toc-label">Справка</span><a href="#privacy" title="Приватность и локальная работа">Приватность</a><a href="#troubleshooting" title="Если что-то пошло не так">Решение проблем</a></div></nav>
       </details>
       <header class="docs-hero">
-        <div class="eyebrow"><span class="edition-dot"></span>Пользовательский гид <span aria-hidden="true">/</span> Windows x64</div>
         <h1>Руководство по Вере</h1>
         <p class="hero-lead">От первого запуска до повседневных задач: подключите модель, выберите голос и познакомьтесь с мини-Верой на рабочем столе.</p>
-        <nav class="quick-path" aria-label="Быстрые переходы"><a href="#install"><span class="step-index" aria-hidden="true">01</span> Установить Веру</a><a href="#model"><span class="step-index" aria-hidden="true">02</span> Настроить модель</a><a href="#voice"><span class="step-index" aria-hidden="true">03</span> Включить голос</a></nav>
+        <nav class="quick-path" aria-label="Быстрые переходы"><ul><li><a href="#install">Установить Веру</a></li><li><a href="#model">Настроить модель</a></li><li><a href="#voice">Включить голос</a></li></ul></nav>
         <p class="edition-note"><a href="#versions">Исходники 1.1.3 · Выпущенный установщик 1.1.2</a></p>
       </header>
       <section class="doc-section" aria-labelledby="overview" data-keywords="Знакомство"><span id="о-проекте" class="legacy-anchor" data-other-anchor="overview" aria-hidden="true"></span><span id="возможности" class="legacy-anchor" data-other-anchor="overview" aria-hidden="true"></span><span id="благодарности" class="legacy-anchor" data-other-anchor="overview" aria-hidden="true"></span><h2 id="overview" tabindex="-1" data-other-anchor="overview">Что такое Vera</h2>
