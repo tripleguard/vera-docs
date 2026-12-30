@@ -138,7 +138,7 @@ On a PC with limited memory, keep the default context size unless a task needs m
 
 ### Add speech to a source build {#voice-components}
 
-If text works but voice doesn’t, you don’t need a new chat model. **Sherpa-ONNX** transcribes the microphone; **Supertonic 3** reads replies aloud. They use separate files, none of which are included in a clean source checkout.
+If text works but voice doesn’t, you don’t need a new chat model. **Sherpa-ONNX** transcribes the microphone; **Supertonic 3** reads replies aloud. They use separate files, none of which are included in a clean source checkout. TinyASR, an experimental offline streaming recognizer for Russian and English, is available only in a separate private 1.1.3 test build. The public source still uses Sherpa-ONNX; this is not a new published release.
 
 | What you want | What to add to your source checkout |
 | --- | --- |
@@ -223,7 +223,13 @@ If you turn the widget off, Vera keeps its window for 30 seconds in case you swi
 
 ## Work in a chat {#chat}
 
-Choose **New session** in the sidebar for an unrelated task. Select a saved conversation to continue it, or use **Search** if you have several. Type a request, or paste an image or attach a document before you send it. Be specific: **“Read the attached meeting notes and list only the decisions.”** Stop the current response if you need to correct the request. Notes, checklists and the drawing canvas are available alongside the conversation.
+Choose **New session** in the sidebar for an unrelated task. Select a saved conversation to continue it, or use **Search** if you have several.
+
+Search matches a case-insensitive substring in titles and previews throughout the selected category, including conversations beyond the current page. Open the archive first to find archived sessions. The list shows up to 200 entries per page with **Previous** and **Next** controls. To search the actual messages rather than their previews, see [recalling past chats](#memory).
+
+Type a request, or paste an image or attach a document before you send it. Be specific: **“Read the attached meeting notes and list only the decisions.”** Stop the current response if you need to correct the request.
+
+Notes, checklists and the drawing canvas are available alongside the conversation. If notes fail to load and no usable backup exists, the editor offers to retry loading them. Auto-save stays disabled until loading succeeds, so an empty editor cannot overwrite the saved notes.
 
 Use **Enter** to send a message and **Shift+Enter** for a new line. For a long draft, use the expand icon at the top-right of the message field. Click it again or press **Esc** in the expanded field to collapse it without losing the text. The left conversation sidebar and right workspace panel can be opened or hidden independently from the top bar. The transitions respect Windows’ reduced-motion preference.
 
@@ -236,6 +242,16 @@ For text inside a screenshot, ask Vera to **extract the text**. Windows OCR read
 Markdown in answers supports tables, headings, lists and code blocks. Wide tables scroll sideways. Use the copy icon above a table to get its original Markdown, or the one on a code block to copy code with indentation intact. Completed blocks in supported languages (e.g. Rust, Python, TypeScript, SQL or PowerShell) receive local syntax highlighting; unfinished, unknown or very long blocks remain plain text. The chat does not execute HTML or automatically load remote Markdown images.
 
 ![Formatted chat shows a comparison of photo formats and a syntax-highlighted sample script.](./assets/guide/en/conversation.webp "Copy the table as Markdown or the Python code as plain text with indentation. This is a demonstration conversation, not an actual file operation.")
+
+### Review tool activity and command output {#chat-activity}
+
+When Vera uses tools, the answer shows a compact summary such as “Ran 2 commands · Read 1 file”. Adjacent actions are grouped, with a live status while work is in progress. A simple conversation without tools needs no such summary.
+
+- Expand the summary to see the actions in chronological order: shell commands, file reads and writes, browser actions and other operations.
+- Expand an individual action. The command, script or action description appears above its actual output. Failed commands display their exit code. Vera indicates when only part of the output is shown.
+- Copy the request or output individually using the controls inside the expanded action. With keyboard focus on a row, press Enter to expand it. Press the square Stop button beside the composer to cancel work.
+
+Interrupted and failed operations are not counted as completed. Saved history retains the tool names and outcomes, not full command text and output. Open the logs for further diagnostics. Check logs and screenshots for private text, secrets and file paths before sharing them.
 
 ### Change the volume, brightness or open an app {#chat-system}
 
@@ -272,6 +288,8 @@ Type `@` in the message box, choose a skill, and **add an instruction**. The bui
 3. For an existing document, attach or drag **that file** into chat and say what to read or change. Back up important originals before asking for edits.
 
 ![An example project file tree is open beside a chat that outlines a notes website.](./assets/guide/en/workspace.webp "Files, Terminal and Browser share the right-hand panel. This sample folder contains index.html, README.md, style.css and two subfolders.")
+
+Large directories show up to 200 entries per page, sorted using Windows ordering with folders first. Use **Previous** and **Next** to navigate. A count identifies skipped, inaccessible entries. Creating a file can open the page containing it directly.
 
 ### Find a file by name {#workspace-search}
 
@@ -311,11 +329,35 @@ The **Terminal** tab is an interactive Windows **CMD** session for commands you 
 
 You can also type **“Open the terminal”** in chat. This opens the interactive CMD tab directly or brings back the existing session; opening the tab does not need approval and does not run a model-generated command. **Show logs** lets you copy the request, actual tool activity and the final reply. When the local model returns its optional diagnostic output, it is logged separately; with thinking off there may be no such entry. Review the log for private text and paths before sharing it.
 
-## Read a page in the built-in browser {#browser}
+In the interactive CMD tab, **Clear** waits for the current terminal session to confirm success; a failure leaves the visible output intact. Input is delivered in order. If a long paste might not have arrived in full, Vera pauses input and displays a warning. Dismiss it, then check the actual command line before pressing Enter. The terminal Stop control works independently of the input queue.
 
-Open the **Browser** tab next to Files and Terminal and enter a public web address. Once a page loads, try **“Summarize the current tab in three bullets.”** For an explicit browser task, choose `@browser` before writing the request. Vera uses its own WebView2 tab, not a tab already open in Edge, Chrome or Firefox.
+## Browse the web and find sources {#browser}
 
-The current-page snapshot and a web search are different: one reads the page you opened; the other looks for sources online. Sign in yourself when a site requires it; don’t paste passwords into chat. If a guide is behind a login or a page won’t load, open a public page first to check whether the tab works.
+Open the **Browser** tab next to Files and Terminal. Vera uses its own WebView2 tabs, not a tab already open in Edge, Chrome or Firefox. To read an open document, try “Summarize the current tab in three bullets.”
+
+### Browser control and Google search {#browser-control}
+
+For a multi-step task, explicitly ask Vera to use the built-in browser or choose the `@browser` skill. For example:
+
+- **“Google the capital of Australia”** — open a normal, visible Google results page.
+- **“Search Google in the built-in browser for ‘official Rust documentation’ and compare two sources”** — search, follow links and read pages.
+- **“Scroll down on the current page, open the documentation section, then go back”** — control the visible tab. To continue, name the link or section you want.
+
+Vera reads visible text, follows verified links, returns to an address visited earlier in the current task, scrolls up or down by roughly one screen, and uses permitted GET search forms. The Windows mouse pointer stays where it is. Expandable details, links to sections, and in-page tabs built from ordinary HTML links or CSS switches are also supported. Controls that rely on arbitrary JavaScript must be operated manually: Vera does not run scripts supplied by a model or website.
+
+Each task is limited to seven actions and three read sources. An identical action without progress is not repeated. The interactive workflow has no artificial overall navigation or model-generation deadline: it waits for page events and your model may take time. Press **Stop** when you no longer want to wait. Closing or switching the awaited tab interrupts its read, and hiding the panel or window pauses browser control. Expand the [tool timeline](#chat-activity) to inspect its progress.
+
+Vera supports up to three live browser tabs. If all are occupied, close one or ask Vera to continue in an open tab. Sign-in, CAPTCHAs, other form submissions and controls requiring arbitrary site handlers remain manual. Don’t paste passwords or access codes into chat. Site protection, Google availability and network problems can stop a task; Vera does not bypass or automatically retry blocks.
+
+### Ordinary web search and browser fallback {#browser-search}
+
+For a request such as “Find news about a Rust release and include sources”, you don’t need to open a tab. Vera first uses fast HTTP search through Brave and DuckDuckGo, for up to 16 seconds. If no suitable results or readable pages are found, an active chat can send the same public query to Google once through a temporary private WebView2. The browser-results phase lasts at most five seconds, with a total network budget of 28 seconds for the ordinary search including optional fallback, not counting answer generation. A successful ordinary search returns without waiting for the fallback.
+
+The temporary page neither changes your open browser tabs nor uses their cookies. No additional model call is needed to control it. Fallback does not run without an active chat, with Vera minimized, when the browser is busy, or when all tab slots are occupied. Stop cancels the wait. Disable this optional step with `web_search.browser_fallback: false` in the configuration.
+
+Vera cites sources it has actually read; unavailable pages are not treated as verified facts. If it cannot ground a summary, it may show labelled source excerpts instead. Straightforward questions about stable information may receive a local answer, while clear public questions about current prices, changes in office or other explicitly up-to-date facts use web search. Without a network connection, Vera cannot verify current information. Ask for an answer “without the internet” to exclude network search.
+
+[More about the built-in browser](https://github.com/tripleguard/Vera/blob/main/docs/browser.md) · [Ordinary web search and its limits](https://github.com/tripleguard/Vera/blob/main/docs/rust-web-tools.md).
 
 ### Local clock or online sources? {#browser-time}
 
@@ -330,6 +372,8 @@ Ask **“Remember that my name is Alex.”** Then ask **“What is my name?”**
 ![The list of saved facts in the English Memory settings demo.](./assets/guide/en/memory-list.webp "List view for searching, pinning and removing individual saved facts.")
 
 A question, quotation or isolated place name isn’t a personal fact. Vera checks suggested facts against your own words before saving them. A saved fact is not the same thing as a chat transcript. Removing a fact is not a way to erase the message in which you originally told Vera. Manage the conversation separately in chat history. Project context is separate from personal facts.
+
+For full-text lookup in messages from other unarchived chats, try “Find the project description in my past chats.” The first lookup over a large history can take time to create its local index. Several memory reads within a single tool batch may reuse a checked snapshot; a new independent request sees changes.
 
 ## Set a timer, reminder or scheduled task {#automation}
 
@@ -355,6 +399,8 @@ With a local model and installed speech assets, chat generation, speech recognit
 
 Chat history is stored locally in SQLite; longer-lived facts and settings use separate files. The Rust **source run** normally stores its data in `%LOCALAPPDATA%\VeraDev\Vera\data`. A **packaged Rust build** uses `%LOCALAPPDATA%\Vera\data`. Paste the path into the address bar of File Explorer; these are profile folders, not the source checkout. Exit Vera completely before copying a profile, and back it up privately: it can contain messages, memory and attachments. See the [backup and migration notes](https://github.com/tripleguard/Vera/blob/main/docs/rust-distribution.md).
 
+Local indexes for session and chat search live in SQLite and can contain derived tokens from titles, previews and messages. Protect the database, its WAL and backups as you would the original conversations. Full browser page snapshots are not written to the audit log; commands, outputs, conversations and other diagnostic data may still contain private information.
+
 ## When something doesn’t work {#troubleshooting}
 
 ### Vera won’t open, or my screens look different {#troubleshooting-start}
@@ -369,6 +415,8 @@ Chat history is stored locally in SQLite; longer-lived facts and settings use se
 - For **Ollama or LM Studio**, leave the local server running and open its `/v1/models` endpoint. Connection refused usually means the server is stopped or the port is wrong. An empty list means no model is available. If you get 401 or 403, check the server’s local access policy rather than exposing it to the network.
 - For **files or skills**, wait for **Chat ready**, select a working folder, and include an instruction after `@skill`. Open the task plan and **Show logs**; check the first failed action and the target path before retrying. In Logs, select the relevant text and press **Ctrl+C**, or use **Copy all logs**. Review paths, prompts and filenames before sharing.
 - For a managed model that actually started, `llama-server.rust.log` is in the `logs` subfolder of the [profile’s data folder](#privacy). If the runtime or weights were never found, there may be no server log: look at the chat startup message instead.
+
+If a reply takes longer than expected, inspect the [tool timeline](#chat-activity) and the first failed action. For interactive browsing, use [Stop and continue](#browser-control) rather than restarting Vera. A malformed model stream or an ambiguous batch of arguments is rejected before that batch executes; earlier completed actions may remain.
 
 ### The microphone or spoken reply is silent {#troubleshooting-voice}
 

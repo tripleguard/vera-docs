@@ -55,7 +55,7 @@ try {
         assert.equal(await page.locator('.languages [aria-current=page]').getAttribute('lang'),lang);
         assert.equal(await page.locator('.guide-versions').isVisible(),true);
         assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://docs.agentvera.ru'+path);
-        for (const id of ['settings-appearance','settings-about','chat-format','chat-system','chat-context','chat-rewind','workspace-search','workspace-office','workspace-excel','workspace-slides','browser-time','automation-examples']) {
+        for (const id of ['settings-appearance','settings-about','chat-format','chat-system','chat-context','chat-rewind','workspace-search','workspace-office','workspace-excel','workspace-slides','chat-activity','browser-control','browser-search','browser-time','automation-examples']) {
           assert.equal(await page.locator('#'+id).getAttribute('data-other-anchor'),id);
         }
         if (!mobile) {
@@ -96,8 +96,8 @@ try {
           [['installation','install'],['model','model'],['microphone','voice'],['Ollama','model'],['errors','troubleshooting'],['instalation','install'],['microhpone','voice']];
         // The new guides must remain discoverable in both locales, including a mistyped keyword.
         queries.push(...(lang==='ru'
-          ? [['шрифты','settings-appearance'], ['версия','settings-about'], ['копирование кода','chat-format'], ['яркость','chat-system'], ['/сжать','chat-context'], ['откат','chat-rewind'], ['книгу Excel','workspace-excel'], ['презентацию','workspace-slides'], ['сводки новостей','automation-examples']]
-          : [['fonts','settings-appearance'], ['version','settings-about'], ['copying code','chat-format'], ['brightness','chat-system'], ['/compact','chat-context'], ['rewind','chat-rewind'], ['workbok','workspace-excel'], ['presentation','workspace-slides'], ['news briefings','automation-examples']]));
+          ? [['шрифты','settings-appearance'], ['версия','settings-about'], ['копирование кода','chat-format'], ['яркость','chat-system'], ['/сжать','chat-context'], ['откат','chat-rewind'], ['книгу Excel','workspace-excel'], ['презентацию','workspace-slides'], ['сводки новостей','automation-examples'], ['хронология действий','chat-activity'], ['поиск в Google','browser-control'], ['резервный браузер','browser-search']]
+          : [['fonts','settings-appearance'], ['version','settings-about'], ['copying code','chat-format'], ['brightness','chat-system'], ['/compact','chat-context'], ['rewind','chat-rewind'], ['workbok','workspace-excel'], ['presentation','workspace-slides'], ['news briefings','automation-examples'], ['tool activity','chat-activity'], ['Google search','browser-control'], ['browser fallback','browser-search']]));
         for(const [q,anchor] of queries){
           await input.fill(q);
           const links=page.locator('[role=listbox]:visible [role=option]');
