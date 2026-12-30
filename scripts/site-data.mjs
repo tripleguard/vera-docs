@@ -11,7 +11,8 @@ export const labels = {
   ru: {
     description: 'Пользовательская документация Vera для Windows: установка, первый запуск, настройка локальной модели и голоса, мини-Вера и решение проблем.',
     page_title: 'Руководство пользователя · Vera', skip: 'Перейти к руководству', docs_short: 'Документация',
-    main_nav: 'Навигация по сайту', features: 'Возможности', privacy: 'Приватность', language: 'Язык документации',
+    docs_title: 'Документация', docs_compact: 'Док.', install_cta: 'Установка', site_menu: 'Меню сайта', mobile_nav: 'Мобильная навигация',
+    main_nav: 'Основная навигация', features: 'Возможности', privacy: 'Приватность', language: 'Язык документации',
     sidebar_heading: 'Руководство пользователя', contents: 'Оглавление', guide_file: 'Исходник руководства',
     eyebrow: 'Пользовательский гид', heading: 'Руководство по Вере',
     lead: 'От первого запуска до повседневных задач: подключите модель, выберите голос и познакомьтесь с мини-Верой на рабочем столе.',
@@ -27,7 +28,8 @@ export const labels = {
   en: {
     description: 'Vera’s Windows user guide: install the app, connect a local model, set up voice, meet mini-Vera, and troubleshoot common problems.',
     page_title: 'User guide · Vera', skip: 'Skip to the guide', docs_short: 'Docs',
-    main_nav: 'Site navigation', features: 'Features', privacy: 'Privacy', language: 'Documentation language',
+    docs_title: 'Documentation', docs_compact: 'Docs', install_cta: 'Installation', site_menu: 'Site menu', mobile_nav: 'Mobile navigation',
+    main_nav: 'Main navigation', features: 'Features', privacy: 'Privacy', language: 'Documentation language',
     sidebar_heading: 'User guide', contents: 'On this page', guide_file: 'Guide source',
     eyebrow: 'User guide', heading: 'The Vera handbook',
     lead: 'From your first launch to everyday tasks: connect a model, choose a voice, and get to know mini-Vera on your desktop.',

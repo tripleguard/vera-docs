@@ -134,7 +134,6 @@
     }
     if (e.key==='Escape') { if (mobileMenu.open) {mobileMenu.open=false; $('summary',mobileMenu).focus();} if(toc.open) toc.open=false; }
   });
-  $('.menu-search').addEventListener('click',()=>{ mobileMenu.open=false; const input=$('.mobile-doc-tools input'); input.scrollIntoView({block:'center',behavior:'instant'}); input.focus({preventScroll:true}); });
   $$('a',mobileMenu).forEach(a=>a.addEventListener('click',()=>{ mobileMenu.open=false; }));
   $$('a',toc).forEach(a=>a.addEventListener('click',()=>{ toc.open=false; }));
   document.addEventListener('click',e=>{ if(!mobileMenu.contains(e.target)) mobileMenu.open=false; });
@@ -164,7 +163,7 @@
     switcher.href=otherHome + (dest ? '#'+encodeURIComponent(dest) : '');
   }
   function schedule(){ if(!queued){ queued=true; requestAnimationFrame(refresh); } }
-  addEventListener('scroll',schedule,{passive:true}); addEventListener('resize',schedule); addEventListener('hashchange',schedule); addEventListener('load',schedule);
+  addEventListener('scroll',schedule,{passive:true}); addEventListener('resize',()=>{if(innerWidth>940)mobileMenu.open=false;schedule();}); addEventListener('hashchange',schedule); addEventListener('load',schedule);
   refresh();
   document.documentElement.classList.add('enhanced');
 })();

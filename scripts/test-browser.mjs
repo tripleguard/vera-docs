@@ -58,6 +58,20 @@ try {
         for (const id of ['settings-appearance','settings-about','chat-format','chat-system','chat-context','chat-rewind','workspace-search','workspace-office','workspace-excel','workspace-slides','browser-time','automation-examples']) {
           assert.equal(await page.locator('#'+id).getAttribute('data-other-anchor'),id);
         }
+        // Global navigation mirrors the landing page; search stays inside the guide.
+        const header=page.locator('.site-header');
+        const landing='https://agentvera.ru'+(lang==='ru'?'/':'/en/');
+        const home=lang==='ru'?'./':'./en.html', repo='https://github.com/tripleguard/Vera';
+        assert.equal(await header.locator('.brand').getAttribute('href'),landing);
+        assert.equal(await header.locator('.header-docs[aria-current=page]').getAttribute('href'),home);
+        assert.equal(await header.locator('.header-cta').getAttribute('href'),landing+'#start');
+        const targets=selector=>header.locator(selector).evaluateAll(links=>links.map(a=>a.getAttribute('href')));
+        assert.deepEqual(await targets('.top-nav a'),[landing+'#features',landing+'#local',repo]);
+        assert.deepEqual(await targets('.mobile-nav a'),[landing+'#features',landing+'#local',landing+'#start',repo,home]);
+        assert.equal(await header.locator('.top-nav').isVisible(),!mobile);
+        assert.equal(await header.locator('.mobile-menu summary').isVisible(),mobile);
+        assert.equal(await header.locator('.header-cta').isVisible(),!mobile);
+        assert.equal(await header.evaluate(el=>el.getBoundingClientRect().height),mobile?56:59);
         const issues=await page.evaluate(()=>{
           const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);
           const missed=[...document.querySelectorAll('a[href^="#"]')].map(a=>decodeURIComponent(a.hash.slice(1))).filter(id=>!document.getElementById(id));
@@ -119,7 +133,13 @@ try {
         await page.waitForFunction(()=>document.querySelector('[data-language-switch]').hash==='#voice');
         await sw.click();await page.waitForURL(u=>u.pathname===(lang==='ru'?'/en.html':'/') && u.hash==='#voice');
         assert.equal(await page.locator('html').getAttribute('lang'),lang==='ru'?'en':'ru');
-        if(mobile){ await page.locator('.mobile-menu summary').click();await page.locator('.menu-search').click();assert.ok(await page.locator('.mobile-doc-tools input').evaluate(n=>document.activeElement===n)); }
+        if(mobile){
+          await page.locator('.mobile-menu summary').click();
+          await page.locator('.mobile-nav [aria-current=page]').click();
+          await page.waitForURL(u=>!u.hash);
+          const guideSearch=page.locator('.mobile-doc-tools input');
+          await guideSearch.click();assert.ok(await guideSearch.evaluate(n=>document.activeElement===n));
+        }
         cases.push(`${lang} ${width}px: ${queries.length} search queries, ${imgInfo.length} decoded images, copy, navigation, language`);
         await page.close();
       }

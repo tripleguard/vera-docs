@@ -19,16 +19,15 @@
   <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
   <header class="site-header" id="site-header">
     <div class="header-container">
-      <div class="brand-lockup">
-        <a class="brand" href="{{LANDING_URL}}" aria-label="Vera"><span class="brand-mark"><img src="./vera.svg" alt="" width="32" height="32"></span>Vera</a>
-        <span class="brand-divider" aria-hidden="true">/</span><a class="docs-home" href="{{HOME}}">{{DOCS_SHORT}}</a>
-      </div>
+      <a class="brand" href="{{LANDING_URL}}" aria-label="Vera"><span class="brand-mark"><img src="./vera.svg" alt="" width="31" height="31"></span>Vera</a>
       <div class="header-actions">
-        <nav class="top-nav" aria-label="{{MAIN_NAV}}">{{MAIN_LINKS}}</nav>
+        <nav class="top-nav" aria-label="{{MAIN_NAV}}"><a href="{{LANDING_URL}}#features">{{FEATURES}}</a><a href="{{LANDING_URL}}#local">{{PRIVACY}}</a><a href="{{REPO_URL}}">GitHub</a></nav>
+        <a class="header-docs" href="{{HOME}}" aria-label="{{DOCS_TITLE}}" aria-current="page"><span class="docs-label">{{DOCS_TITLE}}</span><span class="docs-short">{{DOCS_COMPACT}}</span></a>
         <nav class="languages" aria-label="{{LANGUAGE}}">{{LANG_LINKS}}</nav>
+        <a class="header-cta" href="{{LANDING_URL}}#start">{{INSTALL_CTA}}</a>
         <details class="mobile-menu">
-          <summary aria-label="{{MAIN_NAV}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
-          <nav class="mobile-nav" aria-label="{{MAIN_NAV}}"><button type="button" class="menu-search">{{SEARCH}}</button>{{MAIN_LINKS}}</nav>
+          <summary aria-label="{{SITE_MENU}}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M4 6h16M4 18h16"/></svg></summary>
+          <nav class="mobile-nav" aria-label="{{MOBILE_NAV}}"><a href="{{LANDING_URL}}#features">{{FEATURES}}</a><a href="{{LANDING_URL}}#local">{{PRIVACY}}</a><a href="{{LANDING_URL}}#start">{{INSTALL_CTA}}</a><a href="{{REPO_URL}}">GitHub</a><a href="{{HOME}}" aria-current="page">{{DOCS_TITLE}}</a></nav>
         </details>
       </div>
     </div>
