@@ -217,7 +217,13 @@ If you turn the widget off, Vera keeps its window for 30 seconds in case you swi
 
 **Search:** the magnifying glass appears while Vera looks up a web source, reads a web page, or searches a permitted folder for a file by name. A fast file lookup may finish before the brief gesture does; the animation doesn’t delay your result. Browsing folders or searching saved memories doesn’t trigger it.
 
-**Seat her on the taskbar:** in **Settings → General → Mini-Vera**, enable **Sit on the taskbar**. She starts at the left of the primary display’s bottom taskbar. Drag her by the head or upper body along the bar or onto a second monitor’s bottom taskbar; the position is remembered. Clicks through her legs still reach the taskbar. She breathes and blinks quietly between occasional waves and leg swings. Reduced motion keeps her still. Turn the option off to return to the floating widget.
+### Seated Mini Vera: the taskbar and music {#mini-seated}
+
+Open **Settings → General → Mini-Vera** and turn on **Sit on the taskbar**. Vera starts at the left of the primary bottom taskbar. Click her head or body to show or hide chat. To move her, drag her head or upper body along the bar or onto another monitor’s bottom taskbar. Dragging doesn’t toggle chat; clicks through her legs reach Windows. She remembers the seat. Turn the option off to restore her old floating position.
+
+Play music in desktop Spotify, Yandex Music or another supported player. Vera puts on headphones, moves her hands and has little notes floating beside her. Pause playback and she takes off the headphones without standing up or changing size. In her ordinary seated pose, she blinks and occasionally waves or swings her legs. Windows reduced motion disables the music animation.
+
+Vera hides when the foreground fullscreen app covers the monitor she sits on or the taskbar auto-hides. A maximized window that leaves the taskbar visible, a background fullscreen window, or a fullscreen app on another monitor should not hide her.
 
 ![Mini Vera sitting on the upper edge of the Windows taskbar.](./assets/guide/en/seated.webp)
 
@@ -275,9 +281,27 @@ Click **Edit** beside a message you sent. Its original text and any available at
 
 Vera also rewinds text edits recorded by its own file writer in the same workspace. If you changed a tracked file manually or a required snapshot is missing, Vera stops rather than overwriting your work. This is **not** a system-wide undo: terminal commands, running apps, scheduled tasks, separately saved memories and binary files such as workbooks are not reversed. [What can be undone](https://github.com/tripleguard/Vera/blob/main/docs/session-rewind.md).
 
-### Use a skill for one request {#chat-skills}
+### Choose a skill for a request, a chat or all chats {#chat-skills}
 
-Type `@` in the message box, choose a skill, and **add an instruction**. The built-in skills are `@documents`, `@presentations` and `@browser`. For example, choose a [workspace folder](#workspace-files), then send **“@documents Create a one-page meeting agenda in that folder.”** Selecting a skill only prepares the message; it doesn’t run a task by itself. A skill applies to this request, not to the entire conversation.
+A skill gives the model instructions, not new tools. Type `@`, select a name and add a task: for example, `@documents Write a one-page meeting agenda`. Three settings determine which **one** skill goes into a request:
+
+- **One request:** an explicit `@name` overrides the chat setting for this turn without changing it.
+- **This chat:** open **Skills**, choose the skill and select **Apply to chat**. If the skill supports modes, enter one in the **Mode** field before applying it. Use `/name off` to opt out in this chat without uninstalling the skill. To inherit the global choice again, select **Use all-chat setting** in the skills panel.
+- **All chats:** switch the scope to **All chats** and select **Apply to all chats** or say “Enable short-notes for all chats,” replacing short-notes with an installed skill name. This default applies to existing and new conversations and survives restarts; it does not override a chat’s own selection. “Disable short-notes for all chats” clears only the global default.
+
+**Check what the model received:** send a normal request, then open the [context ring](#chat-context) → **Raw context** and inspect the skill instructions. The last request’s snapshot includes the `@name`, scope (`task`, `session` or `global`), mode and instructions. Inactive skills use no request tokens. After a restart, the preview is not an exact copy of the previous request.
+
+### Install a skill from GitHub {#skills-install}
+
+In chat, type **“Install this skill”** and paste a public GitHub repository link or a link to the folder containing its `SKILL.md`. Alternatively, open **Skills → Add skill**. You can also select your own local file, choose a local folder (only its root `SKILL.md` is read), or write the instructions yourself. You can also attach `SKILL.md` to an installation request.
+
+1. If there are multiple skills, pick a folder. Review the instructions, source, pinned commit and file list. Vera does not execute setup scripts or commands from a README.
+2. Select **Install** to add the skill to the `@` menu. Cancel leaves the catalog unchanged. Installing a skill does not activate it.
+3. To update, open the skill, choose **Update**, compare the revisions and confirm. From the same view you can restore the previous saved version, disable the skill or remove it. Select the skill again after a version change.
+
+Fetching from GitHub needs internet access, but no API key, Git or npm. Installed instructions work with your local model without contacting GitHub. Files in `references/` (Markdown, TXT, JSON, CSV) are read on demand. For images in `assets/` (PNG, JPEG, WebP), a text-only model gets file information, not the image itself. License notices are supported; private repositories, archives, hooks and executable scripts are not.
+
+Limits: 32 files and 1 MiB per package, 64 KiB for `SKILL.md`, 256 KiB for an individual resource. If the full instructions won’t fit the model’s context, Vera stops before generating an answer. Increase the context window or select a shorter skill. [SKILL.md format and tool permissions](https://github.com/tripleguard/Vera/blob/main/docs/skills.md#english).
 
 ## Work with project files and the terminal {#workspace}
 
