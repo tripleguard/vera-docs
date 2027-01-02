@@ -96,8 +96,8 @@ try {
           [['installation','install'],['model','model'],['microphone','voice'],['Ollama','model'],['errors','troubleshooting'],['instalation','install'],['microhpone','voice']];
         // The new guides must remain discoverable in both locales, including a mistyped keyword.
         queries.push(...(lang==='ru'
-          ? [['шрифты','settings-appearance'], ['версия','settings-about'], ['копирование кода','chat-format'], ['яркость','chat-system'], ['/сжать','chat-context'], ['откат','chat-rewind'], ['книгу Excel','workspace-excel'], ['презентацию','workspace-slides'], ['сводки новостей','automation-examples'], ['хронология действий','chat-activity'], ['поиск в Google','browser-control'], ['резервный браузер','browser-search'], ['установить навык с GitHub','skills-install'], ['всех чатов','chat-skills'], ['сидячая мини-Вера','mini-seated'], ['наушники','mini-seated']]
-          : [['fonts','settings-appearance'], ['version','settings-about'], ['copying code','chat-format'], ['brightness','chat-system'], ['/compact','chat-context'], ['rewind','chat-rewind'], ['workbok','workspace-excel'], ['presentation','workspace-slides'], ['news briefings','automation-examples'], ['tool activity','chat-activity'], ['Google search','browser-control'], ['browser fallback','browser-search'], ['install a skill from GitHub','skills-install'], ['all chats','chat-skills'], ['seated mini vera','mini-seated'], ['headphones','mini-seated']]));
+          ? [['шрифты','settings-appearance'], ['версия','settings-about'], ['копирование кода','chat-format'], ['яркость','chat-system'], ['/сжать','chat-context'], ['/план','chat-resume'], ['/продолжить','chat-resume'], ['устаревшей','browser-control'], ['откат','chat-rewind'], ['книгу Excel','workspace-excel'], ['презентацию','workspace-slides'], ['сводки новостей','automation-examples'], ['хронология действий','chat-activity'], ['поиск в Google','browser-control'], ['резервный браузер','browser-search'], ['установить навык с GitHub','skills-install'], ['всех чатов','chat-skills'], ['сидячая мини-Вера','mini-seated'], ['наушники','mini-seated']]
+          : [['fonts','settings-appearance'], ['version','settings-about'], ['copying code','chat-format'], ['brightness','chat-system'], ['/compact','chat-context'], ['/plan','chat-resume'], ['/resume','chat-resume'], ['stale reference','browser-control'], ['rewind','chat-rewind'], ['workbok','workspace-excel'], ['presentation','workspace-slides'], ['news briefings','automation-examples'], ['tool activity','chat-activity'], ['Google search','browser-control'], ['browser fallback','browser-search'], ['install a skill from GitHub','skills-install'], ['all chats','chat-skills'], ['seated mini vera','mini-seated'], ['headphones','mini-seated']]));
         for(const [q,anchor] of queries){
           await input.fill(q);
           const links=page.locator('[role=listbox]:visible [role=option]');
@@ -138,6 +138,13 @@ try {
         await page.waitForFunction(()=>document.querySelector('[data-language-switch]').hash==='#voice');
         await sw.click();await page.waitForURL(u=>u.pathname===(lang==='ru'?'/en.html':'/') && u.hash==='#voice');
         assert.equal(await page.locator('html').getAttribute('lang'),lang==='ru'?'en':'ru');
+        // Deep links should keep the newly documented stage when switching languages.
+        await page.goto(app.origin+path+'#chat-resume');
+        await page.waitForFunction(()=>document.querySelector('[data-language-switch]').hash==='#chat-resume');
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+        if(screenshots) await page.screenshot({path:join(root,'output/playwright',lang+'-'+width+'-resume.png')});
+        await sw.click();await page.waitForURL(u=>u.pathname===(lang==='ru'?'/en.html':'/') && u.hash==='#chat-resume');
+        assert.ok(await page.locator('#chat-resume').isVisible());
         if(mobile){
           await page.locator('.mobile-menu summary').click();
           await page.locator('.mobile-nav [aria-current=page]').click();
@@ -159,6 +166,9 @@ try {
     await p.locator('.mobile-toc summary').click();await p.locator('.mobile-toc a[href="#install"]').click();
     assert.equal(new URL(p.url()).hash,'#install');
     assert.ok((await p.locator('#install').innerText()).length>4);
+    await p.goto(app.origin+path+'#chat-resume');
+    assert.ok((await p.locator('#chat-resume').innerText()).length>4);
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   }
   await p.goto(app.origin+'/readme.html#'+encodeURIComponent('установка-и-запуск'));
   await p.waitForFunction(()=>{const top=document.getElementById('установка-и-запуск').getBoundingClientRect().top; return top>=0 && top<170;});

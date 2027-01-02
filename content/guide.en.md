@@ -251,13 +251,15 @@ Markdown in answers supports tables, headings, lists and code blocks. Wide table
 
 ### Review tool activity and command output {#chat-activity}
 
-When Vera uses tools, the answer shows a compact summary such as “Ran 2 commands · Read 1 file”. Adjacent actions are grouped, with a live status while work is in progress. A simple conversation without tools needs no such summary.
+Vera’s text and tool calls appear in order. Consecutive actions share a compact summary such as “Ran 2 commands · Read 1 file”. If Vera writes that it found a file and then continues working, the next summary appears **below that update**, not at the start of the reply. A live status shows ongoing work. Conversations without tools need no summary.
 
 - Expand the summary to see the actions in chronological order: shell commands, file reads and writes, browser actions and other operations.
 - Expand an individual action. The command, script or action description appears above its actual output. Failed commands display their exit code. Vera indicates when only part of the output is shown.
 - Copy the request or output individually using the controls inside the expanded action. With keyboard focus on a row, press Enter to expand it. Press the square Stop button beside the composer to cancel work.
 
-Interrupted and failed operations are not counted as completed. Saved history retains the tool names and outcomes, not full command text and output. Open the logs for further diagnostics. Check logs and screenshots for private text, secrets and file paths before sharing them.
+Interrupted and failed operations are not counted as completed. When you reopen a newly completed conversation, summaries retain their positions: history stores tool names, outcomes and positions within the reply, not full command text or output. Older replies without positions show one summary before the answer. Open the logs while the app is running for further diagnostics. Check logs and screenshots for private text, secrets and file paths before sharing them.
+
+**If a tool fails.** Vera may choose another safe read or correct invalid arguments before execution, within the task budget. A path error, denied access or failed write never grants new permissions. If a command failed and might have changed data, Vera does not rerun it automatically: inspect the original result and check the file or folder.
 
 ### Change the volume, brightness or open an app {#chat-system}
 
@@ -271,9 +273,21 @@ Click the small **ring** beside the message box. The **Session context** panel s
 
 After a restart you can open the same session without sending another message. **Preview** reconstructs the available sources from saved history and current settings, not the exact earlier request. Inspecting the panel doesn’t call the model.
 
-Send `/compact` (or `/сжать`) to summarize older turns; click the resulting chat marker to read the summary. Recent turns stay in full when they fit, and the original chat and files remain intact. Manual compaction is the default. Enable **Automatic context compaction** in Model settings to see a threshold mark: it is 88% of the *usable input budget*, after reserving room for a reply, not 88% of the whole window. Eligible completed text turns can trigger compaction; opening the panel never does.
+Send `/compact` (or `/сжать`) to summarize older turns; click the resulting chat marker to read the summary. The checkpoint also preserves recorded, confirmed actions and recognized user restrictions, including exact filenames and corrections. That helps retain the task’s constraints, but does not guarantee understanding of arbitrary instructions. Recent complete turns stay in full when they fit, and the original chat and files remain intact. Failed or cancelled compaction does not replace the previously saved checkpoint. Manual compaction is the default. Enable **Automatic context compaction** in Model settings to see a threshold mark: it is 88% of the *usable input budget*, after reserving room for a reply, not 88% of the whole window. Eligible completed text turns can trigger compaction; opening the panel never does.
 
 ![The Session context panel breaks a sample request into system instructions, tools and project rules.](./assets/guide/en/context.webp "Select a source to inspect its available text. Raw context describes the last recorded request; after a restart, Preview shows reconstructed sources.")
+
+### Resume a long task after stopping {#chat-resume}
+
+1. Press **Stop** to interrupt work. Cancelling does not delete files already written or mean that every action completed.
+2. Open the same conversation and send `/plan`. Vera shows the saved stages, confirmed actions and remaining work. These are records of past results, not guarantees about the files’ present contents.
+3. For an unfinished read-only plan, send `/continue` or `/resume`: Vera checks the data needed for the answer again. This works in the same chat, workspace and context scope, if no newer substantive request or active skill has intervened.
+
+**If exactly one file remains.** For example, your original task explicitly named two new files, the first creation is confirmed, and the second file does not exist yet. Ask “Create the remaining project file according to our plan. The first file is already done.” Vera checks the original request and scope, verifies the first file still exists and the other is absent. Only creation of the specified missing file is allowed, without overwriting. Your current model still generates the new content. The completed file is checked for existence, not compared with its earlier contents; review both files before relying on them.
+
+Terminal commands, edits to existing files and other actions with side effects are not replayed by a bare continuation command. If the file state has changed, several outputs remain, the context scope has changed or the saved plan cannot be resumed, specify the remaining actions and restrictions. `/forget-plan` removes the saved plan, not the files.
+
+[How session context and unfinished tasks are stored](https://github.com/tripleguard/Vera/blob/main/docs/session-context.md).
 
 ### Edit a message and undo the rewind {#chat-rewind}
 
@@ -369,6 +383,8 @@ For a multi-step task, explicitly ask Vera to use the built-in browser or choose
 
 Vera reads visible text, follows verified links, returns to an address visited earlier in the current task, scrolls up or down by roughly one screen, and uses permitted GET search forms. The Windows mouse pointer stays where it is. Expandable details, links to sections, and in-page tabs built from ordinary HTML links or CSS switches are also supported. Controls that rely on arbitrary JavaScript must be operated manually: Vera does not run scripts supplied by a model or website.
 
+Vera reads a compact snapshot of visible text and available controls rather than the whole page or repeated copies of past snapshots. Unchanged elements can retain their references between consecutive snapshots of one document. A changed or disappearing reference becomes stale: Vera can refresh the same confirmed page once, but will not automatically click a replacement element. If two links share a label, name the section containing the one you want. A fact absent from a limited snapshot may still be on the page; scroll or specify the section.
+
 Each task is limited to seven actions and three read sources. An identical action without progress is not repeated. The interactive workflow has no artificial overall navigation or model-generation deadline: it waits for page events and your model may take time. Press **Stop** when you no longer want to wait. Closing or switching the awaited tab interrupts its read, and hiding the panel or window pauses browser control. Expand the [tool timeline](#chat-activity) to inspect its progress.
 
 Vera supports up to three live browser tabs. If all are occupied, close one or ask Vera to continue in an open tab. Sign-in, CAPTCHAs, other form submissions and controls requiring arbitrary site handlers remain manual. Don’t paste passwords or access codes into chat. Site protection, Google availability and network problems can stop a task; Vera does not bypass or automatically retry blocks.
@@ -440,7 +456,7 @@ Local indexes for session and chat search live in SQLite and can contain derived
 - For **files or skills**, wait for **Chat ready**, select a working folder, and include an instruction after `@skill`. Open the task plan and **Show logs**; check the first failed action and the target path before retrying. In Logs, select the relevant text and press **Ctrl+C**, or use **Copy all logs**. Review paths, prompts and filenames before sharing.
 - For a managed model that actually started, `llama-server.rust.log` is in the `logs` subfolder of the [profile’s data folder](#privacy). If the runtime or weights were never found, there may be no server log: look at the chat startup message instead.
 
-If a reply takes longer than expected, inspect the [tool timeline](#chat-activity) and the first failed action. For interactive browsing, use [Stop and continue](#browser-control) rather than restarting Vera. A malformed model stream or an ambiguous batch of arguments is rejected before that batch executes; earlier completed actions may remain.
+If a reply takes longer than expected, inspect the [tool timeline](#chat-activity) and the first failed action. If work was interrupted, check [the saved plan and continuation rules](#chat-resume) before issuing another command. For interactive browsing, use [Stop and continue](#browser-control) rather than restarting Vera. A malformed model stream or an ambiguous batch of arguments is rejected before that batch executes; earlier completed actions may remain.
 
 ### The microphone or spoken reply is silent {#troubleshooting-voice}
 
