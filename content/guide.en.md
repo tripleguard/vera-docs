@@ -134,6 +134,16 @@ On a repeat launch of a managed GGUF, Vera can reuse a previously successful par
 
 On a PC with limited memory, keep the default context size unless a task needs more. With managed llama.cpp, the extra prompt cache is capped at **384 MiB** for windows up to 8,192 tokens and **512 MiB** for larger windows. That is a ceiling for one cache, not the total RAM the model needs.
 
+### Automatic context sizing and model reasoning {#model-adaptive}
+
+In **Settings → Model → Context selection → Auto**, Vera estimates the weight and KV-cache requirements using GGUF metadata and available memory. Text windows are considered up to 256K tokens, no more than known trained context; vision is capped at 32K and Economy at 8K. RAM and VRAM are not added; the full weight file counts for MoE, not only active experts. After loading, the observed server slot limits the usable window. One recognized startup allocation failure may trigger a retry with half the automatic window. Existing manual selections remain unchanged, and changing the selection requires restarting the model. These are estimates and upper bounds, not a guarantee of loading, speed or quality on every device.
+
+The composer’s **Model default** option leaves reasoning settings to the server. The previous “Auto” (no thinking) and explicit thinking levels remain available; the output is still bounded by the context. Request packing prioritizes mandatory evidence and recent complete turns. With enough free context, the automatic reply ceiling can reach 16K tokens for ordinary answers. It is an upper bound, not a target length; an explicit limit takes priority.
+
+Interactive work begins with an action allowance based on usable context (8, 12, 20 or 32 actions). A newly verified read or a newly confirmed plan stage can earn additional actions, subject to the 128-action safety boundary. Repeated operations, identical evidence and failures do not earn more actions. There is no overall 30-minute interactive deadline; **Stop**, cycle protection and three consecutive errors remain, while background tasks retain their time limit. Exhausting the allowance does not mark unfinished work complete.
+
+[Adaptive context](https://github.com/tripleguard/Vera/blob/main/docs/adaptive-context.md) · [Local model profiles](https://github.com/tripleguard/Vera/blob/main/docs/local-model-profiles.md).
+
 ## Set up voice and the microphone {#voice}
 
 ### Add speech to a source build {#voice-components}
@@ -249,6 +259,20 @@ Markdown in answers supports tables, headings, lists and code blocks. Wide table
 
 ![Formatted chat shows a comparison of photo formats and a syntax-highlighted sample script.](./assets/guide/en/conversation.webp "Copy the table as Markdown or the Python code as plain text with indentation. This is a demonstration conversation, not an actual file operation.")
 
+### Screenshot: observe a window or display {#chat-screen}
+
+Ask Vera to explain an error message or help identify an option in an open application.
+
+1. In the composer, choose **+ → Observe window or display**, then enter your question. Alternatively, send “Look at the selected window and explain the error” or `/screen explain this error`. **Remove window observation** removes the editable prefix from the draft.
+2. If the model needs a screenshot, it calls `screen_observe`. Choose one window or one display yourself in the Windows picker. No capture precedes that choice; the model cannot choose the surface for you.
+3. Vera receives a fresh screenshot, displays the action status and answers using the image. The model may request up to four frames of that same surface during the request; a repeated frame stops further capture. A new request requires a new selection.
+
+This needs a compatible vision GGUF with its active projector (`mmproj`) on Vera’s managed local llama.cpp runtime and enough context. Text-only models and external servers, including local Ollama and LM Studio, cannot use this feature. OCR for manually attached images does not extend to live screen capture. This first version is a separate read-only request: no attachments, skills, mouse clicks, typing, shell or browser control.
+
+Capture is on demand, not background monitoring. If you deny access, press **Stop**, close the window or no frame arrives, Vera does not capture another surface. The Windows capture border stays enabled. Frames are passed to the local model in memory (JPEG up to 2 MiB, at most 1536 pixels along the longest edge); raw pixels are not stored as attachments, in history or logs. The answer text may remain in chat. Small text and protected windows may be unavailable; correct interpretation of every interface is not guaranteed.
+
+[More about the tool and its limits](https://github.com/tripleguard/Vera/blob/main/docs/rust-tools.md#просмотр-экрана--screen-observation).
+
 ### Review tool activity and command output {#chat-activity}
 
 Vera’s text and tool calls appear in order. Consecutive actions share a compact summary such as “Ran 2 commands · Read 1 file”. If Vera writes that it found a file and then continues working, the next summary appears **below that update**, not at the start of the reply. A live status shows ongoing work. Conversations without tools need no summary.
@@ -260,6 +284,12 @@ Vera’s text and tool calls appear in order. Consecutive actions share a compac
 Interrupted and failed operations are not counted as completed. When you reopen a newly completed conversation, summaries retain their positions: history stores tool names, outcomes and positions within the reply, not full command text or output. Older replies without positions show one summary before the answer. Open the logs while the app is running for further diagnostics. Check logs and screenshots for private text, secrets and file paths before sharing them.
 
 **If a tool fails.** Vera may choose another safe read or correct invalid arguments before execution, within the task budget. A path error, denied access or failed write never grants new permissions. If a command failed and might have changed data, Vera does not rerun it automatically: inspect the original result and check the file or folder.
+
+### How Vera verifies task completion {#chat-completion}
+
+Not every successful call means the whole task is done. For explicit creation of named files or an exact transfer of text into a new file, Vera checks the result on disk and stops after the last confirmed write instead of running obsolete calls from the same batch. If a file changes or disappears before the final check, Vera leaves the task incomplete and does not restore its previous bytes without fresh authorization.
+
+If you also asked for an explanation, calculation, app launch or page check, a list of completed files does not replace that step. A command exit code, an accepted window-open request and verified file bytes are distinct outcomes. A text replacement that changes nothing does not add a rewind entry. Inspect the [tool timeline](#chat-activity); actions with side effects are not blindly repeated after denied access or an uncertain result.
 
 ### Change the volume, brightness or open an app {#chat-system}
 
@@ -385,7 +415,7 @@ Vera reads visible text, follows verified links, returns to an address visited e
 
 Vera reads a compact snapshot of visible text and available controls rather than the whole page or repeated copies of past snapshots. Unchanged elements can retain their references between consecutive snapshots of one document. A changed or disappearing reference becomes stale: Vera can refresh the same confirmed page once, but will not automatically click a replacement element. If two links share a label, name the section containing the one you want. A fact absent from a limited snapshot may still be on the page; scroll or specify the section.
 
-Each task is limited to seven actions and three read sources. An identical action without progress is not repeated. The interactive workflow has no artificial overall navigation or model-generation deadline: it waits for page events and your model may take time. Press **Stop** when you no longer want to wait. Closing or switching the awaited tab interrupts its read, and hiding the panel or window pauses browser control. Expand the [tool timeline](#chat-activity) to inspect its progress.
+The initial allowance is seven actions. Newly verified facts earn additional actions; repeated evidence and refreshed identifiers alone do not. Retained excerpts and source counts depend on the usable context window, bounded by 128 actions and 24 retained sources. An identical action without progress is not repeated. The interactive workflow has no artificial overall navigation or model-generation deadline: it waits for page events and your model may take time. Press **Stop** when you no longer want to wait. Closing or switching the awaited tab interrupts its read, and hiding the panel or window pauses browser control. Expand the [tool timeline](#chat-activity) to inspect its progress.
 
 Vera supports up to three live browser tabs. If all are occupied, close one or ask Vera to continue in an open tab. Sign-in, CAPTCHAs, other form submissions and controls requiring arbitrary site handlers remain manual. Don’t paste passwords or access codes into chat. Site protection, Google availability and network problems can stop a task; Vera does not bypass or automatically retry blocks.
 
@@ -441,6 +471,8 @@ Chat history is stored locally in SQLite; longer-lived facts and settings use se
 
 Local indexes for session and chat search live in SQLite and can contain derived tokens from titles, previews and messages. Protect the database, its WAL and backups as you would the original conversations. Full browser page snapshots are not written to the audit log; commands, outputs, conversations and other diagnostic data may still contain private information.
 
+During [window or display observation](#chat-screen), raw pixels are excluded from history, context previews and logs. After the first successful user-authorized frame, Vera stops writing raw stderr from its managed model server to a log for the rest of that runtime instance, even after stopping the task. The stream is still drained and numerical diagnostics are retained; existing logs are not deleted. The model’s answer can still contain details from the frame.
+
 ## When something doesn’t work {#troubleshooting}
 
 ### Vera won’t open, or my screens look different {#troubleshooting-start}
@@ -458,6 +490,28 @@ Local indexes for session and chat search live in SQLite and can contain derived
 
 If a reply takes longer than expected, inspect the [tool timeline](#chat-activity) and the first failed action. If work was interrupted, check [the saved plan and continuation rules](#chat-resume) before issuing another command. For interactive browsing, use [Stop and continue](#browser-control) rather than restarting Vera. A malformed model stream or an ambiguous batch of arguments is rejected before that batch executes; earlier completed actions may remain.
 
+If Vera cannot observe a window, check for a compatible vision GGUF, its active projector and enough context on Vera’s managed local runtime, not an external server. Capture requires an open interactive Windows session. If the surface has closed, make a new request and select it again. See [screen observation](#chat-screen).
+
 ### The microphone or spoken reply is silent {#troubleshooting-voice}
 
 First send a typed message. If it works, don’t reinstall the language model. Go to **Settings → Voice**, turn off **Wake by name** for the test and run **Test microphone**. If there is no signal, check Windows microphone permission for desktop apps and select the connected input. If Vera hears sound but transcribes nothing, check the installed recognition files and chosen language. If text appears but you hear no reply, inspect **Speak replies**, output device, volume and the Supertonic files. [Voice setup and tests](#voice-devices).
+
+### Harness regression tests {#harness-tests}
+
+For development from source, prepare the dependencies and run these commands from the repository root:
+
+```powershell
+npm --prefix ui run test:harness
+npm --prefix ui run test:harness -- native
+npm --prefix ui run test:harness -- model --model ".\models\example.gguf" --ctx 4096 --seed 42
+```
+
+- **quick** (default) — quick Rust tests and outcome checks; no model, desktop or GPU required.
+- **native** — the actual desktop app with scripted local model responses. Checks the file state, plan, browser and history rather than exact response wording.
+- **model** — separate run with your text GGUF and compatible local llama-server (replace the sample model path). Checks short tasks: answering directly, creating a file from a source and finding a current fact on a local page. This is not a public-web or general model-capability benchmark.
+
+Tests use isolated profiles. Model runs default to CPU with memory checks; GPU offload is explicit and requires supported telemetry. The fixed model test profile caps each generation at 512 tokens and disables reasoning only for the test. A quick pass does not imply a native or model pass. Read the case ID, outcome and reason in `build/harness-regression-*/report.json`: exit 0 means all required cases for that lane passed, 1 means failure, 2 means blocked or incomplete. Compare matching suite revisions, seeds, models, runtimes, windows and hardware.
+
+`npm --prefix ui run test:rust-chat` also includes deterministic screen observation checks using synthetic frames. A real vision-model run is opt-in via `VERA_SCREEN_TEST_GGUF` and `VERA_SCREEN_TEST_MMPROJ`; it does not exercise the manual Windows picker.
+
+[Full regression test and comparison guide](https://github.com/tripleguard/Vera/blob/main/docs/harness-regression.md).
